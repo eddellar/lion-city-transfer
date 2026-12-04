@@ -1,0 +1,25 @@
+{
+  "name": "lion-city-transfer",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN README.md",
+  "description": "Lion City Transfer Student (狮城转学生：校园大侦探) — Anime Visual Novel x Ace Attorney vocabulary adventure for Singapore Sec 4 GCE O-Level English (1184) & STEM (Math/Physics/Chemistry) with FSRS-5, Library Review Center, full manual spelling, offline UK audio & memory-aid BGM.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4176",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "validate:data": "node scripts/validate-schema.mjs",
+    "serve": "node serve.mjs",
+    "build:portable": "node scripts/build-portable.mjs",
+    "process:art": "node scripts/process-art.mjs",
+    "qa:playtest": "node scripts/qa-playtest.mjs"
+  },
+  "dependencies": {
+    "ts-fsrs": "^5.2.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.5"
+  }
+}

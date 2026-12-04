@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "schema": "sg4-vocab-2020-12",
+  "license": "CC BY-SA 4.0",
+  "packs": [
+    {
+      "id": "p0-bridge",
+      "tier": "Bridge",
+      "file": "./data/p0-bridge.json",
+      "count": 650
+    },
+    {
+      "id": "p0-core",
+      "tier": "P0",
+      "file": "./data/p0-core.json",
+      "count": 500
+    },
+    {
+      "id": "p1-distinction",
+      "tier": "P1",
+      "file": "./data/p1-distinction.json",
+      "count": 600
+    },
+    {
+      "id": "p2-polish",
+      "tier": "P2",
+      "file": "./data/p2-polish.json",
+      "count": 400
+    },
+    {
+      "id": "stem-math",
+      "tier": "STEM_Math",
+      "file": "./data/stem-math.json",
+      "count": 180
+    },
+    {
+      "id": "stem-physics",
+      "tier": "STEM_Physics",
+      "file": "./data/stem-physics.json",
+      "count": 170
+    },
+    {
+      "id": "stem-chem",
+      "tier": "STEM_Chem",
+      "file": "./data/stem-chem.json",
+      "count": 170
+    },
+    {
+      "id": "stem-lab",
+      "tier": "STEM_Lab",
+      "file": "./data/stem-lab.json",
+      "count": 80
+    }
+  ],
+  "diagnostic": "./data/diagnostic.json",
+  "distractorIndex": "./data/distractor-index.json",
+  "ukUsVariants": "./data/uk-us-variants.json",
+  "audioManifest": "./data/audio-manifest.json"
+}
