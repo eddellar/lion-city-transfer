@@ -11,12 +11,12 @@ assets in this repository, including:
   `public/assets/art/` and `docs/screenshots/`
 - Offline British-English voice sprites and stereo memory-aid background music
   tracks under `public/assets/audio/`
-- Original campus mystery case scripts and dialogue copy under `src/data/`
+- Original campus mystery case scripts and dialogue copy under `src/story/`
 
 Separate License Scopes
 =======================
 - Source code, build tooling, and scripts (`src/engine/`, `src/game/`, `src/ui/`,
-  `scripts/`, `portable/`, `serve.mjs`) are licensed under the **MIT License**
+  `src/art/`, `scripts/`, `portable/`, `serve.mjs`) are licensed under the **MIT License**
   (see `LICENSE`).
 - Lexical JSON datasets under `public/data/` incorporate open linguistic
   references (NGSL/NAWL, Wiktionary/Kaikki, CC-CEDICT, Octanove, OEWN, CEFR-J)

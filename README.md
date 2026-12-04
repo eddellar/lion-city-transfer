@@ -109,7 +109,7 @@ lion-city-transfer/
 ├── src/
 │   ├── engine/       # FSRS-5 调度、音频与 BGM 闪避引擎、LCS 拼写纠错、英美拼写校验、存档迁移
 │   ├── game/         # 案件对决控制器、摸底诊断、图书馆复习中心状态机
-│   ├── data/         # 10 大校园推理案件剧本、角色与徽章配置
+│   ├── story/        # 10 大校园推理案件剧本、角色与徽章配置
 │   └── ui/           # 校园主页、庭审舞台、图书馆复习中心、存档管理界面与样式
 ├── public/
 │   ├── data/         # 8 套分层词库 JSON（2,750 词）、42 题摸底、英美映射、干扰项索引、音频清单
@@ -130,5 +130,5 @@ lion-city-transfer/
 | 内容范围 | 协议 | 说明 |
 | :--- | :--- | :--- |
 | **源代码与工程脚本**<br>(`src/engine/`、`src/game/`、`src/ui/`、`scripts/`、`portable/`、`serve.mjs`) | **[MIT License](./LICENSE)** | 自由使用、修改、分发与自部署 |
-| **原创剧情、二次元美术、离线英音与助记轻音乐**<br>(`src/data/`、`public/assets/`、`docs/screenshots/`) | **[CC BY-NC-SA 4.0](./LICENSE-CONTENT)** | 欢迎免费学习与非商业分享（需署名并相同方式共享），**禁止用于付费课程、商业 App 或倒卖打包等商业用途** |
+| **原创剧情、二次元美术、离线英音与助记轻音乐**<br>(`src/story/`、`public/assets/`、`docs/screenshots/`) | **[CC BY-NC-SA 4.0](./LICENSE-CONTENT)** | 欢迎免费学习与非商业分享（需署名并相同方式共享），**禁止用于付费课程、商业 App 或倒卖打包等商业用途** |
 | **分层词库 JSON 数据集**<br>(`public/data/*.json`) | **[CC BY-SA 4.0](./public/data/DATA_LICENSE.md)** | 遵循 NGSL / NAWL / Wiktionary / CC-CEDICT 等上游开放语言资源署名与相同方式共享条款 |
