@@ -22,6 +22,7 @@ import {
   type VocabItem,
 } from './types';
 import { renderCampusHub } from './ui/campus-hub';
+import { DailyStatsModal } from './ui/daily-stats-modal';
 import { DialogueDeckView, type DuelSubmission } from './ui/dialogue-deck';
 import {
   BackupModal,
@@ -354,6 +355,7 @@ class LionCityTransferApp {
         onToggleBgm: () => {
           this.toggleBgm();
         },
+        onOpenDailyStats: () => this.openDailyStatsModal(),
         onOpenBackup: () => this.openBackupModal(),
         onOpenNotebook: () => this.openNotebookModal(),
         onOpenBadges: () => this.openBadgesModal(),
@@ -380,6 +382,7 @@ class LionCityTransferApp {
         onReturnHub: () => this.showHub(),
         onToggleMute: () => this.toggleMute(),
         onToggleBgm: () => this.toggleBgm(),
+        onOpenDailyStats: () => this.openDailyStatsModal(),
         onNotify: (msg) => this.showToast(msg),
       },
     });
@@ -492,6 +495,33 @@ class LionCityTransferApp {
     const unlocked = this.controller.getHubMetrics().unlockedBadgeIds;
     const modal = new BadgesDrawerModal(unlocked, () => {
       this.activeModalCleanup = null;
+    });
+    this.overlayRoot.appendChild(modal.element);
+    this.activeModalCleanup = () => modal.destroy();
+  }
+
+  private openDailyStatsModal(): void {
+    this.closeActiveModal();
+    const isHub = this.controller.getMode() === 'hub';
+    const modal = new DailyStatsModal({
+      getSnapshot: () => this.controller.getDailyStatsSnapshot(),
+      bankById: this.controller.bankById,
+      onChangeGoal: async (goal) => {
+        await this.controller.setDailyWordGoal(goal);
+        if (this.controller.getMode() === 'hub') {
+          this.renderHubIntoView();
+        } else if (this.controller.getMode() === 'review') {
+          this.reviewView?.syncAudioPills();
+        }
+        this.showToast(`🎯 每日背词目标已调整为 ${goal} 词/天`);
+      },
+      onPlayAudio: (wid, word) => {
+        void this.audio.playWord(wid, word);
+      },
+      onOpenReview: isHub ? () => this.openReviewCenter() : undefined,
+      onClose: () => {
+        this.activeModalCleanup = null;
+      },
     });
     this.overlayRoot.appendChild(modal.element);
     this.activeModalCleanup = () => modal.destroy();
@@ -831,16 +861,27 @@ class LionCityTransferApp {
 
   private openEpisodeSummaryModal(summary: import('./types').EpisodeSummary): void {
     this.closeActiveModal();
-    const modal = new EpisodeSummaryModal(summary, {
-      onNextEpisode: () => {
-        this.activeModalCleanup = null;
-        this.startEpisode();
+    const dailySnap = this.controller.getDailyStatsSnapshot();
+    const modal = new EpisodeSummaryModal(
+      summary,
+      {
+        onNextEpisode: () => {
+          this.activeModalCleanup = null;
+          this.startEpisode();
+        },
+        onReturnHub: () => {
+          this.activeModalCleanup = null;
+          this.showHub();
+        },
       },
-      onReturnHub: () => {
-        this.activeModalCleanup = null;
-        this.showHub();
-      },
-    });
+      {
+        uniqueWords: dailySnap.today.uniqueWords,
+        newWords: dailySnap.today.newWords,
+        reviewedWords: dailySnap.today.reviewedWords,
+        goal: dailySnap.dailyGoal,
+        goalReached: dailySnap.today.goalReached,
+      }
+    );
     this.overlayRoot.appendChild(modal.element);
     this.activeModalCleanup = () => modal.destroy();
   }

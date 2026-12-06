@@ -236,54 +236,147 @@ export interface LearnerCard {
 export type SprintTrack = 'A' | 'B' | 'C';
 export type SprintMode = '14d' | '30d';
 export type BgmTrackId = 'campus' | 'court' | 'boss';
-export type BgmPresetId = 'baroque' | 'rainy_lofi' | 'library_harp' | 'soft_rain' | 'off';
+export type BgmPresetId =
+  | 'morning_piano'
+  | 'nylon_breeze'
+  | 'starlight_musicbox'
+  | 'bamboo_kalimba'
+  | 'cafe_marimba'
+  | 'botanic_strings'
+  | 'off';
+export const DEFAULT_BGM_PRESET: Exclude<BgmPresetId, 'off'> = 'morning_piano';
 export type AppMode = 'hub' | 'diagnostic' | 'episode' | 'review';
 
 export interface BgmPresetMeta {
   id: BgmPresetId;
   labelCn: string;
+  shortLabelCn: string;
   labelEn: string;
+  descCn: string;
   icon: string;
   file: string | null;
 }
 
 export const BGM_PRESETS: readonly BgmPresetMeta[] = [
   {
-    id: 'baroque',
-    labelCn: '巴洛克钢琴 60BPM',
-    labelEn: 'Baroque Piano (60 BPM)',
-    icon: '🎹',
-    file: './assets/audio/bgm/bgm-baroque-piano.mp3',
+    id: 'morning_piano',
+    labelCn: '晨光木钢琴',
+    shortLabelCn: '晨光钢琴',
+    labelEn: 'Morning Courtyard Piano (68 BPM)',
+    descCn: 'D大调暖光钢琴与柔弦 · 清晨高效记忆',
+    icon: '🌅',
+    file: './assets/audio/bgm/bgm-morning-piano.mp3',
   },
   {
-    id: 'rainy_lofi',
-    labelCn: '狮城细雨电钢',
-    labelEn: 'Rainy SG Lo-Fi',
-    icon: '🌧️',
-    file: './assets/audio/bgm/bgm-rainy-lofi.mp3',
+    id: 'nylon_breeze',
+    labelCn: '午后尼龙吉他',
+    shortLabelCn: '尼龙吉他',
+    labelEn: 'Afternoon Nylon Guitar (72 BPM)',
+    descCn: '木质指弹吉他与低音提琴 · 轻松伴读节奏',
+    icon: '🎸',
+    file: './assets/audio/bgm/bgm-nylon-breeze.mp3',
   },
   {
-    id: 'library_harp',
-    labelCn: '图书馆静谧竖琴',
-    labelEn: 'Library Harp',
-    icon: '🌿',
-    file: './assets/audio/bgm/bgm-library-harp.mp3',
+    id: 'starlight_musicbox',
+    labelCn: '星夜八音盒',
+    shortLabelCn: '星夜八音盒',
+    labelEn: 'Starlight Music Box (62 BPM)',
+    descCn: '温润丝绒八音盒与钢片琴 · 静谧晚间背词',
+    icon: '✨',
+    file: './assets/audio/bgm/bgm-starlight-musicbox.mp3',
   },
   {
-    id: 'soft_rain',
-    labelCn: '纯细雨白噪音',
-    labelEn: 'Pure Tropical Rain',
-    icon: '☔',
-    file: './assets/audio/bgm/bgm-soft-rain.mp3',
+    id: 'bamboo_kalimba',
+    labelCn: '清泉拇指琴',
+    shortLabelCn: '清泉拇指琴',
+    labelEn: 'Bamboo Kalimba & Flute (66 BPM)',
+    descCn: '五声清脆拇指琴、竹笛与微泉 · 禅意不犯困',
+    icon: '🎋',
+    file: './assets/audio/bgm/bgm-bamboo-kalimba.mp3',
+  },
+  {
+    id: 'cafe_marimba',
+    labelCn: '咖啡馆木琴漫步',
+    shortLabelCn: '咖啡木琴',
+    labelEn: 'Study Café Marimba (74 BPM)',
+    descCn: '暖木马林巴与爵士颤音琴 · 轻快提神刷词',
+    icon: '☕',
+    file: './assets/audio/bgm/bgm-cafe-marimba.mp3',
+  },
+  {
+    id: 'botanic_strings',
+    labelCn: '植物园大提琴与长笛',
+    shortLabelCn: '大提琴长笛',
+    labelEn: 'Botanic Chamber Strings (60 BPM)',
+    descCn: '60 BPM α波大提琴、长笛与竖琴 · 深度稳固记忆',
+    icon: '🎻',
+    file: './assets/audio/bgm/bgm-botanic-strings.mp3',
   },
   {
     id: 'off',
     labelCn: '关闭轻音乐',
+    shortLabelCn: '轻音乐关',
     labelEn: 'Music Off',
+    descCn: '完全静音，仅保留英式发音与交互音效',
     icon: '🔇',
     file: null,
   },
 ];
+
+export interface DailyStudyLog {
+  date: string;
+  newWordIds: string[];
+  reviewedWordIds: string[];
+  spelledWordIds: string[];
+  masteredWordIds: string[];
+  attempts: number;
+  correct: number;
+  sessionsCompleted: number;
+  studyTimeMs: number;
+}
+
+export interface DailyStatsDaySummary {
+  date: string;
+  shortLabel: string;
+  weekdayCn: string;
+  uniqueWords: number;
+  newWords: number;
+  reviewedWords: number;
+  spelledWords: number;
+  masteredWords: number;
+  englishWords: number;
+  stemWords: number;
+  attempts: number;
+  correct: number;
+  accuracyPct: number;
+  sessionsCompleted: number;
+  studyMinutes: number;
+  goal: number;
+  goalProgressPct: number;
+  goalReached: boolean;
+  isToday: boolean;
+  newWordIds: string[];
+  reviewedWordIds: string[];
+  spelledWordIds: string[];
+}
+
+export interface DailyStatsSnapshot {
+  today: DailyStatsDaySummary;
+  dailyGoal: number;
+  currentStreakDays: number;
+  longestStreakDays: number;
+  totalActiveDays: number;
+  weekTotalWords: number;
+  monthTotalWords: number;
+  avgDailyWords7d: number;
+  avgDailyWordsActive: number;
+  bestDay: { date: string; uniqueWords: number } | null;
+  totalUniqueLearned: number;
+  totalExamLocked: number;
+  totalBankItems: number;
+  last14Days: DailyStatsDaySummary[];
+  last30Days: DailyStatsDaySummary[];
+}
 
 export interface BandDiagnosticSummary {
   correct: number;
@@ -325,6 +418,7 @@ export interface LearnerProfile {
   studyScope: StudyScope;
   stemFilter: StemSubjectFilter;
   dailyNewTarget: number;
+  dailyWordGoal: number;
   muted: boolean;
   bgmMuted: boolean;
   bgmPreset: BgmPresetId;
@@ -335,6 +429,7 @@ export interface LearnerProfile {
   currentStreakDays: number;
   lastActiveDate?: string;
   dailyNewIntroduced: Record<string, string[]>;
+  dailyStudyLogs: Record<string, DailyStudyLog>;
 }
 
 export type UserProfile = LearnerProfile;
@@ -690,6 +785,15 @@ export interface HubMetrics {
   todayNewIntroduced: number;
   todayNewCap: number;
   todayReviewsCompleted: number;
+  todayUniqueWords: number;
+  todayReviewedWords: number;
+  todaySpelledWords: number;
+  todayDailyGoal: number;
+  todayGoalReached: boolean;
+  todayAccuracyPct: number;
+  todayStudyMinutes: number;
+  weekTotalWords: number;
+  longestStreakDays: number;
   avgArpm: number;
   sprintDay: number;
   sprintTotalDays: number;

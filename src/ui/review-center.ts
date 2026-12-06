@@ -35,6 +35,7 @@ export interface ReviewCenterCallbacks {
   onReturnHub: () => void;
   onToggleMute: () => void;
   onToggleBgm: () => void;
+  onOpenDailyStats?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -244,6 +245,11 @@ export class ReviewCenterView {
       bgmBtn.setAttribute('aria-pressed', String(!off));
       bgmBtn.textContent = getBgmPresetShortLabel(preset);
     }
+    const statsBtn = this.element.querySelector<HTMLButtonElement>('[data-review="daily-stats"]');
+    if (statsBtn) {
+      const todaySnap = this.reviewController.getDailyStatsSnapshot();
+      statsBtn.textContent = `📊 今日 ${todaySnap.today.uniqueWords} 词`;
+    }
   }
 
   private buildCurrentFilter(allowWarmup = this.warmupActive): ReviewFilter {
@@ -437,6 +443,7 @@ export class ReviewCenterView {
       .join('');
 
     const stageBodyHtml = this.buildActiveTabHtml(overview);
+    const todaySnap = this.reviewController.getDailyStatsSnapshot();
 
     this.element.innerHTML = `
       <div class="review-backdrop" aria-hidden="true">
@@ -456,7 +463,10 @@ export class ReviewCenterView {
             </div>
           </div>
           <div class="review-topbar-right">
-            <button type="button" class="hud-pill-btn ${bgmOff ? 'is-muted' : 'is-on'}" data-review="bgm" aria-pressed="${!bgmOff}" title="切换助学轻音乐（4 首记忆曲库 / 关闭）">
+            <button type="button" class="hud-pill-btn is-stats-cta" data-review="daily-stats" title="查看每日背诵单词统计与打卡日历">
+              📊 今日 ${todaySnap.today.uniqueWords} 词
+            </button>
+            <button type="button" class="hud-pill-btn ${bgmOff ? 'is-muted' : 'is-on'}" data-review="bgm" aria-pressed="${!bgmOff}" title="切换助学轻音乐（6 首全新轻音乐 / 关闭）">
               ${escapeHtml(getBgmPresetShortLabel(bgmPreset))}
             </button>
             <button type="button" class="hud-pill-btn ${muted ? 'is-muted' : 'is-on'}" data-review="mute" aria-pressed="${!muted}">
@@ -598,6 +608,18 @@ export class ReviewCenterView {
         `
         : '';
 
+    const dailySnap = this.reviewController.getDailyStatsSnapshot();
+    const dailyBannerHtml = `
+      <div class="redpen-section" style="background:${dailySnap.today.goalReached ? '#ECFDF5' : '#F0F9FF'};border-color:${dailySnap.today.goalReached ? '#10B981' : '#0284C7'};margin-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:0.86rem;color:var(--ink)">📊 今日累计已背诵 ${dailySnap.today.uniqueWords} / ${dailySnap.dailyGoal} 词</strong>
+          <span class="pill ${dailySnap.today.goalReached ? 'pill-emerald' : 'pill-sky'}" style="font-size:0.72rem">
+            ${dailySnap.today.goalReached ? '🎉 今日目标达成' : `新学 ${dailySnap.today.newWords} · 复习 ${dailySnap.today.reviewedWords}`}
+          </span>
+        </div>
+      </div>
+    `;
+
     return `
       <div class="review-summary-card" data-review="session-summary">
         <div class="review-summary-head">
@@ -632,6 +654,7 @@ export class ReviewCenterView {
           </div>
         </div>
 
+        ${dailyBannerHtml}
         ${badgesHtml}
 
         <div class="review-summary-actions">
@@ -1640,6 +1663,9 @@ export class ReviewCenterView {
     this.element.querySelector('[data-review="bgm"]')?.addEventListener('click', () => {
       this.callbacks.onToggleBgm();
     });
+    this.element.querySelector('[data-review="daily-stats"]')?.addEventListener('click', () => {
+      this.callbacks.onOpenDailyStats?.();
+    });
 
     this.element.querySelectorAll<HTMLButtonElement>('[data-review-subject]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2265,12 +2291,14 @@ export class ReviewCenterView {
   private finishAudioImmersion(): void {
     const count = Math.max(1, this.audioListenedIds.size);
     const dur = this.audioSessionStartedAt > 0 ? performance.now() - this.audioSessionStartedAt : count * 2500;
+    const listenedIds = Array.from(this.audioListenedIds);
     this.stopAudioLoop();
     this.audioSessionStartedAt = 0;
     this.audioSummary = this.reviewController.completeAudioImmersionSession(count, {
       subject: this.subject,
       isWarmupPreview: this.audioIsWarmup,
       durationMs: Math.round(dur),
+      wordIds: listenedIds,
     });
     this.render();
   }

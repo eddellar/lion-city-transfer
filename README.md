@@ -6,9 +6,9 @@
 [![Art & Audio License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Art%20%26%20Audio-CC%20BY--NC--SA%204.0-orange.svg)](./LICENSE-CONTENT)
 [![Lexical Data: CC BY-SA 4.0](https://img.shields.io/badge/Lexical%20Data-CC%20BY--SA%204.0-green.svg)](./public/data/DATA_LICENSE.md)
 
-专为 **中国初三毕业 → 新加坡中四（GCE O-Level）** 转学生打造的二次元校园推理 ×《逆转裁判》风格词汇闯关游戏。全面覆盖 **英语科（1184）+ 数理化 STEM（E-Math 4052 / A-Math 4049 / Physics 6091 / Chemistry 6092）** 共 **2,750 个高频词**，100% 离线内置英式真人发音、FSRS-5 遗忘曲线、无倒计时沉浸节奏、图书馆全拼复习中心与 4 首助记轻音乐。
+专为 **中国初三毕业 → 新加坡中四（GCE O-Level）** 转学生打造的二次元校园推理 ×《逆转裁判》风格词汇闯关游戏。全面覆盖 **英语科（1184）+ 数理化 STEM（E-Math 4052 / A-Math 4049 / Physics 6091 / Chemistry 6092）** 共 **2,750 个高频词**，100% 离线内置英式真人发音、FSRS-5 遗忘曲线、无倒计时沉浸节奏、每日背诵单词统计看板、图书馆全拼复习中心与 6 首全新助学轻音乐。
 
-> **English Overview:** *Lion City Transfer Student* is a zero-external-dependency, offline-first anime visual novel and Ace Attorney–style courtroom vocabulary game built for students transitioning from China Grade 9 to Singapore Secondary 4 (GCE O-Level English 1184 & STEM subjects). It bundles **2,750 British-English words**, **28 offline UK voice sprites (`en-GB-SoniaNeural`)**, **4 stereo memory-aid BGM loops**, an **FSRS-5 spaced-repetition engine**, and a dedicated **Library Review Center** (flashcards, blank manual spelling with LCS diff, focused drills, and UK audio immersion).
+> **English Overview:** *Lion City Transfer Student* is a zero-external-dependency, offline-first anime visual novel and Ace Attorney–style courtroom vocabulary game built for students transitioning from China Grade 9 to Singapore Secondary 4 (GCE O-Level English 1184 & STEM subjects). It bundles **2,750 British-English words**, **28 offline UK voice sprites (`en-GB-SoniaNeural`)**, **6 stereo memory-aid light music loops**, an **FSRS-5 spaced-repetition engine**, a **Daily Vocabulary Recitation Stats dashboard** (14-day stacked chart + 30-day calendar), and a dedicated **Library Review Center** (flashcards, blank manual spelling with LCS diff, focused drills, and UK audio immersion).
 
 ---
 
@@ -34,9 +34,13 @@
 | :---: | :---: |
 | ![图书馆全拼复习中心](./docs/screenshots/review-spelling.png) | ![手机端界面](./docs/screenshots/mobile-view.png) |
 
+| 📊 每日背诵单词统计（14 天趋势图 + 30 天打卡日历） | 🎵 6 首全新立体声助学轻音乐切换 |
+| :---: | :---: |
+| ![每日背诵单词统计](./docs/screenshots/daily-stats.png) | ![6 首全新轻音乐](./docs/screenshots/bgm-picker.png) |
+
 ---
 
-## ✨ 核心特性（v2.2.0）
+## ✨ 核心特性（v2.3.0）
 
 ### 1. 2,750 全科英式词库 + 28 张离线真人英音雪碧图
 全部严格采用新加坡 O-Level 英式拼写（如 `factorise / colour / vapour / aluminium`），内置 28 张 `en-GB-SoniaNeural` 离线 `.mp3` 音频雪碧图，按需懒加载、断网也能零延迟播报：
@@ -65,9 +69,14 @@
 4. **🎧 英音磨耳朵连播**：离线自动连播，`0.85x` 慢速 / `1.0x` 原速、连读 1–2 遍停顿 2 秒再显释义；
 5. **🗂️ 词表证物本**：快速检索已学词与错词并随时点播英音。
 
-### 4. 🎵 4 档立体声助记轻音乐
-顶部一键切换并自动记住偏好，朗读英文单词时背景音乐自动柔和压低（Ducking），零干扰听力：
-- **🎹 巴洛克慢板钢琴（60 BPM）** · **🌧️ 狮城细雨电钢（66 BPM Lo-Fi）** · **🌿 图书馆静谧竖琴** · **☔ 纯细雨白噪音** · **🔇 关闭**
+### 4. 📊 每日背诵单词统计（14 天趋势 + 30 天打卡日历）
+- 实时统计剧情闯关与图书馆复习（翻牌 / 全拼听写 / 测验 / 磨耳朵）的全部 **每日去重背词数**（严格区分新学、复习、全拼通过、英语/数理化占比、正确率与学习时长）；
+- 支持自定义 **每日目标词数（30 / 50 / 80 / 100 词/天）**，提供 **近 14 天堆叠柱状图（含目标参考线）**、**近 30 天打卡热力日历**、连续/最长打卡与单日纪录；
+- 点击任意历史日期即可回看当日背诵过的单词列表并点播英式发音，旧版存档升级自动回填历史统计！
+
+### 5. 🎵 6 首全新立体声助学轻音乐
+顶部一键切换并自动记住偏好，按 `-22 dB` 柔和混音调校；朗读英文单词时背景音乐自动柔和压低（Ducking），零干扰听力：
+- **🌅 晨光木钢琴（68 BPM）** · **🎸 午后尼龙吉他（72 BPM）** · **✨ 星夜八音盒（62 BPM）** · **🎋 清泉拇指琴（66 BPM）** · **☕ 咖啡馆木琴漫步（74 BPM）** · **🎻 植物园大提琴与长笛（60 BPM）** · **🔇 关闭**
 
 ---
 
@@ -115,7 +124,7 @@ lion-city-transfer/
 │   ├── data/         # 8 套分层词库 JSON（2,750 词）、42 题摸底、英美映射、干扰项索引、音频清单
 │   └── assets/
 │       ├── art/      # 8 张原创二次元立绘与新加坡校园背景 (.webp)
-│       └── audio/    # 28 张离线英式语音雪碧图 + 4 首助记轻音乐 (.mp3)
+│       └── audio/    # 28 张离线英式语音雪碧图 + 6 首助学轻音乐 (.mp3)
 ├── portable/         # Windows 免 Node.js 便携启动脚本与使用说明
 ├── scripts/          # Schema 校验、音频雪碧图/轻音乐生成、便携打包、自动化 QA 脚本
 └── docs/screenshots/ # README 展示截图

@@ -76,6 +76,7 @@ export interface CampusHubCallbacks {
   onToggleCnHints: (enabled: boolean) => void;
   onToggleMute: () => void;
   onToggleBgm: () => void;
+  onOpenDailyStats: () => void;
   onOpenBackup: () => void;
   onOpenNotebook: () => void;
   onOpenBadges: () => void;
@@ -240,7 +241,10 @@ export function renderCampusHub(
             <button type="button" class="hud-pill-btn is-review-cta" data-hub="open-review" title="进入鱼尾狮图书馆复习中心（翻牌/全拼听写/专项测验/磨耳朵）">
               📚 复习中心 (${reviewBadgeText})
             </button>
-            <button type="button" class="hud-pill-btn ${metrics.bgmPreset === 'off' ? 'is-muted' : 'is-on'}" data-hub="bgm" aria-pressed="${metrics.bgmPreset !== 'off'}" title="切换助学轻音乐（4 首记忆曲库 / 关闭）">
+            <button type="button" class="hud-pill-btn is-stats-cta" data-hub="daily-stats" title="查看每日背诵单词统计、14天趋势图与30天打卡日历">
+              📊 每日统计 (今日 ${metrics.todayUniqueWords} 词)
+            </button>
+            <button type="button" class="hud-pill-btn ${metrics.bgmPreset === 'off' ? 'is-muted' : 'is-on'}" data-hub="bgm" aria-pressed="${metrics.bgmPreset !== 'off'}" title="切换助学轻音乐（6 首全新轻音乐 / 关闭）">
               ${escapeHtml(getBgmPresetShortLabel(metrics.bgmPreset))}
             </button>
             <button type="button" class="hud-pill-btn ${metrics.muted ? 'is-muted' : 'is-on'}" data-hub="mute" aria-pressed="${!metrics.muted}" title="开关英式语音与音效 (M)">
@@ -283,21 +287,26 @@ export function renderCampusHub(
             </div>
 
             <div class="hub-stats-row">
+              <button type="button" class="hub-stat-tile is-clickable ${metrics.todayGoalReached ? 'is-goal-hit' : ''}" data-hub="daily-stats-tile" title="点击打开每日背诵单词统计与 30 天打卡日历">
+                <div class="hub-stat-num" style="color:${metrics.todayGoalReached ? '#059669' : '#0284C7'}">
+                  ${metrics.todayUniqueWords} / ${metrics.todayDailyGoal} 词
+                </div>
+                <div class="hub-mini-progress" aria-hidden="true">
+                  <div class="hub-mini-progress-fill ${metrics.todayGoalReached ? 'is-hit' : ''}" style="width:${Math.min(100, Math.round((metrics.todayUniqueWords / Math.max(1, metrics.todayDailyGoal)) * 100))}%"></div>
+                </div>
+                <div class="hub-stat-lbl">今日已背 · 新学 ${metrics.todayNewIntroduced} / 复习 ${metrics.todayReviewedWords} ▸</div>
+              </button>
               <div class="hub-stat-tile">
                 <div class="hub-stat-num">${metrics.examLockedCount} / ${metrics.activePoolTotal.toLocaleString()}</div>
-                <div class="hub-stat-lbl">考前锁定 (词库 ${metrics.totalBankItems.toLocaleString()})</div>
-              </div>
-              <div class="hub-stat-tile">
-                <div class="hub-stat-num" style="color:var(--crimson)">${metrics.dueNowCount}</div>
-                <div class="hub-stat-lbl">FSRS 待复习 &middot; 今日新词 ${metrics.todayNewIntroduced}/${metrics.todayNewCap}</div>
+                <div class="hub-stat-lbl">考前锁定 &middot; 待复习 <strong style="color:var(--crimson)">${metrics.dueNowCount}</strong></div>
               </div>
               <div class="hub-stat-tile">
                 <div class="hub-stat-num" style="color:#059669">${metrics.casesSolvedCount} / ${metrics.totalCasesCount}</div>
-                <div class="hub-stat-lbl">已破校园案件 (${metrics.episodesCompletedCount} 集)</div>
+                <div class="hub-stat-lbl">已破校园案件 (${metrics.episodesCompletedCount} 集 · 近7天 ${metrics.weekTotalWords} 词)</div>
               </div>
               <div class="hub-stat-tile">
-                <div class="hub-stat-num" style="color:#D97706">${metrics.campusCoins} 🪙</div>
-                <div class="hub-stat-lbl">校园币 &middot; 连续 ${profile.currentStreakDays} 天</div>
+                <div class="hub-stat-num" style="color:#D97706">连续 ${profile.currentStreakDays} 天 🔥</div>
+                <div class="hub-stat-lbl">校园币 ${metrics.campusCoins} 🪙 &middot; 最长 ${metrics.longestStreakDays} 天</div>
               </div>
             </div>
 
@@ -455,6 +464,12 @@ export function renderCampusHub(
   });
   container.querySelector('[data-hub="bgm"]')?.addEventListener('click', () => {
     callbacks.onToggleBgm();
+  });
+  container.querySelector('[data-hub="daily-stats"]')?.addEventListener('click', () => {
+    callbacks.onOpenDailyStats();
+  });
+  container.querySelector('[data-hub="daily-stats-tile"]')?.addEventListener('click', () => {
+    callbacks.onOpenDailyStats();
   });
   container.querySelector('[data-hub="mute"]')?.addEventListener('click', () => {
     callbacks.onToggleMute();

@@ -1,6 +1,13 @@
 import { GAME_CONFIG } from '../config';
 import type { AudioEngine } from '../engine/audio';
 import { checkSpellingAttempt } from '../engine/bre-spelling';
+import {
+  buildDailyStatsSnapshot,
+  recordDailyAudioWords,
+  recordDailySessionFinished,
+  recordDailyWordActivity,
+  touchDailyActiveStreak,
+} from '../engine/daily-stats';
 import { DistractorEngine, recordConfusion, shuffle } from '../engine/distractor';
 import {
   createInitialLearnerCard,
@@ -30,6 +37,7 @@ import {
 import { CHARACTER_LIST, getCharacterBondMilestone } from '../story/characters';
 import type {
   CharacterId,
+  DailyStatsSnapshot,
   DistractorIndex,
   FlashcardRating,
   FlashcardView,
@@ -252,6 +260,13 @@ export class ReviewController {
 
   getActiveMode(): ReviewModeKind | null {
     return this.activeMode;
+  }
+
+  getDailyStatsSnapshot(now: Date = new Date()): DailyStatsSnapshot {
+    if (this.controller) {
+      return this.controller.getDailyStatsSnapshot(now);
+    }
+    return buildDailyStatsSnapshot(this.getState(), this.bankById, now);
   }
 
   cancelActiveSession(): void {
@@ -600,20 +615,10 @@ export class ReviewController {
     const coinsEarned = baseCoins + badgeCoins;
     state.story.campusCoins += coinsEarned;
 
-    // Update daily streak & session log
+    // Update daily streak, daily study log & session log
     const today = toIsoDate(endedNow);
-    const prevDate = state.profile.lastActiveDate;
-    if (!prevDate) {
-      state.profile.currentStreakDays = 1;
-    } else if (prevDate !== today) {
-      const diffDays = Math.round(
-        (new Date(`${today}T00:00:00`).getTime() - new Date(`${prevDate}T00:00:00`).getTime()) /
-          86400_000,
-      );
-      state.profile.currentStreakDays =
-        diffDays === 1 ? state.profile.currentStreakDays + 1 : 1;
-    }
-    state.profile.lastActiveDate = today;
+    touchDailyActiveStreak(state.profile, today);
+    recordDailySessionFinished(state, durationMs, endedNow);
     state.profile.totalRetrievals += params.totalAttempts;
 
     const minutes = Math.max(0.1, durationMs / 60_000);
@@ -770,6 +775,7 @@ export class ReviewController {
     }
 
     const card = this.getOrCreateCard(item.id, now);
+    const wasFresh = card.reviewCount === 0;
     const reviewed = reviewLearnerCard(card, {
       profile: state.profile,
       rating: fsrsRating,
@@ -778,6 +784,14 @@ export class ReviewController {
       now,
     });
     state.cards[item.id] = reviewed.card;
+    recordDailyWordActivity(state, {
+      wordId: item.id,
+      isNew: wasFresh,
+      correct: rating !== 'forgot',
+      isSpellingPass: false,
+      examLockedNow: reviewed.examLockedNow,
+      now,
+    });
     void this.storage.saveState(state);
 
     if (s.queue.length === 0) {
@@ -925,6 +939,7 @@ export class ReviewController {
     });
 
     const card = this.getOrCreateCard(item.id, now);
+    const wasFresh = card.reviewCount === 0;
     const reviewed = reviewLearnerCard(card, {
       profile: state.profile,
       rating: fsrsRating,
@@ -933,6 +948,14 @@ export class ReviewController {
       now,
     });
     state.cards[item.id] = reviewed.card;
+    recordDailyWordActivity(state, {
+      wordId: item.id,
+      isNew: wasFresh,
+      correct: grade.correct,
+      isSpellingPass: grade.correct,
+      examLockedNow: reviewed.examLockedNow,
+      now,
+    });
 
     let requeued = false;
     if (grade.correct) {
@@ -1156,6 +1179,7 @@ export class ReviewController {
     });
 
     let card = this.getOrCreateCard(item.id, now);
+    const wasFresh = card.reviewCount === 0;
     if (!recallSucceeded && params.wrongKeyForConfusion) {
       card = recordConfusion(card, params.wrongKeyForConfusion);
     }
@@ -1168,6 +1192,14 @@ export class ReviewController {
       now,
     });
     state.cards[item.id] = reviewed.card;
+    recordDailyWordActivity(state, {
+      wordId: item.id,
+      isNew: wasFresh,
+      correct: recallSucceeded,
+      isSpellingPass: recallSucceeded && prompt.inputMode === 'production',
+      examLockedNow: reviewed.examLockedNow,
+      now,
+    });
 
     let requeued = false;
     if (recallSucceeded) {
@@ -1307,10 +1339,13 @@ export class ReviewController {
 
   completeAudioImmersionSession(
     wordsListened: number,
-    opts?: { subject?: ReviewSubject; isWarmupPreview?: boolean; durationMs?: number },
+    opts?: { subject?: ReviewSubject; isWarmupPreview?: boolean; durationMs?: number; wordIds?: string[] },
   ): ReviewSessionSummary {
     const count = Math.max(1, Math.floor(wordsListened));
     const dur = Math.max(1000, opts?.durationMs ?? count * 2500);
+    if (opts?.wordIds && opts.wordIds.length > 0) {
+      recordDailyAudioWords(this.getState(), opts.wordIds, new Date());
+    }
     return this.finalizeReviewSession({
       mode: 'audio',
       subject: opts?.subject ?? 'all',

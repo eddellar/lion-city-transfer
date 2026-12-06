@@ -5,8 +5,8 @@ import type { MasteryStage, PriorityTier, PromptFormat, SprintMode, SprintTrack 
 
 export const GAME_CONFIG = {
   appId: 'lion-city-transfer',
-  version: '2.2.0',
-  appVersion: '2.2.0',
+  version: '2.3.0',
+  appVersion: '2.3.0',
   fixedPort: 4176,
 
   // v2.1 Calm Untimed & Manual-Advance Pacing (no forced countdown timers or auto-flip!)
@@ -143,6 +143,15 @@ export const GAME_CONFIG = {
     minSessionCoins: 15,
     maxSessionCoins: 80,
     bondXpPerSession: 20,
+  },
+
+  // v2.3 Daily Vocabulary Recitation Statistics (每日背词统计)
+  dailyStats: {
+    defaultDailyWordGoal: 50,
+    goalPresets: [30, 50, 80, 100] as readonly number[],
+    minDailyWordGoal: 10,
+    maxDailyWordGoal: 300,
+    maxHistoryDaysStored: 180,
   },
 
   // Storage identifiers (distinct from signal-breaker so both games coexist peacefully!)

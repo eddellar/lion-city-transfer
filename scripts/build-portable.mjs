@@ -11,7 +11,7 @@ const PORTABLE_SRC_DIR = path.join(ROOT_DIR, 'portable');
 const RELEASE_DIR = path.join(ROOT_DIR, 'release');
 const STAGE_DIR = path.join(RELEASE_DIR, 'Lion-City-Transfer-Portable');
 const CF_WEB_DIR = path.join(RELEASE_DIR, 'cf-web');
-const ZIP_PATH = path.join(RELEASE_DIR, 'Lion-City-Transfer-Portable-v2.2.zip');
+const ZIP_PATH = path.join(RELEASE_DIR, 'Lion-City-Transfer-Portable-v2.3.zip');
 
 function assertExists(p, hint) {
   if (!fs.existsSync(p)) {
@@ -102,7 +102,7 @@ const userdataDir = path.join(STAGE_DIR, 'userdata');
 fs.mkdirSync(userdataDir, { recursive: true });
 fs.writeFileSync(
   path.join(userdataDir, '存档目录说明.txt'),
-  '首次运行 Start-LionCityTransfer.bat 并开始游戏后，进度将自动保存在本目录的 save.json 中（旧版本自动备份为 save.bak.json）。\r\n从 v1.0 / v2.0 / v2.1 升级到 v2.2：直接将旧版 userdata\\save.json 复制到本目录，即可 100% 无缝继承全部英语 + STEM FSRS 记忆曲线、案件与羁绊，并立即体验图书馆复习中心与全手动拼写听写！\r\n也可在游戏内“存档/备份”中直接导入旧版 Signal-Breaker 的 save.json / SG4B1: 转移码。\r\n',
+  '首次运行 Start-LionCityTransfer.bat 并开始游戏后，进度将自动保存在本目录的 save.json 中（旧版本自动备份为 save.bak.json）。\r\n从 v1.0 / v2.0 / v2.1 / v2.2 升级到 v2.3：直接将旧版 userdata\\save.json 复制到本目录，即可 100% 无缝继承全部英语 + STEM FSRS 记忆曲线、案件、羁绊并自动补齐历史每日背词统计！\r\n也可在游戏内“存档/备份”中直接导入旧版 Signal-Breaker 的 save.json / SG4B1: 转移码。\r\n',
   'utf8',
 );
 
@@ -192,7 +192,7 @@ const bgmTotalBytes = bgmFiles.reduce(
   0,
 );
 
-// 5. Compress to release/Lion-City-Transfer-Portable-v2.2.zip via PowerShell Compress-Archive
+// 5. Compress to release/Lion-City-Transfer-Portable-v2.3.zip via PowerShell Compress-Archive
 const psCmd = `Compress-Archive -Path '${STAGE_DIR.replace(/'/g, "''")}' -DestinationPath '${ZIP_PATH.replace(/'/g, "''")}' -Force`;
 execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', psCmd], {
   stdio: 'inherit',
@@ -205,7 +205,7 @@ const zipSize = fs.statSync(ZIP_PATH).size;
 const stemSpriteCount = spriteEntries.filter(([id]) => id.startsWith('stem-')).length;
 const englishSpriteCount = spriteEntries.length - stemSpriteCount;
 
-console.log('[build-portable] Lion City Transfer v2.2 (Library Review Center + Manual Spelling + STEM) portable & CF packages built successfully!');
+console.log('[build-portable] Lion City Transfer v2.3 (Daily Word Stats + 6 New BGM Tracks + Library Review Center + STEM) portable & CF packages built successfully!');
 console.log(`  Portable dir : ${STAGE_DIR} (${stageStats.files} files, ${formatMiB(stageStats.bytes)})`);
 console.log(`  ZIP output   : ${ZIP_PATH} (${formatMiB(zipSize)})`);
 console.log(`  CF Web dir   : ${CF_WEB_DIR} (${cfStats.files} files, ${formatMiB(cfStats.bytes)})`);

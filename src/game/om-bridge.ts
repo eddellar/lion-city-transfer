@@ -16,21 +16,27 @@ import {
   normalizePersistedState,
   StorageService,
 } from '../engine/storage';
-import type {
-  BgmPresetId,
-  DiagnosticResponse,
-  OmGameBridge,
-  OmSelfTestResult,
-  PartnerSkillId,
-  PriorityTier,
-  SprintTrack,
-  StemSubjectFilter,
-  StemTier,
-  StudyScope,
-  UkUsVariantsData,
-  VocabCategory,
-  VocabItem,
+import {
+  BGM_PRESETS,
+  DEFAULT_BGM_PRESET,
+  type BgmPresetId,
+  type DiagnosticResponse,
+  type OmGameBridge,
+  type OmSelfTestResult,
+  type PartnerSkillId,
+  type PriorityTier,
+  type SprintTrack,
+  type StemSubjectFilter,
+  type StemTier,
+  type StudyScope,
+  type UkUsVariantsData,
+  type VocabCategory,
+  type VocabItem,
 } from '../types';
+import {
+  buildDailyStatsSnapshot,
+  recordDailyWordActivity,
+} from '../engine/daily-stats';
 import { EpisodeController, getEffectiveTierOrder, isStemTier } from './episode-controller';
 import {
   activatePartnerSkill,
@@ -111,6 +117,8 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       episodesCompleted: metrics.episodesCompletedCount,
       reviewSessionsCompleted: controller.getPersistedState().story.reviewSessionsCompleted ?? 0,
       spellingCorrectTotal: controller.getPersistedState().story.spellingCorrectTotal ?? 0,
+      todayUniqueWords: metrics.todayUniqueWords,
+      todayDailyGoal: metrics.todayDailyGoal,
       reviewActiveMode: hooks.reviewController?.getActiveMode() ?? null,
       campusCoins: metrics.campusCoins,
       badgesUnlocked: metrics.unlockedBadgeIds.length,
@@ -156,6 +164,13 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       episodesCompletedCount: metrics.episodesCompletedCount,
       reviewSessionsCompleted: controller.getPersistedState().story.reviewSessionsCompleted ?? 0,
       spellingCorrectTotal: controller.getPersistedState().story.spellingCorrectTotal ?? 0,
+      todayUniqueWords: metrics.todayUniqueWords,
+      todayNewWords: metrics.todayNewIntroduced,
+      todayReviewedWords: metrics.todayReviewedWords,
+      todaySpelledWords: metrics.todaySpelledWords,
+      todayDailyGoal: metrics.todayDailyGoal,
+      weekTotalWords: metrics.weekTotalWords,
+      longestStreakDays: metrics.longestStreakDays,
       campusCoins: metrics.campusCoins,
       unlockedBadgesCount: metrics.unlockedBadgeIds.length,
       storageBackend: metrics.storageBackend,
@@ -222,18 +237,23 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
 
     if (type === 'set_bgm_preset') {
       const preset = action.payload as BgmPresetId;
-      if (
-        preset === 'baroque' ||
-        preset === 'rainy_lofi' ||
-        preset === 'library_harp' ||
-        preset === 'soft_rain' ||
-        preset === 'off'
-      ) {
+      const validIds = new Set<string>(BGM_PRESETS.map((p) => p.id));
+      if (typeof preset === 'string' && validIds.has(preset)) {
         void controller.setBgmPreset(preset);
         hooks.onActionRefreshUi?.();
         return { ok: true, bgmPreset: controller.getBgmPreset(), state: getState() };
       }
       return { ok: false, error: `Invalid bgmPreset: ${String(action.payload)}` };
+    }
+
+    if (type === 'set_daily_word_goal') {
+      const goal = Number(action.payload);
+      if (Number.isFinite(goal) && goal > 0) {
+        void controller.setDailyWordGoal(goal);
+        hooks.onActionRefreshUi?.();
+        return { ok: true, dailyWordGoal: controller.getDailyWordGoal(), state: getState() };
+      }
+      return { ok: false, error: `Invalid dailyWordGoal: ${String(action.payload)}` };
     }
 
     if (type === 'set_track') {
@@ -642,15 +662,15 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       return `phases=${phasesSeen.size}, bond+${step.summary.bondXpGained}, coins+${step.summary.coinsEarned}, badge=changi_freshman`;
     });
 
-    // 12. v2.2 Untimed Manual-Advance + Kopi Focus + STEM Scope/Filter + Day-1 Case 09/10 + v1.0 Migration
+    // 12. v2.3 Untimed Manual-Advance + Kopi Focus + STEM Scope/Filter + Day-1 Case 09/10 + v1.0 Migration
     test('stem_scope_filter_and_v1_migration', () => {
       if (
-        GAME_CONFIG.version !== '2.2.0' ||
+        GAME_CONFIG.version !== '2.3.0' ||
         GAME_CONFIG.timing.manualAdvance !== true ||
         GAME_CONFIG.timing.timersEnabled !== false
       ) {
         throw new Error(
-          `Expected v2.2.0 untimed manual-advance config, got version=${GAME_CONFIG.version}, manualAdvance=${GAME_CONFIG.timing.manualAdvance}, timersEnabled=${GAME_CONFIG.timing.timersEnabled}`,
+          `Expected v2.3.0 untimed manual-advance config, got version=${GAME_CONFIG.version}, manualAdvance=${GAME_CONFIG.timing.manualAdvance}, timersEnabled=${GAME_CONFIG.timing.timersEnabled}`,
         );
       }
 
@@ -716,7 +736,7 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       });
       if (
         migrated.wasLegacySignalBreaker ||
-        migrated.state.profile.bgmPreset !== 'baroque' ||
+        migrated.state.profile.bgmPreset !== DEFAULT_BGM_PRESET ||
         migratedMuted.state.profile.bgmPreset !== 'off' ||
         migrated.state.profile.studyScope !== 'english' ||
         !migrated.state.profile.stemFilter.math ||
@@ -857,7 +877,7 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       if (!unlockedStemPioneer || stemPromptsServed < 20 || !step.summary.isStemCase) {
         throw new Error('Case 09 completion failed STEM checks or stem_pioneer badge unlock');
       }
-      return `v2.2.0 untimed+KopiFocus ok, Day-1 Case09/10 unlocked, scopes 24/32/8/56 ok, Case09 ${stemPromptsServed} STEM prompts + stem_pioneer badge`;
+      return `v2.3.0 untimed+KopiFocus ok, Day-1 Case09/10 unlocked, scopes 24/32/8/56 ok, Case09 ${stemPromptsServed} STEM prompts + stem_pioneer badge`;
     });
 
     // 13. v2.2 Library Review Center (Flashcards, Full Manual Spelling + LCS Diff, Focused Quiz, Audio Playlist & FSRS Sync)
@@ -1103,6 +1123,82 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       }
 
       return `LCS diff ok, warmup=10, flashcards+review_keeper ok, spelling(${simState.story.spellingCorrectTotal})+spelling_master ok, quiz/audio/search ok`;
+    });
+
+    // 14. v2.3 Daily Vocabulary Stats + Legacy BGM 4->6 Migration + Multi-Device Daily Log Merge
+    test('daily_word_stats_and_6track_bgm_migration', () => {
+      const musicTracks = BGM_PRESETS.filter((p) => p.id !== 'off');
+      if (musicTracks.length !== 6 || DEFAULT_BGM_PRESET !== 'morning_piano') {
+        throw new Error(`Expected 6 BGM music tracks + default morning_piano, got ${musicTracks.length}`);
+      }
+
+      // 14a. Legacy v2.2 preset migration
+      const legacyCases: Array<[string, BgmPresetId]> = [
+        ['baroque', 'morning_piano'],
+        ['rainy_lofi', 'cafe_marimba'],
+        ['library_harp', 'nylon_breeze'],
+        ['soft_rain', 'bamboo_kalimba'],
+        ['off', 'off'],
+      ];
+      for (const [oldPreset, expectedNew] of legacyCases) {
+        const base = createEmptyPersistedState(new Date('2026-12-05T10:00:00+08:00'));
+        const raw = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+        (raw.profile as Record<string, unknown>).bgmPreset = oldPreset;
+        const norm = normalizePersistedState(raw).state;
+        if (norm.profile.bgmPreset !== expectedNew) {
+          throw new Error(`Expected legacy BGM "${oldPreset}" -> "${expectedNew}", got "${norm.profile.bgmPreset}"`);
+        }
+      }
+
+      // 14b. Daily word deduplication, new vs reviewed split, goal tracking & streak calculation
+      const day1 = new Date('2026-12-05T10:00:00');
+      const day2 = new Date('2026-12-06T10:00:00');
+      const st = createEmptyPersistedState(day1);
+      st.profile.dailyWordGoal = 10;
+
+      recordDailyWordActivity(st, { wordId: 'sg4_a', isNew: true, correct: true, now: day1 });
+      recordDailyWordActivity(st, { wordId: 'sg4_a', isNew: false, correct: true, isSpellingPass: true, now: day1 });
+      recordDailyWordActivity(st, { wordId: 'sg4_b', isNew: true, correct: false, now: day1 });
+
+      recordDailyWordActivity(st, { wordId: 'sg4_a', isNew: false, correct: true, now: day2 });
+      recordDailyWordActivity(st, { wordId: 'sg4_c', isNew: true, correct: true, isSpellingPass: true, now: day2 });
+
+      const snap = buildDailyStatsSnapshot(st, controller.bankById, day2);
+      if (
+        snap.today.uniqueWords !== 2 ||
+        snap.today.newWords !== 1 ||
+        snap.today.reviewedWords !== 1 ||
+        snap.today.spelledWords !== 1 ||
+        snap.today.goalProgressPct !== 20 ||
+        snap.today.goalReached ||
+        snap.currentStreakDays !== 2 ||
+        snap.longestStreakDays !== 2 ||
+        snap.last14Days.length !== 14 ||
+        snap.last30Days.length !== 30
+      ) {
+        throw new Error(`DailyStatsSnapshot mismatch: ${JSON.stringify(snap.today)}, streak=${snap.currentStreakDays}`);
+      }
+
+      // Add 8 more unique words on day2 -> reaches 10/10 daily goal!
+      for (let i = 0; i < 8; i += 1) {
+        recordDailyWordActivity(st, { wordId: `sg4_extra_${i}`, isNew: true, correct: true, now: day2 });
+      }
+      const snapGoal = buildDailyStatsSnapshot(st, controller.bankById, day2);
+      if (snapGoal.today.uniqueWords !== 10 || !snapGoal.today.goalReached) {
+        throw new Error(`Expected daily goal reached at 10/10, got ${JSON.stringify(snapGoal.today)}`);
+      }
+
+      // 14c. Cross-device dailyStudyLogs merge preserves both devices' unique words
+      const svc = new StorageService();
+      const stOther = createEmptyPersistedState(day2);
+      recordDailyWordActivity(stOther, { wordId: 'sg4_d', isNew: true, correct: true, now: day2 });
+      const { merged } = svc.mergeImportedState(st, stOther);
+      const mergedSnap = buildDailyStatsSnapshot(merged, controller.bankById, day2);
+      if (mergedSnap.today.uniqueWords !== 11 || mergedSnap.today.newWords !== 10) {
+        throw new Error(`Merged dailyStudyLogs mismatch: ${JSON.stringify(mergedSnap.today)}`);
+      }
+
+      return `6 new BGM tracks + legacy migration ok, daily stats dedup/goal/2d-streak/merge ok`;
     });
 
     const passed = results.every((r) => r.passed);

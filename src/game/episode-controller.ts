@@ -1,6 +1,13 @@
 import { GAME_CONFIG } from '../config';
 import type { AudioEngine } from '../engine/audio';
 import { checkSpellingAttempt } from '../engine/bre-spelling';
+import {
+  buildDailyStatsSnapshot,
+  clampDailyWordGoal,
+  recordDailySessionFinished,
+  recordDailyWordActivity,
+  touchDailyActiveStreak,
+} from '../engine/daily-stats';
 import { applyDiagnosticToCards } from '../engine/diagnostic';
 import { DistractorEngine, recordConfusion, shuffle } from '../engine/distractor';
 import {
@@ -41,19 +48,21 @@ import {
   getCharacterBondMilestone,
   pickCharacterQuip,
 } from '../story/characters';
-import type {
-  ActiveDialogueState,
-  ActiveEpisodeMeta,
-  ActivePartnerSkill,
-  AnswerEvaluation,
-  AppMode,
-  AudioModeKind,
-  BackdropId,
-  BgmPresetId,
-  CaseProgressView,
-  CharacterId,
-  CourtCalloutKind,
-  DiagnosticResult,
+import {
+  DEFAULT_BGM_PRESET,
+  type ActiveDialogueState,
+  type ActiveEpisodeMeta,
+  type ActivePartnerSkill,
+  type AnswerEvaluation,
+  type AppMode,
+  type AudioModeKind,
+  type BackdropId,
+  type BgmPresetId,
+  type CaseProgressView,
+  type CharacterId,
+  type CourtCalloutKind,
+  type DailyStatsSnapshot,
+  type DiagnosticResult,
   DistractorIndex,
   EmotionId,
   EpisodeHudSnapshot,
@@ -311,7 +320,20 @@ export class EpisodeController {
   }
 
   getBgmPreset(): BgmPresetId {
-    return this.state.profile.bgmPreset ?? (this.state.profile.bgmMuted ? 'off' : 'baroque');
+    return this.state.profile.bgmPreset ?? (this.state.profile.bgmMuted ? 'off' : DEFAULT_BGM_PRESET);
+  }
+
+  getDailyWordGoal(): number {
+    return clampDailyWordGoal(this.state.profile.dailyWordGoal);
+  }
+
+  getDailyStatsSnapshot(now: Date = new Date()): DailyStatsSnapshot {
+    return buildDailyStatsSnapshot(this.state, this.bankById, now);
+  }
+
+  async setDailyWordGoal(goal: number): Promise<void> {
+    this.state.profile.dailyWordGoal = clampDailyWordGoal(goal);
+    await this.storage.saveState(this.state);
   }
 
   getNextRecommendedEpisode(): CaseEpisodeScript {
@@ -612,11 +634,16 @@ export class EpisodeController {
       STEM_Lab: { ...tierBreakdown.STEM_Lab },
     };
 
-    const todayNewIntroduced = (this.state.profile.dailyNewIntroduced[today] ?? []).length;
+    const dailyStats = this.getDailyStatsSnapshot(now);
+    const todayNewIntroduced = Math.max(
+      (this.state.profile.dailyNewIntroduced[today] ?? []).length,
+      dailyStats.today.newWords,
+    );
     const todayNewCap = computeDailyNewAllowance(this.state.profile, dueNowCount);
-    const todayReviewsCompleted = this.state.sessions
-      .filter((s) => s.startedAt.slice(0, 10) === today)
+    const sessionAttemptsToday = this.state.sessions
+      .filter((s) => toIsoDate(new Date(s.startedAt)) === today)
       .reduce((acc, s) => acc + s.retrievals, 0);
+    const todayReviewsCompleted = Math.max(sessionAttemptsToday, dailyStats.today.attempts);
 
     const recentSessions = this.state.sessions.slice(-10);
     const avgArpm =
@@ -714,6 +741,15 @@ export class EpisodeController {
       todayNewIntroduced,
       todayNewCap,
       todayReviewsCompleted,
+      todayUniqueWords: dailyStats.today.uniqueWords,
+      todayReviewedWords: dailyStats.today.reviewedWords,
+      todaySpelledWords: dailyStats.today.spelledWords,
+      todayDailyGoal: dailyStats.dailyGoal,
+      todayGoalReached: dailyStats.today.goalReached,
+      todayAccuracyPct: dailyStats.today.accuracyPct,
+      todayStudyMinutes: dailyStats.today.studyMinutes,
+      weekTotalWords: dailyStats.weekTotalWords,
+      longestStreakDays: dailyStats.longestStreakDays,
       avgArpm,
       sprintDay,
       sprintTotalDays,
@@ -1658,6 +1694,15 @@ export class EpisodeController {
       this.state.cards[item.id] = card;
     }
 
+    recordDailyWordActivity(this.state, {
+      wordId: item.id,
+      isNew: wasFresh,
+      correct: recallSucceeded,
+      isSpellingPass: recallSucceeded && prompt.inputMode === 'production',
+      examLockedNow,
+      now,
+    });
+
     // Expressive quips & live portrait emotions
     const trigger = !recallSucceeded
       ? 'onMiss'
@@ -1933,20 +1978,10 @@ export class EpisodeController {
     const coinsEarned = script.rewardCoins + (caseJustSolved ? 40 : 0) + badgeCoins;
     this.state.story.campusCoins += coinsEarned;
 
-    // 3. Update Daily Streak & Session Log
+    // 3. Update Daily Streak, Daily Study Log & Session Log
     const today = toIsoDate(endedNow);
-    const prevDate = this.state.profile.lastActiveDate;
-    if (!prevDate) {
-      this.state.profile.currentStreakDays = 1;
-    } else if (prevDate !== today) {
-      const diffDays = Math.round(
-        (new Date(`${today}T00:00:00`).getTime() - new Date(`${prevDate}T00:00:00`).getTime()) /
-          86400_000,
-      );
-      this.state.profile.currentStreakDays =
-        diffDays === 1 ? this.state.profile.currentStreakDays + 1 : 1;
-    }
-    this.state.profile.lastActiveDate = today;
+    touchDailyActiveStreak(this.state.profile, today);
+    recordDailySessionFinished(this.state, durationMs, endedNow);
     this.state.profile.totalRunsCompleted += 1;
     this.state.profile.totalRetrievals += this.totalRetrievals;
 

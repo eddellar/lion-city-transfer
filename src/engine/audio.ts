@@ -1,5 +1,6 @@
 import {
   BGM_PRESETS,
+  DEFAULT_BGM_PRESET,
   type AudioManifest,
   type AudioModeKind,
   type BgmPresetId,
@@ -39,21 +40,17 @@ const BGM_FILE_BY_PRESET: Record<BgmPresetId, string | null> = Object.fromEntrie
   BGM_PRESETS.map((p) => [p.id, p.file]),
 ) as Record<BgmPresetId, string | null>;
 
+const VALID_BGM_PRESET_IDS = new Set<string>(BGM_PRESETS.map((p) => p.id));
+
 function isValidBgmPreset(val: unknown): val is BgmPresetId {
-  return (
-    val === 'baroque' ||
-    val === 'rainy_lofi' ||
-    val === 'library_harp' ||
-    val === 'soft_rain' ||
-    val === 'off'
-  );
+  return typeof val === 'string' && VALID_BGM_PRESET_IDS.has(val);
 }
 
 /**
  * Dual-mode British English Audio + Procedural Courtroom SFX + Studio Memory-Aid MP3 BGM Engine.
  * - Priority 1: Pre-baked mono MP3 sprite slices (<20 ms latency, 5 ms fade, max 2 sprites pre-warmed/episode).
  * - Priority 2: Browser Web Speech API locked to en-GB (also handles Diagnostic items).
- * - BGM: Lazy-loaded seamless studio MP3 loops (`baroque`, `rainy_lofi`, `library_harp`, `soft_rain`, `off`)
+ * - BGM: Lazy-loaded seamless studio MP3 loops (6 brand-new v2.3 light music tracks + 'off')
  *   with 0.35 s crossfades, `visibilitychange` auto-pause, and smooth 0.22x ducking during UK pronunciation!
  */
 export class AudioEngine {
@@ -74,8 +71,8 @@ export class AudioEngine {
   // Studio Memory-Aid MP3 BGM state (lazy-loaded per preset, seamless AudioBufferSourceNode loop)
   private bgmMasterGain: GainNode | null = null;
   private bgmTrack: BgmTrackId | null = null;
-  private bgmPreset: BgmPresetId = 'baroque';
-  private lastActiveBgmPreset: Exclude<BgmPresetId, 'off'> = 'baroque';
+  private bgmPreset: BgmPresetId = DEFAULT_BGM_PRESET;
+  private lastActiveBgmPreset: Exclude<BgmPresetId, 'off'> = DEFAULT_BGM_PRESET;
   private bgmWanted = false;
   private readonly bgmBuffers = new Map<BgmPresetId, AudioBuffer>();
   private readonly bgmLoading = new Map<BgmPresetId, Promise<AudioBuffer | null>>();
@@ -100,7 +97,7 @@ export class AudioEngine {
       if (bgmPreset !== 'off') this.lastActiveBgmPreset = bgmPreset;
     } else {
       this.bgmMuted = bgmMuted;
-      this.bgmPreset = bgmMuted ? 'off' : 'baroque';
+      this.bgmPreset = bgmMuted ? 'off' : DEFAULT_BGM_PRESET;
     }
     this.refreshUkVoice();
     this.bindVisibilityListener();

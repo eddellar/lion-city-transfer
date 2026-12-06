@@ -266,7 +266,14 @@ export class EpisodeSummaryModal {
 
   constructor(
     summary: EpisodeSummary,
-    callbacks: { onNextEpisode: () => void; onReturnHub: () => void }
+    callbacks: { onNextEpisode: () => void; onReturnHub: () => void },
+    todayProgress?: {
+      uniqueWords: number;
+      newWords: number;
+      reviewedWords: number;
+      goal: number;
+      goalReached: boolean;
+    }
   ) {
     this.element = document.createElement('div');
     this.element.className = 'modal-backdrop';
@@ -276,6 +283,18 @@ export class EpisodeSummaryModal {
 
     const partner = CHARACTERS[summary.partnerId];
     const accPct = Math.round(summary.accuracy * 100);
+    const todayBannerHtml = todayProgress
+      ? `
+          <div class="redpen-section" style="background:${todayProgress.goalReached ? '#ECFDF5' : '#F0F9FF'};border-color:${todayProgress.goalReached ? '#10B981' : '#0284C7'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:0.86rem;color:var(--ink)">📊 今日已背诵 ${todayProgress.uniqueWords} / ${todayProgress.goal} 词</strong>
+              <span class="pill ${todayProgress.goalReached ? 'pill-emerald' : 'pill-sky'}" style="font-size:0.72rem">
+                ${todayProgress.goalReached ? '🎉 今日目标达成' : `新学 ${todayProgress.newWords} · 复习 ${todayProgress.reviewedWords}`}
+              </span>
+            </div>
+          </div>
+        `
+      : '';
     const badgesHtml =
       summary.newlyUnlockedBadges.length > 0
         ? `
@@ -341,6 +360,7 @@ export class EpisodeSummaryModal {
           </div>
         </div>
 
+        ${todayBannerHtml}
         ${badgesHtml}
 
         <div class="modal-actions">
@@ -1056,19 +1076,9 @@ export class DiagnosticReportModal {
 
 
 export function getBgmPresetShortLabel(preset: BgmPresetId): string {
-  switch (preset) {
-    case 'baroque':
-      return '🎵 巴洛克钢琴';
-    case 'rainy_lofi':
-      return '🎵 细雨电钢';
-    case 'library_harp':
-      return '🎵 静谧竖琴';
-    case 'soft_rain':
-      return '🎵 细雨白噪';
-    case 'off':
-    default:
-      return '🎵 轻音乐关';
-  }
+  const meta = BGM_PRESETS.find((p) => p.id === preset);
+  if (!meta || preset === 'off') return '🎵 轻音乐关';
+  return `🎵 ${meta.shortLabelCn}`;
 }
 
 export function getBgmPresetCompactHudLabel(preset: BgmPresetId): string {
@@ -1118,50 +1128,49 @@ export class BgmPresetModal {
   }
 
   private render(): void {
-    const rowsHtml = BGM_PRESETS.map((p) => {
+    const musicTracks = BGM_PRESETS.filter((p) => p.id !== 'off');
+    const offPreset = BGM_PRESETS.find((p) => p.id === 'off')!;
+
+    const renderRow = (p: (typeof BGM_PRESETS)[number], extraCls = ''): string => {
       const isActive = p.id === this.activePreset;
-      const hint =
-        p.id === 'baroque'
-          ? '60 BPM α波慢板钢琴 · 温和助记'
-          : p.id === 'rainy_lofi'
-            ? '新加坡午后细雨 + 温暖电钢和弦'
-            : p.id === 'library_harp'
-              ? '图书馆木吉他与竖琴柔波 · 深度静心'
-              : p.id === 'soft_rain'
-                ? '无旋律热带细雨声 · 专注隔音不抢词'
-                : '完全静音，仅保留英式发音与交互音效';
       return `
         <button
           type="button"
-          class="bgm-preset-row ${isActive ? 'is-active' : ''}"
+          class="bgm-preset-row ${isActive ? 'is-active' : ''} ${extraCls}"
           data-bgm-preset="${p.id}"
           aria-pressed="${isActive}"
         >
           <span class="bgm-preset-icon" aria-hidden="true">${p.icon}</span>
           <span class="bgm-preset-text">
             <strong>${escapeHtml(p.labelCn)}</strong>
-            <span class="bgm-preset-sub">${escapeHtml(p.labelEn)} &middot; ${escapeHtml(hint)}</span>
+            <span class="bgm-preset-sub">${escapeHtml(p.labelEn)} &middot; ${escapeHtml(p.descCn)}</span>
           </span>
-          <span class="bgm-preset-status">${isActive ? (p.id === 'off' ? '已关闭 ✓' : '播放中 ✓') : '试听'}</span>
+          <span class="bgm-preset-status">${isActive ? (p.id === 'off' ? '已关闭 ✓' : '播放中 ✓') : p.id === 'off' ? '关闭' : '试听'}</span>
         </button>
       `;
-    }).join('');
+    };
+
+    const tracksHtml = musicTracks.map((p) => renderRow(p)).join('');
+    const offHtml = renderRow(offPreset, 'is-off-row');
 
     this.element.innerHTML = `
       <div class="modal-card bgm-picker-card" data-bgm-picker="panel">
         <div class="modal-header">
           <div>
-            <span class="pill pill-sky">🎧 助学记忆轻音乐</span>
+            <span class="pill pill-sky">🎧 6 首全新助学轻音乐</span>
             <h2 class="modal-title" style="margin-top:5px">选择学习背景轻音乐</h2>
-            <p class="modal-sub">已按 -22 dB 柔和混音调校；播放英式单词读音时自动轻柔闪避，绝不干扰听力。</p>
+            <p class="modal-sub">6 首全新纯音乐已按 -22 dB 柔和调校；播放英式单词读音时自动轻柔闪避，专注不干扰听力。</p>
           </div>
           <button type="button" class="btn btn-sm" data-bgm-picker="close" aria-label="关闭轻音乐面板">✕</button>
         </div>
-        <div class="bgm-preset-list" role="group" aria-label="轻音乐曲目列表">
-          ${rowsHtml}
+        <div class="bgm-preset-grid" role="group" aria-label="轻音乐曲目列表">
+          ${tracksHtml}
+        </div>
+        <div class="bgm-preset-off-wrap">
+          ${offHtml}
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-hero" data-bgm-picker="done" style="min-height:48px;width:100%">
+          <button type="button" class="btn btn-hero" data-bgm-picker="done" style="min-height:46px;width:100%">
             ✓ 完成
           </button>
         </div>

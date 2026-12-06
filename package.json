@@ -1,10 +1,10 @@
 {
   "name": "lion-city-transfer",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN README.md",
-  "description": "Lion City Transfer Student (狮城转学生：校园大侦探) — Anime Visual Novel x Ace Attorney vocabulary adventure for Singapore Sec 4 GCE O-Level English (1184) & STEM (Math/Physics/Chemistry) with FSRS-5, Library Review Center, full manual spelling, offline UK audio & memory-aid BGM.",
+  "description": "Lion City Transfer Student (狮城转学生：校园大侦探) — Anime Visual Novel x Ace Attorney vocabulary adventure for Singapore Sec 4 GCE O-Level English (1184) & STEM (Math/Physics/Chemistry) with FSRS-5, Daily Vocabulary Stats, Library Review Center, full manual spelling, offline UK audio & 6 studio memory-aid BGM tracks.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4176",
     "build": "vite build",

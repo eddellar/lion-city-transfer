@@ -11,11 +11,11 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const CF_WEB_DIR = path.join(ROOT_DIR, 'release', 'cf-web');
 const PORTABLE_STAGE_DIR = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable');
-const PORTABLE_ZIP_PATH = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable-v2.2.zip');
+const PORTABLE_ZIP_PATH = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable-v2.3.zip');
 
-const EXPECTED_VERSION = '2.2.0';
+const EXPECTED_VERSION = '2.3.0';
 const EXPECTED_BADGE_COUNT = 16;
-const EXPECTED_SELFTEST_COUNT = 13;
+const EXPECTED_SELFTEST_COUNT = 14;
 const EXPECTED_BANK_ITEMS = 2750;
 const EXPECTED_ENGLISH_TOTAL = 2150;
 const EXPECTED_STEM_TOTAL = 600;
@@ -62,10 +62,12 @@ const EXPECTED_SPRITES = [
   'stem-06.mp3',
 ];
 const EXPECTED_BGM_TRACKS = [
-  'bgm-baroque-piano.mp3',
-  'bgm-rainy-lofi.mp3',
-  'bgm-library-harp.mp3',
-  'bgm-soft-rain.mp3',
+  'bgm-morning-piano.mp3',
+  'bgm-nylon-breeze.mp3',
+  'bgm-starlight-musicbox.mp3',
+  'bgm-bamboo-kalimba.mp3',
+  'bgm-cafe-marimba.mp3',
+  'bgm-botanic-strings.mp3',
 ];
 const EXPECTED_ART_WEBPS = [
   'bg-campus.webp',
@@ -762,25 +764,29 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
     }
     await checkOverflow(cdp, sessionId, 'desktop-campus-hub-english-1280x720');
 
-    // 3b. Verify Studio Memory-Aid MP3 BGM Preset Switcher (lazy-loads rainy_lofi on selection, 0 overflow!)
-    if (bootState.bgmPreset !== 'baroque') {
-      throw new Error(`Expected default bgmPreset="baroque", got ${bootState.bgmPreset}`);
+    // 3b. Verify Studio 6-Track Memory-Aid MP3 BGM Preset Switcher (lazy-loads nylon_breeze on selection, 0 overflow!)
+    if (bootState.bgmPreset !== 'morning_piano') {
+      throw new Error(`Expected default bgmPreset="morning_piano", got ${bootState.bgmPreset}`);
     }
     await cdp.eval('document.querySelector("[data-hub=\\"bgm\\"]").click()', { sessionId });
     await cdp.waitFor(
-      'Boolean(document.querySelector("[data-bgm-picker=\\"panel\\"]")) && document.querySelectorAll("[data-bgm-preset]").length === 5',
-      { sessionId, label: 'Desktop Hub BgmPresetModal open' },
+      'Boolean(document.querySelector("[data-bgm-picker=\\"panel\\"]")) && document.querySelectorAll("[data-bgm-preset]").length === 7',
+      { sessionId, label: 'Desktop Hub BgmPresetModal open (6 tracks + off)' },
     );
     await checkOverflow(cdp, sessionId, 'desktop-bgm-picker-1280x720');
-    await cdp.eval('document.querySelector("[data-bgm-preset=\\"rainy_lofi\\"]").click()', { sessionId });
-    await cdp.waitFor('window.__omGame.getState().bgmPreset === "rainy_lofi"', {
+    if (screenshotsDir) {
+      await sleep(220);
+      await capturePng(cdp, sessionId, path.join(screenshotsDir, 'bgm-picker-desktop.png'));
+    }
+    await cdp.eval('document.querySelector("[data-bgm-preset=\\"nylon_breeze\\"]").click()', { sessionId });
+    await cdp.waitFor('window.__omGame.getState().bgmPreset === "nylon_breeze"', {
       sessionId,
-      label: 'BGM preset switched to rainy_lofi',
+      label: 'BGM preset switched to nylon_breeze',
     });
     const bgmDeadline = Date.now() + 4000;
     while (
       Date.now() < bgmDeadline &&
-      !tracker.bgmResponses.some((r) => r.status === 200 && r.mimeType.includes('audio/mpeg') && r.url.includes('bgm-rainy-lofi.mp3'))
+      !tracker.bgmResponses.some((r) => r.status === 200 && r.mimeType.includes('audio/mpeg') && r.url.includes('bgm-nylon-breeze.mp3'))
     ) {
       await sleep(80);
     }
@@ -791,13 +797,31 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
           .map((r) => path.basename(new URL(r.url).pathname)),
       ),
     ];
-    if (!fetchedBgmFiles.includes('bgm-rainy-lofi.mp3') || fetchedBgmFiles.length > 2) {
-      throw new Error(`Expected lazy BGM fetch of bgm-rainy-lofi.mp3 (<=2 files), got [${fetchedBgmFiles.join(', ')}]`);
+    if (!fetchedBgmFiles.includes('bgm-nylon-breeze.mp3') || fetchedBgmFiles.length > 2) {
+      throw new Error(`Expected lazy BGM fetch of bgm-nylon-breeze.mp3 (<=2 files), got [${fetchedBgmFiles.join(', ')}]`);
     }
     await cdp.eval('document.querySelector("[data-bgm-picker=\\"done\\"]").click()', { sessionId });
     await cdp.waitFor('!document.querySelector("[data-bgm-picker=\\"panel\\"]")', {
       sessionId,
       label: 'Close BgmPresetModal on Hub',
+    });
+
+    // 3c. Verify v2.3 Daily Vocabulary Statistics Modal (14-day chart + 30-day calendar + goal switcher, 0 overflow!)
+    await cdp.eval('document.querySelector("[data-hub=\\"daily-stats\\"]").click()', { sessionId });
+    await cdp.waitFor(
+      'Boolean(document.querySelector("[data-dstats=\\"panel\\"]")) && document.querySelectorAll("[data-dstats=\\"chart-14d\\"] [data-dstats-day]").length === 14 && document.querySelectorAll("[data-dstats=\\"calendar-30d\\"] [data-dstats-day]").length === 30',
+      { sessionId, label: 'Desktop DailyStatsModal open (14d chart + 30d calendar)' },
+    );
+    await checkOverflow(cdp, sessionId, 'desktop-daily-stats-1280x720');
+    await cdp.eval('document.querySelector("[data-dstats-goal=\\"30\\"]").click()', { sessionId });
+    await cdp.waitFor('window.__omGame.getState().todayDailyGoal === 30', {
+      sessionId,
+      label: 'Daily word goal updated to 30',
+    });
+    await cdp.eval('document.querySelector("[data-dstats=\\"close-btn\\"]").click()', { sessionId });
+    await cdp.waitFor('!document.querySelector("[data-dstats=\\"panel\\"]")', {
+      sessionId,
+      label: 'Close DailyStatsModal on Hub',
     });
 
     // 4. Test StudyScope switcher (english 2,150 -> stem 600 -> 4 STEM subject chips + at-least-1 guard -> all 2,750 -> stem 600)
@@ -1618,13 +1642,32 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
       label: 'Review Center BgmPresetModal close',
     });
 
-    // Clean exit back to Hub & confirm 0 console/timer errors after exiting Audio Immersion + Review Center
+    // Clean exit back to Hub & verify v2.3 Daily Stats shows today's real learned/reviewed words!
     await cdp.eval('document.querySelector("[data-review=\\"back-hub\\"]").click()', { sessionId });
     await cdp.waitFor('Boolean(document.querySelector("[data-hub=\\"open-review\\"]"))', {
       sessionId,
       label: 'Return to Hub after 5-Tab Review Center QA',
     });
-    await sleep(300);
+    await sleep(250);
+    if (screenshotsDir) {
+      await capturePng(cdp, sessionId, path.join(screenshotsDir, 'hub-v23-desktop.png'));
+    }
+    await cdp.eval('document.querySelector("[data-hub=\\"daily-stats-tile\\"]").click()', { sessionId });
+    await cdp.waitFor(
+      'Boolean(document.querySelector("[data-dstats=\\"panel\\"]")) && Number(document.querySelector("[data-dstats=\\"today-unique\\"]")?.textContent || 0) >= 15 && document.querySelectorAll(".dstats-word-row").length >= 10',
+      { sessionId, label: 'Post-session DailyStatsModal populated with today words' },
+    );
+    await checkOverflow(cdp, sessionId, 'desktop-daily-stats-populated-1280x720');
+    if (screenshotsDir) {
+      await sleep(220);
+      await capturePng(cdp, sessionId, path.join(screenshotsDir, 'daily-stats-desktop.png'));
+    }
+    await cdp.eval('document.querySelector("[data-dstats=\\"close\\"]").click()', { sessionId });
+    await cdp.waitFor('!document.querySelector("[data-dstats=\\"panel\\"]")', {
+      sessionId,
+      label: 'Close populated DailyStatsModal',
+    });
+    await sleep(200);
 
     const finalDesktopStats = await cdp.eval('window.__omGame.getStats()', { sessionId });
     assertCleanErrors(tracker, 'desktop-1280x720');
@@ -1672,6 +1715,31 @@ async function runMobileFlow(cdp, baseUrl, screenshotsDir) {
     await sleep(300);
     await verifyLoadedImages(cdp, sessionId, 'mobile-stem-hub');
     await checkOverflow(cdp, sessionId, 'mobile-stem-hub-390x844');
+
+    // Verify DailyStatsModal & 6-track BgmPresetModal have 0 horizontal overflow on 390x844 mobile!
+    await cdp.eval('document.querySelector("[data-hub=\\"daily-stats\\"]").click()', { sessionId });
+    await cdp.waitFor('Boolean(document.querySelector("[data-dstats=\\"panel\\"]"))', {
+      sessionId,
+      label: 'Mobile DailyStatsModal open',
+    });
+    await checkOverflow(cdp, sessionId, 'mobile-daily-stats-390x844');
+    await cdp.eval('document.querySelector("[data-dstats=\\"close\\"]").click()', { sessionId });
+    await cdp.waitFor('!document.querySelector("[data-dstats=\\"panel\\"]")', {
+      sessionId,
+      label: 'Mobile DailyStatsModal close',
+    });
+
+    await cdp.eval('document.querySelector("[data-hub=\\"bgm\\"]").click()', { sessionId });
+    await cdp.waitFor('Boolean(document.querySelector("[data-bgm-picker=\\"panel\\"]"))', {
+      sessionId,
+      label: 'Mobile BgmPresetModal open',
+    });
+    await checkOverflow(cdp, sessionId, 'mobile-bgm-picker-390x844');
+    await cdp.eval('document.querySelector("[data-bgm-picker=\\"close\\"]").click()', { sessionId });
+    await cdp.waitFor('!document.querySelector("[data-bgm-picker=\\"panel\\"]")', {
+      sessionId,
+      label: 'Mobile BgmPresetModal close',
+    });
 
     // Start Day-1 unlocked Case 09 Physics Lab -> skip intro dialogue into active split-stage STEM duel
     await cdp.eval('document.querySelector("[data-hub-case=\\"case-09\\"]").click()', { sessionId });
@@ -1844,7 +1912,7 @@ async function runMobileFlow(cdp, baseUrl, screenshotsDir) {
     // Verify Mobile 390x844 BGM Preset Switcher modal opens with 0 horizontal overflow and >=52px rows
     await cdp.eval('document.querySelector("[data-review=\\"bgm\\"]").click()', { sessionId });
     await cdp.waitFor(
-      'Boolean(document.querySelector("[data-bgm-picker=\\"panel\\"]")) && document.querySelectorAll("[data-bgm-preset]").length === 5',
+      'Boolean(document.querySelector("[data-bgm-picker=\\"panel\\"]")) && document.querySelectorAll("[data-bgm-preset]").length === 7',
       { sessionId, label: 'Mobile Review Center BgmPresetModal open' },
     );
     await checkOverflow(cdp, sessionId, 'mobile-bgm-picker-390x844');
@@ -2069,15 +2137,15 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
         throw new Error(`Expected portable-file + 2750 words + v2.1 untimed, got ${JSON.stringify({ statsA, stateA })}`);
       }
 
-      // Switch to STEM mode, customize stemFilter (chem: false), and pick rainy_lofi BGM preset so cross-PC restore verifies all three!
+      // Switch to STEM mode, customize stemFilter (chem: false), and pick cafe_marimba BGM preset so cross-PC restore verifies all three!
       await cdp.eval('document.querySelector("[data-hub=\\"scope-stem\\"]").click()', { sessionId: tabA.sessionId });
       await cdp.waitFor('window.__omGame.getState().studyScope === "stem"', { sessionId: tabA.sessionId, label: 'Portable scope->stem' });
       await cdp.eval('document.querySelector("[data-hub=\\"stem-chem\\"]").click()', { sessionId: tabA.sessionId });
       await cdp.waitFor('window.__omGame.getState().stemFilter?.chem === false', { sessionId: tabA.sessionId, label: 'Portable chem->false' });
       await cdp.eval('document.querySelector("[data-hub=\\"bgm\\"]").click()', { sessionId: tabA.sessionId });
-      await cdp.waitFor('Boolean(document.querySelector("[data-bgm-preset=\\"rainy_lofi\\"]"))', { sessionId: tabA.sessionId, label: 'Portable BGM modal' });
-      await cdp.eval('document.querySelector("[data-bgm-preset=\\"rainy_lofi\\"]").click()', { sessionId: tabA.sessionId });
-      await cdp.waitFor('window.__omGame.getState().bgmPreset === "rainy_lofi"', { sessionId: tabA.sessionId, label: 'Portable bgmPreset->rainy_lofi' });
+      await cdp.waitFor('Boolean(document.querySelector("[data-bgm-preset=\\"cafe_marimba\\"]"))', { sessionId: tabA.sessionId, label: 'Portable BGM modal' });
+      await cdp.eval('document.querySelector("[data-bgm-preset=\\"cafe_marimba\\"]").click()', { sessionId: tabA.sessionId });
+      await cdp.waitFor('window.__omGame.getState().bgmPreset === "cafe_marimba"', { sessionId: tabA.sessionId, label: 'Portable bgmPreset->cafe_marimba' });
       await cdp.eval('document.querySelector("[data-bgm-picker=\\"done\\"]").click()', { sessionId: tabA.sessionId });
       await cdp.waitFor('!document.querySelector("[data-bgm-picker=\\"panel\\"]")', { sessionId: tabA.sessionId, label: 'Portable close BGM modal' });
 
@@ -2152,7 +2220,9 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
             const parsed = JSON.parse(raw);
             if (
               parsed?.profile?.studyScope === 'stem' &&
-              parsed?.profile?.bgmPreset === 'rainy_lofi' &&
+              parsed?.profile?.bgmPreset === 'cafe_marimba' &&
+              parsed?.profile?.dailyStudyLogs &&
+              Object.keys(parsed.profile.dailyStudyLogs).length >= 1 &&
               parsed?.profile?.stemFilter?.chem === false &&
               parsed?.cards &&
               Object.keys(parsed.cards).length >= 5 &&
@@ -2220,7 +2290,8 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
       restoredCoins = statsB.campusCoins;
       if (
         statsB.storageBackend !== 'portable-file' ||
-        stateB.bgmPreset !== 'rainy_lofi' ||
+        stateB.bgmPreset !== 'cafe_marimba' ||
+        statsB.todayUniqueWords < 15 ||
         statsB.studyScope !== 'stem' ||
         statsB.stemFilter?.math !== true ||
         statsB.stemFilter?.physics !== true ||
@@ -2232,7 +2303,7 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
         restoredBadges < 2 ||
         restoredCoins <= 0
       ) {
-        throw new Error(`Cross-PC v2.2 restore failed: ${JSON.stringify({ statsB, bgmPreset: stateB.bgmPreset })}`);
+        throw new Error(`Cross-PC v2.3 restore failed: ${JSON.stringify({ statsB, bgmPreset: stateB.bgmPreset })}`);
       }
       // Verify both stem_pioneer & review_keeper badges are visibly unlocked on restored PC #2 in the 16-Badge wall
       await cdp.eval('document.querySelector("[data-hub=\\"badges\\"]").click()', { sessionId: tabB.sessionId });
@@ -2447,13 +2518,13 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
       const stateC = await cdp.eval('window.__omGame.getState()', { sessionId: tabC.sessionId });
       const statsC = await cdp.eval('window.__omGame.getStats()', { sessionId: tabC.sessionId });
       if (
-        stateC.bgmPreset !== 'baroque' ||
+        stateC.bgmPreset !== 'morning_piano' ||
         statsC.episodesCompletedCount !== 1 ||
         statsC.examLockedCount < 1 ||
         statsC.reviewSessionsCompleted !== 0 ||
         statsC.spellingCorrectTotal !== 0
       ) {
-        throw new Error(`Direct v2.1->v2.2 migration failed (expected bgmPreset="baroque"): ${JSON.stringify({ stateC, statsC })}`);
+        throw new Error(`Direct v2.1->v2.3 migration failed (expected bgmPreset="morning_piano"): ${JSON.stringify({ stateC, statsC })}`);
       }
       assertCleanErrors(tabC.tracker, 'portable-v21-disk-upgrade');
     } finally {
@@ -2493,10 +2564,10 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
 async function main() {
   const { screenshotsDir, port, portablePort, skipPortable } = parseArgs(process.argv.slice(2));
 
-  console.log('[QA] 1. Auditing dist/, release/cf-web/, and Portable stage assets (v2.2 Library Review Center)...');
+  console.log('[QA] 1. Auditing dist/, release/cf-web/, and Portable stage assets (v2.3 Daily Stats + 6 New BGM Tracks)...');
   const audit = auditBundles();
   console.log(
-    `[PASS] Static audit: dist=${audit.fileCount} files (${(audit.totalBytes / 1024 / 1024).toFixed(2)} MiB), cf-web=${audit.cfFileCount} files (${(audit.cfBytes / 1024 / 1024).toFixed(2)} MiB + _headers), ${audit.packCount}/8 packs (2750 words), ${audit.spriteCount}/28 MP3 sprites, ${audit.bgmCount}/4 BGM MP3s, ${audit.artCount}/8 WebP art, 0 external URLs`,
+    `[PASS] Static audit: dist=${audit.fileCount} files (${(audit.totalBytes / 1024 / 1024).toFixed(2)} MiB), cf-web=${audit.cfFileCount} files (${(audit.cfBytes / 1024 / 1024).toFixed(2)} MiB + _headers), ${audit.packCount}/8 packs (2750 words), ${audit.spriteCount}/28 MP3 sprites, ${audit.bgmCount}/6 BGM MP3s, ${audit.artCount}/8 WebP art, 0 external URLs`,
   );
 
   const server = await startServeProcess(port);
@@ -2506,7 +2577,7 @@ async function main() {
   try {
     await cdp.connect();
 
-    console.log(`[QA] 2. Running 1280x720 desktop v2.2 Case 09 + All 5 Library Review Center Tabs E2E flow against ${server.url}...`);
+    console.log(`[QA] 2. Running 1280x720 desktop v2.3 Case 09 + Daily Stats + 6-Track BGM + All 5 Review Center Tabs E2E flow against ${server.url}...`);
     const desktop = await runDesktopFlow(cdp, server.url, screenshotsDir);
     console.log(
       `[PASS] Desktop 1280x720: v${EXPECTED_VERSION} (${desktop.totalBankItems} words), selfTests=${desktop.selfTestsCount}/${desktop.selfTestsCount}, getState=${desktop.stateBytes}B (<4 KiB), Day-1 warmup PASS, Case 09 untimed PASS (stem_pioneer), Review Center 5/5 tabs PASS (Flashcards requeue + review_keeper, Full Manual Spelling LCS diff + 1200ms zero auto-flip + exact BrE + AmE factorize->factorise nudge, Focused Quiz, Audio Immersion 0.85x/1.0x/shuffle/pause/clean-exit, Searchable Notebook), reviewSessions=${desktop.reviewSessionsCompleted}, spellingCorrect=${desktop.spellingCorrectTotal}, badges=${desktop.badgesUnlocked}/${EXPECTED_BADGE_COUNT}, coins=${desktop.campusCoins}, 0 errors, 0 overflow`,
@@ -2525,17 +2596,17 @@ async function main() {
     );
 
     if (!skipPortable) {
-      console.log('[QA] 5. Running Portable ZIP v2.2 Cross-PC Persistence + v2.1->v2.2 Save Migration test...');
+      console.log('[QA] 5. Running Portable ZIP v2.3 Cross-PC Persistence + v2.1->v2.3 Save Migration test...');
       const portable = await runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort);
       console.log(
-        `[PASS] Portable ZIP v2.2: ZIP=${(portable.zipBytes / 1024 / 1024).toFixed(2)} MiB, app-server.ps1 webp200=${portable.webp200} stemMp3200=${portable.stemMp3200}, userdata/save.json=${portable.saveBytes}B (${portable.savedCards} cards), cleared browser -> auto-restored reviewSessions=${portable.restoredReviewSessions} spellingCorrect=${portable.restoredSpellingCorrect} stemEp=${portable.restoredStemEp} stem_pioneer+review_keeper badges=${portable.restoredBadges}/${EXPECTED_BADGE_COUNT} coins=${portable.restoredCoins}, v2.1->v2.2 save migration PASS, 0 errors`,
+        `[PASS] Portable ZIP v2.3: ZIP=${(portable.zipBytes / 1024 / 1024).toFixed(2)} MiB, app-server.ps1 webp200=${portable.webp200} stemMp3200=${portable.stemMp3200}, userdata/save.json=${portable.saveBytes}B (${portable.savedCards} cards), cleared browser -> auto-restored reviewSessions=${portable.restoredReviewSessions} spellingCorrect=${portable.restoredSpellingCorrect} stemEp=${portable.restoredStemEp} stem_pioneer+review_keeper badges=${portable.restoredBadges}/${EXPECTED_BADGE_COUNT} coins=${portable.restoredCoins}, v2.1->v2.3 save migration PASS, 0 errors`,
       );
     }
 
     if (screenshotsDir) {
       console.log(`[QA] Screenshots saved under: ${screenshotsDir}`);
     }
-    console.log('\n[PASS] ALL LION CITY TRANSFER STUDENT v2.2 LIBRARY REVIEW CENTER QA GATES PASSED.');
+    console.log('\n[PASS] ALL LION CITY TRANSFER STUDENT v2.3 DAILY STATS + 6-TRACK BGM QA GATES PASSED.');
   } finally {
     cdp.close();
     await browser.close();

@@ -1,18 +1,26 @@
 import { GAME_CONFIG } from '../config';
-import type {
-  BadgeId,
-  BgmPresetId,
-  CharacterId,
-  ImportMergeSummary,
-  LearnerCard,
-  LearnerProfile,
-  PersistedState,
-  SessionLog,
-  StemSubjectFilter,
-  StorageBackendKind,
-  StoryProgressState,
-  StudyScope,
+import {
+  BGM_PRESETS,
+  DEFAULT_BGM_PRESET,
+  type BadgeId,
+  type BgmPresetId,
+  type CharacterId,
+  type ImportMergeSummary,
+  type LearnerCard,
+  type LearnerProfile,
+  type PersistedState,
+  type SessionLog,
+  type StemSubjectFilter,
+  type StorageBackendKind,
+  type StoryProgressState,
+  type StudyScope,
 } from '../types';
+import {
+  backfillDailyStudyLogsFromLegacy,
+  clampDailyWordGoal,
+  mergeDailyStudyLogs,
+  normalizeDailyStudyLogs,
+} from './daily-stats';
 import { toIsoDate } from './fsrs';
 
 const IDB_STORE_STATE = 'kv';
@@ -26,20 +34,28 @@ interface PortableHealthResponse {
   savePath?: string;
 }
 
+const VALID_BGM_PRESETS = new Set<string>(BGM_PRESETS.map((p) => p.id));
+
+const LEGACY_BGM_MIGRATION: Record<string, BgmPresetId> = {
+  baroque: 'morning_piano',
+  rainy_lofi: 'cafe_marimba',
+  library_harp: 'nylon_breeze',
+  soft_rain: 'bamboo_kalimba',
+};
+
 export function normalizeBgmPreset(
   rawPreset: unknown,
   legacyBgmMuted?: boolean,
 ): BgmPresetId {
-  if (
-    rawPreset === 'baroque' ||
-    rawPreset === 'rainy_lofi' ||
-    rawPreset === 'library_harp' ||
-    rawPreset === 'soft_rain' ||
-    rawPreset === 'off'
-  ) {
-    return rawPreset;
+  if (typeof rawPreset === 'string') {
+    if (VALID_BGM_PRESETS.has(rawPreset)) {
+      return rawPreset as BgmPresetId;
+    }
+    if (rawPreset in LEGACY_BGM_MIGRATION) {
+      return LEGACY_BGM_MIGRATION[rawPreset];
+    }
   }
-  return legacyBgmMuted === true ? 'off' : 'baroque';
+  return legacyBgmMuted === true ? 'off' : DEFAULT_BGM_PRESET;
 }
 
 export function createDefaultStemFilter(): StemSubjectFilter {
@@ -83,14 +99,16 @@ export function createDefaultProfile(now: Date = new Date()): LearnerProfile {
     studyScope: 'english',
     stemFilter: createDefaultStemFilter(),
     dailyNewTarget: GAME_CONFIG.sprint.dailyNewTargetByMode['30d'],
+    dailyWordGoal: GAME_CONFIG.dailyStats.defaultDailyWordGoal,
     muted: false,
     bgmMuted: false,
-    bgmPreset: 'baroque',
+    bgmPreset: DEFAULT_BGM_PRESET,
     showCnGlossInStage2: true,
     totalRunsCompleted: 0,
     totalRetrievals: 0,
     currentStreakDays: 0,
     dailyNewIntroduced: {},
+    dailyStudyLogs: {},
   };
 }
 
@@ -212,6 +230,8 @@ export function normalizePersistedState(rawInput: Record<string, unknown>): {
 
   const bgmPreset = normalizeBgmPreset(prof.bgmPreset, prof.bgmMuted);
   const bgmMuted = bgmPreset === 'off';
+  const dailyWordGoal = clampDailyWordGoal(prof.dailyWordGoal);
+  const dailyStudyLogs = normalizeDailyStudyLogs(prof.dailyStudyLogs);
 
   const state: PersistedState = {
     version: 1,
@@ -226,14 +246,18 @@ export function normalizePersistedState(rawInput: Record<string, unknown>): {
       studyScope,
       stemFilter,
       showCnGlossInStage2,
+      dailyWordGoal,
       bgmPreset,
       bgmMuted,
       dailyNewIntroduced: prof.dailyNewIntroduced ?? {},
+      dailyStudyLogs,
     },
     story: hasStory ? story : defaultStory,
     cards: (rawInput.cards as Record<string, LearnerCard>) ?? {},
     sessions: Array.isArray(rawInput.sessions) ? (rawInput.sessions as SessionLog[]) : [],
   };
+
+  backfillDailyStudyLogsFromLegacy(state);
 
   return { state, wasLegacySignalBreaker: !hasStory };
 }
@@ -714,6 +738,10 @@ export class StorageService {
     for (const [day, ids] of Object.entries(incoming.profile.dailyNewIntroduced ?? {})) {
       mergedDailyNew[day] = Array.from(new Set([...(mergedDailyNew[day] ?? []), ...ids]));
     }
+    const mergedDailyLogs = mergeDailyStudyLogs(
+      current.profile.dailyStudyLogs,
+      incoming.profile.dailyStudyLogs,
+    );
 
     // Merge StoryProgressState cleanly (never lose unlocked cases, episodes, bond XP, or badges)
     const curS = current.story;
@@ -777,6 +805,8 @@ export class StorageService {
         totalRunsCompleted: Math.max(current.profile.totalRunsCompleted, incoming.profile.totalRunsCompleted),
         totalRetrievals: Math.max(current.profile.totalRetrievals, incoming.profile.totalRetrievals),
         dailyNewIntroduced: mergedDailyNew,
+        dailyStudyLogs: mergedDailyLogs,
+        dailyWordGoal: clampDailyWordGoal(chosenProfile.dailyWordGoal),
         diagnostic: chosenProfile.diagnostic ?? current.profile.diagnostic ?? incoming.profile.diagnostic,
         updatedAt: new Date().toISOString(),
       },

@@ -246,7 +246,7 @@ export class VnStageView {
     this.bgmBtnEl.classList.toggle('is-muted', bgmOff);
     this.bgmBtnEl.classList.toggle('is-on', !bgmOff);
     this.bgmBtnEl.setAttribute('aria-pressed', bgmOff ? 'false' : 'true');
-    this.bgmBtnEl.title = `轻音乐：${presetMeta?.labelCn ?? '巴洛克钢琴'}（点击切换曲目或关闭）`;
+    this.bgmBtnEl.title = `轻音乐：${presetMeta?.labelCn ?? '晨光木钢琴'}（点击切换 6 首轻音乐或关闭）`;
 
     this.muteBtnEl.textContent = snapshot.muted ? '🔇' : '🔊';
     this.muteBtnEl.classList.toggle('is-muted', snapshot.muted);
