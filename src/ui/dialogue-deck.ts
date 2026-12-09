@@ -3,7 +3,18 @@ import type {
   ActiveDialogueState,
   AnswerEvaluation,
   GamePrompt,
+  UkUsVariantsData,
 } from '../types';
+import {
+  buildRemediationBoxHtml,
+  buildRemediationExampleBoxHtml,
+  buildRemediationSentenceCnHtml,
+  clearRemediationBodyMask,
+  maskWordOccurrencesHtml,
+  resolvePromptRemediationTarget,
+  stemHasFullEnglishSentence,
+  wireRemediationBox,
+} from './remediation';
 
 function escapeHtml(text: string): string {
   return text
@@ -32,10 +43,11 @@ function formatTierBadge(tier: GamePrompt['item']['tier']): string {
   }
 }
 
-function formatSentenceWithBlank(sentence: string, filled?: string): string {
+function formatSentenceWithBlank(sentence: string, filled?: string, maskFilled = false): string {
   const escaped = escapeHtml(sentence);
+  const maskAttr = maskFilled ? ' data-remediation-mask="word"' : '';
   const blankHtml = filled
-    ? `<span class="cloze-blank is-filled">${escapeHtml(filled)}</span>`
+    ? `<span class="cloze-blank is-filled"${maskAttr}>${escapeHtml(filled)}</span>`
     : `<span class="cloze-blank">____</span>`;
   return escaped.replace(/_{3,}/g, blankHtml);
 }
@@ -57,6 +69,7 @@ export interface DialogueDeckCallbacks {
   onDuelAdvanceReady: () => void;
   onReplayAudio: (wordId: string) => void;
   onSwiftSkip: () => void;
+  ukUsVariants?: UkUsVariantsData;
 }
 
 /**
@@ -90,6 +103,7 @@ export class DialogueDeckView {
   private usedHint = false;
   private awaitingManualAdvance = false;
   private allowKeyboardAdvanceAfter = 0;
+  private remediationBlocking = false;
 
   private feedbackSlotEl: HTMLElement | null = null;
   private hintSlotEl: HTMLElement | null = null;
@@ -281,7 +295,10 @@ export class DialogueDeckView {
     this.usedHint = false;
     this.awaitingManualAdvance = false;
     this.allowKeyboardAdvanceAfter = 0;
+    this.remediationBlocking = false;
     this.usedTileStack = [];
+    this.innerEl.classList.remove('is-remediation-masked');
+    clearRemediationBodyMask();
 
     this.renderPromptDom(prompt);
     this.element.scrollTop = 0;
@@ -289,7 +306,7 @@ export class DialogueDeckView {
 
   /** Live-updates Stage 2 Chinese hints in-place without resetting timers or choices. */
   refreshCnCue(updated: GamePrompt): void {
-    if (this.mode !== 'duel' || !this.prompt || this.prompt.uid !== updated.uid) return;
+    if (this.mode !== 'duel' || !this.prompt || this.prompt.uid !== updated.uid || this.locked) return;
     this.prompt = updated;
     const slot = this.innerEl.querySelector<HTMLElement>('[data-duel="stem-slot"]');
     if (!slot) return;
@@ -642,12 +659,18 @@ export class DialogueDeckView {
     if (this.mode !== 'duel' || !this.prompt) return false;
 
     if (this.locked) {
+      const activeTag = document.activeElement?.tagName;
+      const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+      if (inInput) {
+        return false;
+      }
       if (e.key === 'r' || e.key === 'R') {
         e.preventDefault();
         this.callbacks.onReplayAudio(this.prompt.wordId);
         return true;
       }
       if (
+        !this.remediationBlocking &&
         this.awaitingManualAdvance &&
         (e.key === ' ' || e.key === 'Enter') &&
         performance.now() >= this.allowKeyboardAdvanceAfter
@@ -747,34 +770,86 @@ export class DialogueDeckView {
    */
   showEvaluation(ev: AnswerEvaluation, pickedChoiceId?: string): void {
     if (this.mode !== 'duel' || !this.prompt) return;
+    const isMiss = !ev.correct;
     this.locked = true;
     this.awaitingManualAdvance = true;
+    this.remediationBlocking = isMiss;
+    this.innerEl.classList.remove('is-remediation-masked');
     // Brief key-bounce guard so the Enter press that submitted Stage 3 spelling never skips review
     this.allowKeyboardAdvanceAfter = performance.now() + 200;
 
     const p = this.prompt;
+    const stemSlot = this.innerEl.querySelector<HTMLElement>('[data-duel="stem-slot"]');
     const sentenceEl = this.innerEl.querySelector('[data-duel="sentence"]');
     if (
       sentenceEl &&
       (p.format === '2A_cloze' || p.format === '2C_collocation' || p.format === '3A_typing' || p.format === '3B_nuance')
     ) {
-      sentenceEl.innerHTML = formatSentenceWithBlank(p.stemPrimary, ev.correctDisplay);
+      sentenceEl.innerHTML = formatSentenceWithBlank(p.stemPrimary, ev.correctDisplay, isMiss);
     }
+
+    if (isMiss && stemSlot) {
+      if (p.format === '1A_recog') {
+        const hwEl = stemSlot.querySelector<HTMLElement>('.duel-headword');
+        if (hwEl) hwEl.setAttribute('data-remediation-mask', 'word');
+      }
+      stemSlot.querySelectorAll('[data-remediation="sentence-cn"], [data-remediation="example-box"]').forEach((n) => n.remove());
+      if (stemHasFullEnglishSentence(p.format) && sentenceEl) {
+        const cnHtml = buildRemediationSentenceCnHtml(p.item);
+        if (cnHtml) sentenceEl.insertAdjacentHTML('afterend', cnHtml);
+      } else {
+        stemSlot.insertAdjacentHTML('beforeend', buildRemediationExampleBoxHtml(p.item));
+      }
+    }
+
+    if (isMiss && this.hintSlotEl && this.hintSlotEl.textContent?.trim()) {
+      this.hintSlotEl.setAttribute('data-remediation-mask', 'word');
+    }
+
+    const it = p.item;
+    const remediationTarget = resolvePromptRemediationTarget(p, ev.correctDisplay);
+    const maskWords = Array.from(
+      new Set(
+        [
+          it.headword,
+          ev.correctDisplay,
+          it.olevel_cloze.answer,
+          remediationTarget.expectedWord,
+          ...remediationTarget.acceptedForms,
+        ].filter(Boolean),
+      ),
+    );
 
     if (p.inputMode === 'choice') {
       this.innerEl.querySelectorAll<HTMLButtonElement>('[data-choice-id]').forEach((btn) => {
         btn.disabled = true;
         const cid = btn.dataset.choiceId;
         const c = p.choices?.find((x) => x.id === cid);
-        if (c?.isCorrect) btn.classList.add('is-correct');
-        else if (cid === pickedChoiceId && !ev.correct) btn.classList.add('is-wrong');
+        if (c?.isCorrect) {
+          btn.classList.add('is-correct');
+          if (isMiss) {
+            const primaryEl = btn.querySelector<HTMLElement>('.choice-primary');
+            if (primaryEl) {
+              if (p.format === '1A_recog') {
+                primaryEl.innerHTML = maskWordOccurrencesHtml(c.label, maskWords);
+              } else {
+                primaryEl.setAttribute('data-remediation-mask', 'word');
+              }
+            }
+          }
+        } else if (cid === pickedChoiceId && !ev.correct) btn.classList.add('is-wrong');
         else btn.classList.add('is-dimmed');
       });
     } else if (this.typingInputEl) {
       this.typingInputEl.blur();
       this.typingInputEl.disabled = true;
       this.typingInputEl.classList.add(ev.correct ? 'is-correct' : 'is-wrong');
-      if (!ev.correct) this.typingInputEl.value = ev.correctDisplay;
+      if (isMiss) {
+        const prefixEl = this.innerEl.querySelector<HTMLElement>('[data-duel="prefix-mask"]');
+        if (prefixEl) prefixEl.setAttribute('data-remediation-mask', 'word');
+        const tileGridEl = this.innerEl.querySelector<HTMLElement>('.tile-grid');
+        if (tileGridEl) tileGridEl.setAttribute('data-remediation-mask', 'word');
+      }
       this.innerEl.querySelectorAll<HTMLButtonElement>('[data-tile-idx]').forEach((b) => {
         b.disabled = true;
       });
@@ -785,7 +860,7 @@ export class DialogueDeckView {
     }
 
     const hasAme = Boolean(ev.softUsSpellingWarning);
-    const bannerClass = !ev.correct ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
+    const bannerClass = isMiss ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
 
     let headlineHtml = '';
     if (ev.correct && !hasAme) {
@@ -806,15 +881,35 @@ export class DialogueDeckView {
       ]
         .filter(Boolean)
         .join(' · ');
-      headlineHtml = `✗ 正确答案：<strong>${escapeHtml(ev.correctDisplay)}</strong>${extra ? ` &middot; ${escapeHtml(extra)}` : ''}`;
+      const answerHtml =
+        p.format === '1A_recog'
+          ? `<strong><span data-remediation-mask="word">${escapeHtml(it.headword)}</span> — ${maskWordOccurrencesHtml(it.en_definition, maskWords)} (${escapeHtml(it.cn_gloss)})</strong>`
+          : `<strong data-remediation-mask="word">${escapeHtml(ev.correctDisplay)}</strong>`;
+      headlineHtml = `✗ 正确答案：${answerHtml}${extra ? ` &middot; ${escapeHtml(extra)}` : ''}`;
     }
 
-    const it = p.item;
+    const enDefHtml = isMiss ? maskWordOccurrencesHtml(it.en_definition, maskWords) : escapeHtml(it.en_definition);
+    const explanationHtml = ev.explanation
+      ? isMiss
+        ? maskWordOccurrencesHtml(ev.explanation, maskWords)
+        : escapeHtml(ev.explanation)
+      : '';
     const paraphraseLine = it.synonym_register_notes.paraphrase_bridge
-      ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</div>`
+      ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${
+          isMiss
+            ? `<span data-remediation-mask="word">${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</span>`
+            : escapeHtml(it.synonym_register_notes.paraphrase_bridge)
+        }</div>`
       : '';
     const ukLine = it.uk_spelling_note
-      ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${escapeHtml(it.uk_spelling_note)}</div>`
+      ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${
+          isMiss
+            ? `<span data-remediation-mask="word">${escapeHtml(it.uk_spelling_note)}</span>`
+            : escapeHtml(it.uk_spelling_note)
+        }</div>`
+      : '';
+    const remediationBoxHtml = isMiss
+      ? buildRemediationBoxHtml(remediationTarget.expectedWord)
       : '';
 
     if (this.feedbackSlotEl) {
@@ -822,19 +917,20 @@ export class DialogueDeckView {
         <div class="feedback-card ${bannerClass}" data-duel="feedback-card">
           <div class="feedback-headline">${headlineHtml}</div>
           <div class="feedback-word-line">
-            <strong class="feedback-headword">${escapeHtml(it.headword)}</strong>
+            <strong class="feedback-headword"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(it.headword)}</strong>
             <span class="duel-ipa">${escapeHtml(it.uk_ipa)}</span>
             <span class="feedback-cn">${escapeHtml(it.cn_gloss)}</span>
           </div>
-          <div class="feedback-detail">${escapeHtml(it.en_definition)}</div>
-          ${ev.explanation ? `<div class="feedback-detail">${escapeHtml(ev.explanation)}</div>` : ''}
+          <div class="feedback-detail">${enDefHtml}</div>
+          ${explanationHtml ? `<div class="feedback-detail">${explanationHtml}</div>` : ''}
           ${paraphraseLine}
           ${ukLine}
+          ${remediationBoxHtml}
           <div class="feedback-actions">
             <button type="button" class="btn btn-dark feedback-audio-btn" data-duel="review-audio" title="重听英式发音 (R)">
               ${speakerSvg(16)} 重听英音 (R)
             </button>
-            <button type="button" class="btn btn-hero duel-next-btn" data-duel="next-btn">
+            <button type="button" class="btn btn-hero duel-next-btn" data-duel="next-btn"${isMiss ? ' disabled' : ''}>
               下一题 · 继续 &rarr; <span class="kbd desktop-only-kbd">Enter</span>
             </button>
           </div>
@@ -847,7 +943,22 @@ export class DialogueDeckView {
 
       const nextBtn = this.feedbackSlotEl.querySelector<HTMLButtonElement>('[data-duel="next-btn"]');
       nextBtn?.addEventListener('click', () => this.advanceDuelNow());
-      if (nextBtn) {
+      if (isMiss) {
+        wireRemediationBox({
+          containerEl: this.innerEl,
+          rootEl: this.feedbackSlotEl,
+          nextBtn,
+          item: it,
+          expectedWord: remediationTarget.expectedWord,
+          acceptedForms: remediationTarget.acceptedForms,
+          ukUsVariants: this.callbacks.ukUsVariants,
+          onPass: () => {
+            this.remediationBlocking = false;
+            this.allowKeyboardAdvanceAfter = performance.now() + 220;
+            this.callbacks.onReplayAudio(it.id);
+          },
+        });
+      } else if (nextBtn) {
         window.requestAnimationFrame(() => {
           nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
@@ -856,7 +967,7 @@ export class DialogueDeckView {
   }
 
   private advanceDuelNow(): void {
-    if (!this.awaitingManualAdvance) return;
+    if (!this.awaitingManualAdvance || this.remediationBlocking) return;
     this.awaitingManualAdvance = false;
     this.clearTimers();
     this.callbacks.onDuelAdvanceReady();
@@ -871,6 +982,7 @@ export class DialogueDeckView {
 
   destroy(): void {
     this.clearTimers();
+    clearRemediationBodyMask();
     this.element.remove();
   }
 }

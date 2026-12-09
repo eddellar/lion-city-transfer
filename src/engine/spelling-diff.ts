@@ -7,6 +7,7 @@
 
 import type {
   ManualSpellingGrade,
+  RemediationSpellingGrade,
   SpellingDiffSegment,
   SpellingDiffStatus,
   UkUsVariantsData,
@@ -14,7 +15,12 @@ import type {
 } from '../types';
 import { checkSpellingAttempt, normalizeSpellInput } from './bre-spelling';
 
-export type { ManualSpellingGrade, SpellingDiffSegment, SpellingDiffStatus };
+export type {
+  ManualSpellingGrade,
+  RemediationSpellingGrade,
+  SpellingDiffSegment,
+  SpellingDiffStatus,
+};
 
 interface RawEditOp {
   type: 'match' | 'extra' | 'missing';
@@ -260,5 +266,91 @@ export function gradeManualSpelling(
     entered,
     expected,
     diffSegments: computeSpellingDiff(rawInput, expected),
+  };
+}
+
+/**
+ * Strict Singapore O-Level BrE grader for mandatory wrong-answer spelling remediation:
+ * - AmE spellings (e.g. "analyze", "color", "factorize") are REJECTED with `isUsSpellingRejection: true`
+ *   and a clear BrE prompt so the learner practises the exact Singapore O-Level spelling.
+ * - Exact BrE match (`item.headword`, `expectedWord`, `olevel_cloze.answer`, or non-AmE `accepted_forms`)
+ *   returns `passed: true`.
+ * - Any other mismatch returns `passed: false` with LCS character-level `diffSegments`.
+ */
+export function gradeRemediationSpelling(
+  rawInput: string,
+  item: VocabItem,
+  expectedWord: string = item.headword,
+  acceptedForms: string[] = item.olevel_cloze?.accepted_forms ?? [],
+  ukUsVariants?: UkUsVariantsData,
+): RemediationSpellingGrade {
+  const canonicalExpected = expectedWord.trim() || item.headword;
+  const entered = rawInput.trim();
+  const normalizedInput = normalizeSpellInput(rawInput);
+
+  if (!normalizedInput) {
+    return {
+      passed: false,
+      isUsSpellingRejection: false,
+      entered: '',
+      expected: canonicalExpected,
+      message: '请手动输入目标英式单词（BrE）以解锁下一题',
+      diffSegments: computeSpellingDiff('', canonicalExpected),
+    };
+  }
+
+  const candidateForms = Array.from(
+    new Set(
+      [
+        item.headword,
+        canonicalExpected,
+        item.olevel_cloze?.answer ?? '',
+        ...(item.olevel_cloze?.accepted_forms ?? []),
+        ...acceptedForms,
+      ].filter(Boolean),
+    ),
+  );
+
+  const breCheck = checkSpellingAttempt(
+    rawInput,
+    item,
+    canonicalExpected,
+    candidateForms,
+    ukUsVariants,
+  );
+
+  if (breCheck.softUsWarning) {
+    return {
+      passed: false,
+      isUsSpellingRejection: true,
+      entered,
+      expected: canonicalExpected,
+      message: `⚠ 新加坡 O-Level 要求英式拼写（BrE）：请改写为 "${canonicalExpected}"`,
+      diffSegments: computeSpellingDiff(rawInput, canonicalExpected),
+    };
+  }
+
+  if (breCheck.exactMatch) {
+    const matchedForm =
+      candidateForms.find((form) => normalizeSpellInput(form) === normalizedInput) ??
+      canonicalExpected;
+    return {
+      passed: true,
+      isUsSpellingRejection: false,
+      entered,
+      expected: canonicalExpected,
+      matchedForm,
+      message: '✅ 拼写纠错通过！已解锁下一题',
+      diffSegments: [{ text: matchedForm, status: 'match' }],
+    };
+  }
+
+  return {
+    passed: false,
+    isUsSpellingRejection: false,
+    entered,
+    expected: canonicalExpected,
+    message: '拼写还有偏差，对照下方红绿字母再拼一次吧！',
+    diffSegments: computeSpellingDiff(rawInput, canonicalExpected),
   };
 }

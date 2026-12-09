@@ -128,7 +128,7 @@ const REQUIRED_ROOT_KEYS = [
   'license_attribution',
 ];
 
-const ALLOWED_CLOZE_KEYS = new Set(['sentence', 'answer', 'accepted_forms', 'hint_rationale']);
+const ALLOWED_CLOZE_KEYS = new Set(['sentence', 'sentence_cn', 'answer', 'accepted_forms', 'hint_rationale']);
 const ALLOWED_DISTRACTOR_KEYS = new Set(['word', 'trap_type', 'why_wrong']);
 const ALLOWED_NOTES_KEYS = new Set([
   'synonyms',
@@ -363,12 +363,25 @@ if (Array.isArray(manifest?.packs)) {
         fail(`${ctx}: olevel_cloze must be an object`);
       } else {
         checkAllowedKeys(item.olevel_cloze, ALLOWED_CLOZE_KEYS, `${ctx}.olevel_cloze`);
-        for (const req of ['sentence', 'answer', 'accepted_forms', 'hint_rationale']) {
+        for (const req of ['sentence', 'sentence_cn', 'answer', 'accepted_forms', 'hint_rationale']) {
           if (!(req in item.olevel_cloze)) fail(`${ctx}.olevel_cloze: missing "${req}"`);
         }
-        const { sentence, answer, accepted_forms, hint_rationale } = item.olevel_cloze;
+        const { sentence, sentence_cn, answer, accepted_forms, hint_rationale } = item.olevel_cloze;
         if (typeof sentence !== 'string' || !sentence.includes('____')) {
           fail(`${ctx}.olevel_cloze.sentence: must include "____" blank`);
+        }
+        if (typeof sentence_cn !== 'string' || !sentence_cn.trim()) {
+          fail(`${ctx}.olevel_cloze.sentence_cn: must be non-empty string`);
+        } else {
+          if (!/[\u4e00-\u9fff]/.test(sentence_cn)) {
+            fail(`${ctx}.olevel_cloze.sentence_cn: must contain Chinese characters`);
+          }
+          if (sentence_cn.includes('____')) {
+            fail(`${ctx}.olevel_cloze.sentence_cn: must not contain "____" blank`);
+          }
+          if (URL_RE.test(sentence_cn)) {
+            fail(`${ctx}.olevel_cloze.sentence_cn: must not contain external URL`);
+          }
         }
         if (typeof answer !== 'string' || !answer.trim()) {
           fail(`${ctx}.olevel_cloze.answer: must be non-empty string`);

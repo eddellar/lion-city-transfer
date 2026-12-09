@@ -25,6 +25,7 @@
     "cn_gloss": "标量",
     "olevel_cloze": {
       "sentence": "Mass, time, and temperature are classified as ____ quantities because they have size but no direction.",
+      "sentence_cn": "质量、时间和温度只有大小而没有方向，因此被归类为标量。",
       "answer": "scalar",
       "accepted_forms": [
         "scalar",
@@ -104,6 +105,7 @@
     "cn_gloss": "矢量；向量",
     "olevel_cloze": {
       "sentence": "Velocity is a ____, so a car moving around a bend at constant speed still undergoes acceleration.",
+      "sentence_cn": "速度是矢量，因此汽车以恒定速率拐弯时仍会产生加速度。",
       "answer": "vector quantity",
       "accepted_forms": [
         "vector quantity"
@@ -183,6 +185,7 @@
     "cn_gloss": "位移",
     "olevel_cloze": {
       "sentence": "After completing one full 400 m lap of the school track and returning to the start, the runner has zero ____.",
+      "sentence_cn": "跑步者沿学校跑道跑完一圈400米并回到起点后，其位移为零。",
       "answer": "displacement",
       "accepted_forms": [
         "displacement"
@@ -261,6 +264,7 @@
     "cn_gloss": "速度（矢量）",
     "olevel_cloze": {
       "sentence": "The gradient of a displacement-time graph at any instant represents the object's ____.",
+      "sentence_cn": "位移-时间图像在任意时刻的斜率表示物体的速度。",
       "answer": "velocity",
       "accepted_forms": [
         "velocity"
@@ -340,6 +344,7 @@
     "cn_gloss": "加速度",
     "olevel_cloze": {
       "sentence": "From the velocity-time graph, the constant slope during the first four seconds gives the trolley's ____.",
+      "sentence_cn": "根据速度-时间图像，前四秒内的恒定斜率即为小车的加速度。",
       "answer": "acceleration",
       "accepted_forms": [
         "acceleration"
@@ -419,6 +424,7 @@
     "cn_gloss": "减速度；减速",
     "olevel_cloze": {
       "sentence": "When the MRT train brakes smoothly approaching Bishan station, it undergoes uniform ____.",
+      "sentence_cn": "地铁列车在驶近碧山站平稳制动时，做匀减速运动。",
       "answer": "deceleration",
       "accepted_forms": [
         "deceleration"
@@ -497,6 +503,7 @@
     "cn_gloss": "终端速度；收尾速度",
     "olevel_cloze": {
       "sentence": "Once upward air resistance balances the skydiver's downward weight, she falls at ____.",
+      "sentence_cn": "一旦向上的空气阻力与跳伞者向下的重力平衡，她就会以收尾速度下落。",
       "answer": "terminal velocity",
       "accepted_forms": [
         "terminal velocity"
@@ -574,6 +581,7 @@
     "cn_gloss": "匀加速（运动）",
     "olevel_cloze": {
       "sentence": "A straight line with a positive constant gradient on a velocity-time graph indicates ____.",
+      "sentence_cn": "速度-时间图像上斜率为正且恒定的直线表示匀加速运动。",
       "answer": "uniform acceleration",
       "accepted_forms": [
         "uniform acceleration"
@@ -652,6 +660,7 @@
     "cn_gloss": "自由落体",
     "olevel_cloze": {
       "sentence": "In an evacuated glass tube, a feather and a steel ball drop together in ____ at 9.8 m/s².",
+      "sentence_cn": "在抽成真空的玻璃管中，羽毛和钢球会以 9.8 m/s² 的加速度一起做自由落体运动。",
       "answer": "free fall",
       "accepted_forms": [
         "free fall"
@@ -729,6 +738,7 @@
     "cn_gloss": "打点计时纸带",
     "olevel_cloze": {
       "sentence": "Widening gaps between consecutive dots on the ____ show that the dynamics trolley is accelerating.",
+      "sentence_cn": "打点计时纸带上相邻点之间的间距不断变大，表明力学小车正在加速。",
       "answer": "ticker tape",
       "accepted_forms": [
         "ticker tape"
@@ -807,6 +817,7 @@
     "cn_gloss": "基本物理量",
     "olevel_cloze": {
       "sentence": "Electric current, mass, and thermodynamic temperature are examples of a ____ in the SI system.",
+      "sentence_cn": "电流、质量和热力学温度都是国际单位制中的基本物理量。",
       "answer": "base quantity",
       "accepted_forms": [
         "base quantity"
@@ -884,6 +895,7 @@
     "cn_gloss": "导出物理量",
     "olevel_cloze": {
       "sentence": "Because density equals mass divided by volume, it is classified as a ____ with unit kg/m³.",
+      "sentence_cn": "由于密度等于质量除以体积，它被归类为导出物理量，单位为 kg/m³。",
       "answer": "derived quantity",
       "accepted_forms": [
         "derived quantity"
@@ -961,6 +973,7 @@
     "cn_gloss": "单摆；摆锤",
     "olevel_cloze": {
       "sentence": "The student timed twenty complete oscillations of the simple ____ to reduce human reaction error.",
+      "sentence_cn": "该学生测量了单摆完成二十次全振动的时间，以减小人为反应误差。",
       "answer": "pendulum",
       "accepted_forms": [
         "pendulum"
@@ -1040,6 +1053,7 @@
     "cn_gloss": "振动；振荡",
     "olevel_cloze": {
       "sentence": "One full ____ of the pendulum moves the bob from point A to B and all the way back to A.",
+      "sentence_cn": "单摆的一次全振动是指摆球从A点运动到B点再完全返回A点的过程。",
       "answer": "oscillation",
       "accepted_forms": [
         "oscillation"
@@ -1117,6 +1131,7 @@
     "cn_gloss": "瞬时速率",
     "olevel_cloze": {
       "sentence": "A car's dashboard speedometer displays its ____ rather than its average speed for the entire trip.",
+      "sentence_cn": "汽车仪表盘上的速度计显示的是瞬时速率，而非全程的平均速率。",
       "answer": "instantaneous speed",
       "accepted_forms": [
         "instantaneous speed"
@@ -1194,6 +1209,7 @@
     "cn_gloss": "匀速直线运动；恒定速度",
     "olevel_cloze": {
       "sentence": "A straight horizontal line above the time axis on a velocity-time graph represents motion at ____.",
+      "sentence_cn": "速度-时间图像中位于时间轴上方的水平直线表示以恒定速度运动。",
       "answer": "uniform velocity",
       "accepted_forms": [
         "uniform velocity"
@@ -1271,6 +1287,7 @@
     "cn_gloss": "重力加速度",
     "olevel_cloze": {
       "sentence": "Ignoring air resistance, both heavy and light spheres share the same ____ near Earth's surface.",
+      "sentence_cn": "忽略空气阻力时，重球和轻球在地球表面附近具有相同的重力加速度。",
       "answer": "gravitational acceleration",
       "accepted_forms": [
         "gravitational acceleration"
@@ -1350,6 +1367,7 @@
     "cn_gloss": "减速",
     "olevel_cloze": {
       "sentence": "Friction between the brake pads and wheel rim causes the bicycle to ____ steadily to rest.",
+      "sentence_cn": "刹车片与车轮轮辋之间的摩擦力使自行车平稳减速直至静止。",
       "answer": "decelerate",
       "accepted_forms": [
         "decelerate"
@@ -1430,6 +1448,7 @@
     "cn_gloss": "惯性",
     "olevel_cloze": {
       "sentence": "A fully loaded lorry requires a longer braking distance than a car because its larger mass gives it greater ____.",
+      "sentence_cn": "满载货车比小汽车需要更长的制动距离，因为它的质量更大，因而惯性更大。",
       "answer": "inertia",
       "accepted_forms": [
         "inertia"
@@ -1507,6 +1526,7 @@
     "cn_gloss": "合力",
     "olevel_cloze": {
       "sentence": "Applying F = ma, a constant ____ of 12 N acting on a 4 kg trolley produces an acceleration of 3 m/s².",
+      "sentence_cn": "根据 F = ma，12 N 的恒定合力作用在 4 kg 的小车上，会产生 3 m/s² 的加速度。",
       "answer": "resultant force",
       "accepted_forms": [
         "resultant force"
@@ -1585,6 +1605,7 @@
     "cn_gloss": "力学平衡",
     "olevel_cloze": {
       "sentence": "For a hanging signboard to stay in ____, the forces must balance and clockwise moments must equal anticlockwise moments.",
+      "sentence_cn": "要使悬挂的招牌保持力学平衡，各力必须平衡，且顺时针力矩必须等于逆时针力矩。",
       "answer": "mechanical equilibrium",
       "accepted_forms": [
         "mechanical equilibrium"
@@ -1664,6 +1685,7 @@
     "cn_gloss": "摩擦力",
     "olevel_cloze": {
       "sentence": "Adding lubricating oil between moving steel gears reduces ____ and minimises thermal energy loss.",
+      "sentence_cn": "在运转的钢制齿轮之间添加润滑油可以减小摩擦力，并将热能损耗降至最低。",
       "answer": "friction",
       "accepted_forms": [
         "friction"
@@ -1742,6 +1764,7 @@
     "cn_gloss": "空气阻力",
     "olevel_cloze": {
       "sentence": "As a falling skydiver speeds up, upward ____ increases until it equals her downward weight.",
+      "sentence_cn": "随着下落的跳伞者速度加快，向上的空气阻力不断增大，直到与她向下的重力相等。",
       "answer": "air resistance",
       "accepted_forms": [
         "air resistance"
@@ -1820,6 +1843,7 @@
     "cn_gloss": "张力；拉力",
     "olevel_cloze": {
       "sentence": "When a 2.0 kg lamp hangs motionless from the ceiling, the upward ____ in the cable equals 20 N.",
+      "sentence_cn": "当一盏 2.0 kg 的吊灯静止悬挂在天花板上时，电线向上的拉力等于 20 N。",
       "answer": "tension",
       "accepted_forms": [
         "tension"
@@ -1898,6 +1922,7 @@
     "cn_gloss": "法向反作用力；支持力",
     "olevel_cloze": {
       "sentence": "A textbook resting on a flat lab bench stays still because the upward ____ balances its weight.",
+      "sentence_cn": "平放在实验台上的课本保持静止，是因为向上的支持力与它的重力相平衡。",
       "answer": "normal reaction",
       "accepted_forms": [
         "normal reaction"
@@ -1976,6 +2001,7 @@
     "cn_gloss": "重力场强度",
     "olevel_cloze": {
       "sentence": "An astronaut weighs less on the Moon because the Moon's ____ is only 1.6 N/kg compared with 10 N/kg on Earth.",
+      "sentence_cn": "宇航员在月球上的重力更小，因为月球的重力场强度仅为 1.6 N/kg，而地球上为 10 N/kg。",
       "answer": "gravitational field strength",
       "accepted_forms": [
         "gravitational field strength"
@@ -2054,6 +2080,7 @@
     "cn_gloss": "质量",
     "olevel_cloze": {
       "sentence": "Although an object's weight drops on Mars, its ____ remains unchanged everywhere in the universe.",
+      "sentence_cn": "虽然物体在火星上的重力会减小，但它的质量在宇宙中任何地方都保持不变。",
       "answer": "mass",
       "accepted_forms": [
         "mass"
@@ -2132,6 +2159,7 @@
     "cn_gloss": "重量；重力",
     "olevel_cloze": {
       "sentence": "Using a spring balance in the laboratory, the student measured the brass cylinder's ____ as 4.5 N.",
+      "sentence_cn": "该学生在实验室用弹簧测力计测得黄铜圆柱体的重力为 4.5 N。",
       "answer": "weight",
       "accepted_forms": [
         "weight"
@@ -2211,6 +2239,7 @@
     "cn_gloss": "密度",
     "olevel_cloze": {
       "sentence": "Ice floats on liquid water because solid ice has a lower ____ than water at 4 °C.",
+      "sentence_cn": "冰能浮在液态水上，是因为固态冰的密度小于 4 °C 时水的密度。",
       "answer": "density",
       "accepted_forms": [
         "density"
@@ -2287,6 +2316,7 @@
     "cn_gloss": "浮力",
     "olevel_cloze": {
       "sentence": "A steel ship floats on the sea because the ____ from the displaced water balances the ship's weight.",
+      "sentence_cn": "钢铁轮船能浮在海面上，是因为排开的海水所产生的浮力与船的重力相平衡。",
       "answer": "upthrust",
       "accepted_forms": [
         "upthrust"
@@ -2365,6 +2395,7 @@
     "cn_gloss": "平衡力",
     "olevel_cloze": {
       "sentence": "Because the engine thrust equals total drag, ____ act on the cruise ship and it glides at steady speed.",
+      "sentence_cn": "由于发动机推力等于总阻力，邮轮受到平衡力的作用，从而以恒定速率平稳航行。",
       "answer": "balanced forces",
       "accepted_forms": [
         "balanced forces"
@@ -2442,6 +2473,7 @@
     "cn_gloss": "非平衡力",
     "olevel_cloze": {
       "sentence": "When the traffic light turns green, ____ act on the bus so it accelerates forward along Orchard Road.",
+      "sentence_cn": "当交通信号灯变绿时，公共汽车受到非平衡力的作用，沿乌节路向前加速行驶。",
       "answer": "unbalanced forces",
       "accepted_forms": [
         "unbalanced forces"
@@ -2519,6 +2551,7 @@
     "cn_gloss": "接触力",
     "olevel_cloze": {
       "sentence": "Friction and normal reaction are examples of a ____ because the two surfaces must physically touch.",
+      "sentence_cn": "摩擦力和支持力都是接触力的例子，因为两个表面必须发生物理接触。",
       "answer": "contact force",
       "accepted_forms": [
         "contact force"
@@ -2597,6 +2630,7 @@
     "cn_gloss": "向心力",
     "olevel_cloze": {
       "sentence": "Tension in the string provides the inward ____ that keeps the whirling rubber bung moving in a circle.",
+      "sentence_cn": "绳子的拉力提供指向圆心的向心力，使旋转的橡皮塞保持做圆周运动。",
       "answer": "centripetal force",
       "accepted_forms": [
         "centripetal force"
@@ -2673,6 +2707,7 @@
     "cn_gloss": "劲度系数；弹簧常数",
     "olevel_cloze": {
       "sentence": "A stiffer helical spring has a steeper load-extension graph, indicating a larger ____ k.",
+      "sentence_cn": "更硬的螺旋弹簧具有更陡的载荷-伸长量图像，表明其劲度系数 k 更大。",
       "answer": "spring constant",
       "accepted_forms": [
         "spring constant"
@@ -2751,6 +2786,7 @@
     "cn_gloss": "弹性限度",
     "olevel_cloze": {
       "sentence": "Once the hanging weights exceed the spring's ____, the coils suffer permanent deformation and do not spring back.",
+      "sentence_cn": "一旦悬挂的砝码超过弹簧的弹性限度，弹簧圈就会发生永久形变而无法回弹。",
       "answer": "elastic limit",
       "accepted_forms": [
         "elastic limit"
@@ -2827,6 +2863,7 @@
     "cn_gloss": "受力分析图",
     "olevel_cloze": {
       "sentence": "Before calculating acceleration on the ramp, draw a ____ showing weight, friction, and normal reaction.",
+      "sentence_cn": "在计算斜面上的加速度之前，先画出标明重力、摩擦力和支持力的受力分析图。",
       "answer": "free-body diagram",
       "accepted_forms": [
         "free-body diagram"
@@ -2904,6 +2941,7 @@
     "cn_gloss": "力矩",
     "olevel_cloze": {
       "sentence": "Using a longer spanner increases the perpendicular distance from the nut and produces a larger ____.",
+      "sentence_cn": "使用更长的扳手可以增大到螺母的垂直距离，从而产生更大的力矩。",
       "answer": "moment of a force",
       "accepted_forms": [
         "moment of a force"
@@ -2983,6 +3021,7 @@
     "cn_gloss": "支点；枢轴",
     "olevel_cloze": {
       "sentence": "A force whose line of action passes directly through the ____ produces zero turning moment.",
+      "sentence_cn": "作用线直接穿过支点的力所产生的转动力矩为零。",
       "answer": "pivot",
       "accepted_forms": [
         "pivot"
@@ -3061,6 +3100,7 @@
     "cn_gloss": "杠杆支点",
     "olevel_cloze": {
       "sentence": "Placing the ____ closer to the heavy boulder lets the worker lift it using a much smaller effort force.",
+      "sentence_cn": "将杠杆支点放在更靠近巨石的位置，工人就能用小得多的动力将其撬起。",
       "answer": "fulcrum",
       "accepted_forms": [
         "fulcrum"
@@ -3139,6 +3179,7 @@
     "cn_gloss": "重心",
     "olevel_cloze": {
       "sentence": "Double-decker buses in Singapore carry heavy engines near the floor to keep their ____ low.",
+      "sentence_cn": "新加坡的双层巴士将沉重的发动机安装在靠近底板的位置，以保持较低的重心。",
       "answer": "centre of gravity",
       "accepted_forms": [
         "centre of gravity"
@@ -3216,6 +3257,7 @@
     "cn_gloss": "力矩平衡原理",
     "olevel_cloze": {
       "sentence": "Applying the ____ about the knife-edge support allows us to calculate the unknown mass on the metre rule.",
+      "sentence_cn": "围绕刀口支点应用力矩平衡原理，可以计算出米尺上未知物体的质量。",
       "answer": "principle of moments",
       "accepted_forms": [
         "principle of moments"
@@ -3294,6 +3336,7 @@
     "cn_gloss": "稳定性",
     "olevel_cloze": {
       "sentence": "A Bunsen burner has a wide, heavy circular base to maximise its ____ on the laboratory bench.",
+      "sentence_cn": "本生灯配有宽大沉重的圆形底座，以最大限度地提高其在实验台上的稳定性。",
       "answer": "stability",
       "accepted_forms": [
         "stability"
@@ -3371,6 +3414,7 @@
     "cn_gloss": "所做的功",
     "olevel_cloze": {
       "sentence": "A student holding a heavy backpack stationary for ten minutes performs zero ____ on the bag because displacement is zero.",
+      "sentence_cn": "一名学生静止提着沉重的背包站立十分钟，由于位移为零，他对背包所做的功为零。",
       "answer": "work done",
       "accepted_forms": [
         "work done"
@@ -3448,6 +3492,7 @@
     "cn_gloss": "动能",
     "olevel_cloze": {
       "sentence": "Doubling a cyclist's speed increases her ____ by four times because velocity is squared in ½mv².",
+      "sentence_cn": "将骑行者的速度加倍会使她的动能增加到原来的四倍，因为动能公式 ½mv² 中包含速度的平方。",
       "answer": "kinetic energy",
       "accepted_forms": [
         "kinetic energy"
@@ -3524,6 +3569,7 @@
     "cn_gloss": "重力势能",
     "olevel_cloze": {
       "sentence": "As the roller coaster climbs to the highest peak, kinetic energy converts into ____.",
+      "sentence_cn": "当过山车爬升至最高峰时，动能转化为重力势能。",
       "answer": "gravitational potential energy",
       "accepted_forms": [
         "gravitational potential energy"
@@ -3603,6 +3649,7 @@
     "cn_gloss": "能量守恒（定律）",
     "olevel_cloze": {
       "sentence": "By the principle of ____, the loss in gravitational potential energy equals the gain in kinetic energy plus thermal loss.",
+      "sentence_cn": "根据能量守恒定律，重力势能的减少量等于动能的增加量与热能损耗之和。",
       "answer": "conservation of energy",
       "accepted_forms": [
         "conservation of energy"
@@ -3682,6 +3729,7 @@
     "cn_gloss": "效率",
     "olevel_cloze": {
       "sentence": "An electric motor delivering 600 J of useful lifting work from 800 J of electrical input has an ____ of 75%.",
+      "sentence_cn": "一台电动机消耗 800 J 的电能并输出 600 J 的有用提升功，其效率为 75%。",
       "answer": "efficiency",
       "accepted_forms": [
         "efficiency"
@@ -3760,6 +3808,7 @@
     "cn_gloss": "功率",
     "olevel_cloze": {
       "sentence": "Two students lift identical boxes up the stairs, but the faster student develops greater ____.",
+      "sentence_cn": "两名学生将相同的箱子搬上楼梯，动作更快的那名学生输出功率更大。",
       "answer": "power",
       "accepted_forms": [
         "power"
@@ -3839,6 +3888,7 @@
     "cn_gloss": "帕斯卡（压强单位）",
     "olevel_cloze": {
       "sentence": "Dividing a 500 N downward load by a contact area of 0.25 m² gives a pressure of 2000 ____.",
+      "sentence_cn": "将 500 N 的向下压力除以 0.25 m² 的接触面积，得到 2000 帕斯卡的压强。",
       "answer": "pascal",
       "accepted_forms": [
         "pascal",
@@ -3920,6 +3970,7 @@
     "cn_gloss": "大气压强",
     "olevel_cloze": {
       "sentence": "When you suck air out of a drinking straw, external ____ pushes the iced milo up into your mouth.",
+      "sentence_cn": "当你把吸管里的空气吸出时，外部的大气压强会将冰美禄压入你的嘴里。",
       "answer": "atmospheric pressure",
       "accepted_forms": [
         "atmospheric pressure"
@@ -3998,6 +4049,7 @@
     "cn_gloss": "液压机",
     "olevel_cloze": {
       "sentence": "In a car-workshop ____, a small force on a narrow piston creates a huge lifting force on a wider piston.",
+      "sentence_cn": "在汽车维修厂的液压机中，施加在窄活塞上的较小力会在宽活塞上产生巨大的举升力。",
       "answer": "hydraulic press",
       "accepted_forms": [
         "hydraulic press"
@@ -4077,6 +4129,7 @@
     "cn_gloss": "气压计",
     "olevel_cloze": {
       "sentence": "At sea level, the vertical height of the mercury column in a simple ____ stays at 760 mm even when tilted.",
+      "sentence_cn": "在海平面处，即使将简易水银气压计倾斜，管内水银柱的竖直高度仍保持在 760 mm。",
       "answer": "barometer",
       "accepted_forms": [
         "barometer"
@@ -4153,6 +4206,7 @@
     "cn_gloss": "U形管压强计",
     "olevel_cloze": {
       "sentence": "Connecting the lab gas tap to one arm of a water ____ pushes the liquid level down on that side by 12 cm.",
+      "sentence_cn": "将实验室燃气阀门连接到U形管水压强计的一端，会使该侧液面下降 12 cm。",
       "answer": "manometer",
       "accepted_forms": [
         "manometer"
@@ -4229,6 +4283,7 @@
     "cn_gloss": "顺时针力矩",
     "olevel_cloze": {
       "sentence": "Hanging a 5 N weight 0.30 m to the right of the pivot produces a ____ of 1.5 N m.",
+      "sentence_cn": "在支点右侧 0.30 m 处悬挂一个 5 N 的砝码，会产生 1.5 N m 的顺时针力矩。",
       "answer": "clockwise moment",
       "accepted_forms": [
         "clockwise moment"
@@ -4305,6 +4360,7 @@
     "cn_gloss": "逆时针力矩",
     "olevel_cloze": {
       "sentence": "Because the ____ exceeded the clockwise moment, the metre rule tilted downwards on the left side.",
+      "sentence_cn": "由于逆时针力矩大于顺时针力矩，米尺向左侧向下倾斜。",
       "answer": "anticlockwise moment",
       "accepted_forms": [
         "anticlockwise moment"
@@ -4383,6 +4439,7 @@
     "cn_gloss": "焦耳（能量单位）",
     "olevel_cloze": {
       "sentence": "Lifting a 10 N mass vertically by 2.5 m transfers 25 ____ of gravitational potential energy.",
+      "sentence_cn": "将重力为 10 N 的物体竖直提升 2.5 m，会转化 25 焦耳的重力势能。",
       "answer": "joule",
       "accepted_forms": [
         "joule",
@@ -4465,6 +4522,7 @@
     "cn_gloss": "瓦特（功率单位）",
     "olevel_cloze": {
       "sentence": "An LED bulb rated at 12 ____ converts 12 joules of electrical energy every second.",
+      "sentence_cn": "一只额定功率为 12 瓦特的 LED 灯泡每秒转换 12 焦耳的电能。",
       "answer": "watt",
       "accepted_forms": [
         "watt",
@@ -4545,6 +4603,7 @@
     "cn_gloss": "弹性的",
     "olevel_cloze": {
       "sentence": "A stretched rubber band stores ____ potential energy that converts into kinetic energy when released.",
+      "sentence_cn": "被拉伸的橡皮筋储存着弹性势能，松手后会转化为动能。",
       "answer": "elastic",
       "accepted_forms": [
         "elastic"
@@ -4626,6 +4685,7 @@
     "cn_gloss": "耗散；散发（能量）",
     "olevel_cloze": {
       "sentence": "A large fraction of a car engine's chemical energy will ____ as thermal energy into the surrounding air.",
+      "sentence_cn": "汽车发动机消耗的化学能中，有很大一部分会以热能的形式耗散到周围空气中。",
       "answer": "dissipate",
       "accepted_forms": [
         "dissipate",
@@ -4706,6 +4766,7 @@
     "cn_gloss": "分子动理论；粒子运动模型",
     "olevel_cloze": {
       "sentence": "According to the ____ of matter, heating a trapped gas makes its molecules strike the container walls harder and more often.",
+      "sentence_cn": "根据物质的分子动理论，加热封闭气体会使气体分子更剧烈、更频繁地撞击容器壁。",
       "answer": "kinetic model",
       "accepted_forms": [
         "kinetic model"
@@ -4782,6 +4843,7 @@
     "cn_gloss": "布朗运动",
     "olevel_cloze": {
       "sentence": "Viewing illuminated smoke specks under a microscope reveals ____ caused by unseen air molecules colliding unevenly.",
+      "sentence_cn": "在显微镜下观察受光照的烟尘微粒，可以看到由看不见的空气分子不均匀碰撞引起的布朗运动。",
       "answer": "Brownian motion",
       "accepted_forms": [
         "Brownian motion"
@@ -4860,6 +4922,7 @@
     "cn_gloss": "热传导",
     "olevel_cloze": {
       "sentence": "Copper saucepans heat water rapidly by ____ because mobile free electrons transfer kinetic energy quickly.",
+      "sentence_cn": "铜锅通过热传导迅速加热水，因为可自由移动的电子能快速传递动能。",
       "answer": "conduction",
       "accepted_forms": [
         "conduction"
@@ -4939,6 +5002,7 @@
     "cn_gloss": "对流",
     "olevel_cloze": {
       "sentence": "Air-conditioners are mounted near the ceiling so cool, denser air sinks and sets up ____ throughout the room.",
+      "sentence_cn": "空调安装在靠近天花板的位置，使密度较大的冷空气下沉，从而在室内形成对流。",
       "answer": "convection",
       "accepted_forms": [
         "convection"
@@ -5018,6 +5082,7 @@
     "cn_gloss": "热辐射；辐射",
     "olevel_cloze": {
       "sentence": "Thermal energy from the Sun crosses the vacuum of outer space to reach Earth exclusively by ____.",
+      "sentence_cn": "太阳的热能穿越外层空间的真空，完全通过热辐射到达地球。",
       "answer": "radiation",
       "accepted_forms": [
         "radiation"
@@ -5096,6 +5161,7 @@
     "cn_gloss": "热平衡",
     "olevel_cloze": {
       "sentence": "A glass thermometer must wait in the beaker until it reaches ____ with the hot water before reading.",
+      "sentence_cn": "玻璃温度计必须留在烧杯中，待其与热水达到热平衡后再进行读数。",
       "answer": "thermal equilibrium",
       "accepted_forms": [
         "thermal equilibrium"
@@ -5174,6 +5240,7 @@
     "cn_gloss": "比热容",
     "olevel_cloze": {
       "sentence": "Water has a high ____ of 4200 J/(kg K), allowing coastal areas like Singapore to moderate day-night temperature swings.",
+      "sentence_cn": "水的比热容高达 4200 J/(kg K)，使得像新加坡这样的沿海地区能够缓和昼夜温差。",
       "answer": "specific heat capacity",
       "accepted_forms": [
         "specific heat capacity"
@@ -5251,6 +5318,7 @@
     "cn_gloss": "潜热",
     "olevel_cloze": {
       "sentence": "During melting at 0 °C, absorbed ____ breaks intermolecular bonds rather than raising molecular kinetic energy.",
+      "sentence_cn": "在 0 °C 熔化过程中，吸收的潜热用于破坏分子间作用力，而不是增加分子动能。",
       "answer": "latent heat",
       "accepted_forms": [
         "latent heat"
@@ -5327,6 +5395,7 @@
     "cn_gloss": "熔点",
     "olevel_cloze": {
       "sentence": "A pure crystalline solid exhibits a sharp, fixed ____, whereas adding impurities lowers it over a range.",
+      "sentence_cn": "纯净的晶体固体具有明确且固定的熔点，而掺入杂质会使其熔点降低并在一定温度范围内熔化。",
       "answer": "melting point",
       "accepted_forms": [
         "melting point"
@@ -5403,6 +5472,7 @@
     "cn_gloss": "沸点",
     "olevel_cloze": {
       "sentence": "Bubbles of steam form throughout the entire beaker of pure water once it reaches its ____ of 100 °C.",
+      "sentence_cn": "纯水一旦达到 100 °C 的沸点，整个烧杯内都会形成水蒸气泡。",
       "answer": "boiling point",
       "accepted_forms": [
         "boiling point"
@@ -5481,6 +5551,7 @@
     "cn_gloss": "蒸发",
     "olevel_cloze": {
       "sentence": "Sweat cools your skin after PE class because ____ removes the fastest molecules, lowering average kinetic energy.",
+      "sentence_cn": "体育课后汗水能为皮肤降温，因为蒸发带走了运动速度最快的分子，从而降低了平均动能。",
       "answer": "evaporation",
       "accepted_forms": [
         "evaporation"
@@ -5559,6 +5630,7 @@
     "cn_gloss": "凝结；液化",
     "olevel_cloze": {
       "sentence": "Water droplets form on the outside of a cold glass of bandung due to ____ of humid Singapore air.",
+      "sentence_cn": "冷玫瑰露杯外壁出现小水珠，是因为新加坡潮湿的空气发生了凝结。",
       "answer": "condensation",
       "accepted_forms": [
         "condensation"
@@ -5638,6 +5710,7 @@
     "cn_gloss": "升华",
     "olevel_cloze": {
       "sentence": "Solid dry ice (carbon dioxide) produces stage mist via ____ directly into gas at atmospheric pressure.",
+      "sentence_cn": "固态干冰（二氧化碳）在大气压下通过升华直接变为气体，从而产生舞台烟雾。",
       "answer": "sublimation",
       "accepted_forms": [
         "sublimation"
@@ -5716,6 +5789,7 @@
     "cn_gloss": "热电偶（温度计）",
     "olevel_cloze": {
       "sentence": "Engineers measure the rapidly fluctuating temperature inside a jet furnace using a responsive ____.",
+      "sentence_cn": "工程师使用响应迅速的热电偶来测量喷气式燃烧炉内快速波动的温度。",
       "answer": "thermocouple",
       "accepted_forms": [
         "thermocouple"
@@ -5792,6 +5866,7 @@
     "cn_gloss": "真空保温瓶",
     "olevel_cloze": {
       "sentence": "The evacuated gap between the double glass walls of a ____ prevents heat loss by conduction and convection.",
+      "sentence_cn": "真空保温瓶双层玻璃壁之间的真空夹层可以防止通过热传导和对流造成的热量散失。",
       "answer": "vacuum flask",
       "accepted_forms": [
         "vacuum flask"
@@ -5870,6 +5945,7 @@
     "cn_gloss": "内能",
     "olevel_cloze": {
       "sentence": "Even when temperature stays fixed at 100 °C during boiling, the water's ____ increases as molecules separate.",
+      "sentence_cn": "即使沸腾过程中温度保持在 100 °C 不变，随着分子彼此分离，水的内能仍在增加。",
       "answer": "internal energy",
       "accepted_forms": [
         "internal energy"
@@ -5948,6 +6024,7 @@
     "cn_gloss": "导热性；热导率",
     "olevel_cloze": {
       "sentence": "Trapped air inside expanded polystyrene foam has extremely low ____, making it ideal for food boxes.",
+      "sentence_cn": "发泡聚苯乙烯泡沫内部封闭空气的导热率极低，使其成为制作食品保温盒的理想材料。",
       "answer": "thermal conductivity",
       "accepted_forms": [
         "thermal conductivity"
@@ -6025,6 +6102,7 @@
     "cn_gloss": "对流环流；对流流",
     "olevel_cloze": {
       "sentence": "During a sunny afternoon at East Coast Park, warm air rises over the land and sets up a sea-breeze ____.",
+      "sentence_cn": "在东海岸公园阳光明媚的午后，陆地上空的暖空气上升，从而形成海风对流环流。",
       "answer": "convection current",
       "accepted_forms": [
         "convection current"
@@ -6103,6 +6181,7 @@
     "cn_gloss": "红外辐射",
     "olevel_cloze": {
       "sentence": "All objects above absolute zero emit ____, allowing thermal cameras to detect body heat in total darkness.",
+      "sentence_cn": "所有高于绝对零度的物体都会发射红外辐射，使热成像仪能够在完全黑暗中探测人体热量。",
       "answer": "infrared radiation",
       "accepted_forms": [
         "infrared radiation"
@@ -6180,6 +6259,7 @@
     "cn_gloss": "比潜热",
     "olevel_cloze": {
       "sentence": "Using Q = ml, multiplying 0.50 kg of melting ice by its ____ of fusion gives the energy needed to melt it.",
+      "sentence_cn": "利用公式 Q = ml，将 0.50 kg 正在熔化的冰乘以其熔化比潜热，即可得到将其熔化所需的能量。",
       "answer": "specific latent heat",
       "accepted_forms": [
         "specific latent heat"
@@ -6259,6 +6339,7 @@
     "cn_gloss": "热膨胀",
     "olevel_cloze": {
       "sentence": "Small gaps are left between MRT rail sections to allow for ____ on hot Singapore afternoons without buckling.",
+      "sentence_cn": "地铁铁轨段之间留有小缝隙，以便在新加坡炎热的午后发生热膨胀而不至于弯曲变形。",
       "answer": "thermal expansion",
       "accepted_forms": [
         "thermal expansion"
@@ -6338,6 +6419,7 @@
     "cn_gloss": "蒸气；水汽",
     "olevel_cloze": {
       "sentence": "Warm water ____ rises from the beaker and condenses into tiny liquid droplets on the cool watch glass.",
+      "sentence_cn": "温暖的水蒸气从烧杯中升起，并在较凉的表面皿上凝结成微小的液滴。",
       "answer": "vapour",
       "accepted_forms": [
         "vapour",
@@ -6418,6 +6500,7 @@
     "cn_gloss": "辐射；放射",
     "olevel_cloze": {
       "sentence": "Cooling fins at the back of a refrigerator are painted dull black so they ____ thermal energy efficiently.",
+      "sentence_cn": "冰箱背面的散热片被漆成暗黑色，以便高效地向外辐射热能。",
       "answer": "radiate",
       "accepted_forms": [
         "radiate",
@@ -6498,6 +6581,7 @@
     "cn_gloss": "横波",
     "olevel_cloze": {
       "sentence": "Water ripples and all electromagnetic waves travel as a ____ with alternating crests and troughs.",
+      "sentence_cn": "水波纹和所有电磁波都以横波的形式传播，具有交替出现的波峰和波谷。",
       "answer": "transverse wave",
       "accepted_forms": [
         "transverse wave"
@@ -6575,6 +6659,7 @@
     "cn_gloss": "纵波",
     "olevel_cloze": {
       "sentence": "Pushing and pulling one end of a slinky spring sends a ____ along the coils, just like sound in air.",
+      "sentence_cn": "推拉螺旋弹簧的一端会沿弹簧圈传递纵波，就像声音在空气中传播一样。",
       "answer": "longitudinal wave",
       "accepted_forms": [
         "longitudinal wave"
@@ -6653,6 +6738,7 @@
     "cn_gloss": "波长",
     "olevel_cloze": {
       "sentence": "Using v = fλ, a water wave travelling at 0.60 m/s with frequency 3.0 Hz has a ____ of 0.20 m.",
+      "sentence_cn": "根据 v = fλ，波速为 0.60 m/s、频率为 3.0 Hz 的水波，其波长为 0.20 m。",
       "answer": "wavelength",
       "accepted_forms": [
         "wavelength"
@@ -6732,6 +6818,7 @@
     "cn_gloss": "频率",
     "olevel_cloze": {
       "sentence": "When a water wave enters shallower water, its speed and wavelength decrease while its ____ stays unchanged.",
+      "sentence_cn": "当水波进入较浅的水域时，其波速和波长都会减小，而频率保持不变。",
       "answer": "frequency",
       "accepted_forms": [
         "frequency"
@@ -6810,6 +6897,7 @@
     "cn_gloss": "振幅",
     "olevel_cloze": {
       "sentence": "Plucking the guitar string harder doubles the wave's ____ and produces a noticeably louder note.",
+      "sentence_cn": "更用力地拨动吉他弦会使波的振幅加倍，从而发出明显更响亮的音符。",
       "answer": "amplitude",
       "accepted_forms": [
         "amplitude"
@@ -6887,6 +6975,7 @@
     "cn_gloss": "波峰",
     "olevel_cloze": {
       "sentence": "The horizontal distance measured from one ____ to the very next on the ripple tank screen equals one wavelength.",
+      "sentence_cn": "在水波槽屏幕上测得的从一个波峰到相邻下一个波峰的水平距离等于一个波长。",
       "answer": "crest",
       "accepted_forms": [
         "crest"
@@ -6965,6 +7054,7 @@
     "cn_gloss": "波谷",
     "olevel_cloze": {
       "sentence": "On a displacement-distance graph, the vertical span from a crest down to a ____ equals twice the amplitude.",
+      "sentence_cn": "在位移-距离图像上，从波峰到波谷的垂直跨度等于振幅的两倍。",
       "answer": "trough",
       "accepted_forms": [
         "trough"
@@ -7044,6 +7134,7 @@
     "cn_gloss": "密部（纵波）",
     "olevel_cloze": {
       "sentence": "As the loudspeaker cone pushes forward, it squeezes nearby air layers into a high-pressure ____.",
+      "sentence_cn": "当扬声器纸盆向前推动时，它将附近的空气层挤压成高压密部。",
       "answer": "compression",
       "accepted_forms": [
         "compression"
@@ -7122,6 +7213,7 @@
     "cn_gloss": "疏部（纵波）",
     "olevel_cloze": {
       "sentence": "When the tuning fork prong swings backwards, it creates a low-pressure ____ in the surrounding air.",
+      "sentence_cn": "当音叉叉股向后摆动时，会在周围空气中形成一个低压疏部。",
       "answer": "rarefaction",
       "accepted_forms": [
         "rarefaction"
@@ -7199,6 +7291,7 @@
     "cn_gloss": "波前；波阵面",
     "olevel_cloze": {
       "sentence": "On a ripple tank diagram, the straight lines drawn perpendicular to the wave direction each represent a ____.",
+      "sentence_cn": "在水波槽示意图上，垂直于波传播方向所画的每一条直线都代表一个波前。",
       "answer": "wavefront",
       "accepted_forms": [
         "wavefront"
@@ -7275,6 +7368,7 @@
     "cn_gloss": "反射角",
     "olevel_cloze": {
       "sentence": "By the law of reflection, a light ray striking a plane mirror at 35° to the normal has an ____ of 35°.",
+      "sentence_cn": "根据反射定律，一条与法线成 35° 角射向平面镜的光线，其反射角为 35°。",
       "answer": "angle of reflection",
       "accepted_forms": [
         "angle of reflection"
@@ -7353,6 +7447,7 @@
     "cn_gloss": "折射",
     "olevel_cloze": {
       "sentence": "A pencil standing in a beaker of water looks bent at the surface because light undergoes ____ leaving the water.",
+      "sentence_cn": "插在烧杯水中的铅笔在水面处看起来像折断了一样，是因为光离开水面时发生了折射。",
       "answer": "refraction",
       "accepted_forms": [
         "refraction"
@@ -7430,6 +7525,7 @@
     "cn_gloss": "折射率",
     "olevel_cloze": {
       "sentence": "Crown glass bends light more strongly than water because glass has a higher ____ of 1.50.",
+      "sentence_cn": "冕牌玻璃比水更能使光线发生偏折，因为玻璃具有更高的折射率 1.50。",
       "answer": "refractive index",
       "accepted_forms": [
         "refractive index"
@@ -7507,6 +7603,7 @@
     "cn_gloss": "临界角",
     "olevel_cloze": {
       "sentence": "For glass with refractive index 1.5, the ____ is 41.8°, above which all light reflects internally.",
+      "sentence_cn": "对于折射率为 1.5 的玻璃，其临界角为 41.8°，大于该角度时所有光线都会发生内反射。",
       "answer": "critical angle",
       "accepted_forms": [
         "critical angle"
@@ -7584,6 +7681,7 @@
     "cn_gloss": "全内反射",
     "olevel_cloze": {
       "sentence": "High-speed fibre-optic broadband relies on repeated ____ to trap laser pulses inside thin glass strands.",
+      "sentence_cn": "高速光纤宽带依靠反复的全内反射将激光脉冲束缚在细玻璃纤维内部。",
       "answer": "total internal reflection",
       "accepted_forms": [
         "total internal reflection"
@@ -7663,6 +7761,7 @@
     "cn_gloss": "光纤；光导纤维",
     "olevel_cloze": {
       "sentence": "Doctors insert a flexible endoscope containing bundles of ____ to view inside a patient's stomach.",
+      "sentence_cn": "医生将装有光纤束的柔性内窥镜伸入患者胃内进行观察。",
       "answer": "optical fibre",
       "accepted_forms": [
         "optical fibre",
@@ -7743,6 +7842,7 @@
     "cn_gloss": "会聚透镜；凸透镜",
     "olevel_cloze": {
       "sentence": "When an object is placed closer than one focal length from a ____, it acts as a magnifying glass.",
+      "sentence_cn": "当物体放置在距离会聚透镜小于一倍焦距的位置时，该透镜就起到放大镜的作用。",
       "answer": "converging lens",
       "accepted_forms": [
         "converging lens"
@@ -7821,6 +7921,7 @@
     "cn_gloss": "发散透镜；凹透镜",
     "olevel_cloze": {
       "sentence": "Spectacles fitted with a ____ help short-sighted students focus distant whiteboard writing onto the retina.",
+      "sentence_cn": "装有发散透镜的眼镜能帮助近视学生将远处白板上的字迹清晰地聚焦在视网膜上。",
       "answer": "diverging lens",
       "accepted_forms": [
         "diverging lens"
@@ -7898,6 +7999,7 @@
     "cn_gloss": "焦距",
     "olevel_cloze": {
       "sentence": "Focusing distant sunlight cleanly onto a white card 15 cm behind the convex lens shows its ____ is 15 cm.",
+      "sentence_cn": "将远处的太阳光清晰聚焦在凸透镜后方 15 cm 处的白卡片上，表明该透镜的焦距为 15 cm。",
       "answer": "focal length",
       "accepted_forms": [
         "focal length"
@@ -7974,6 +8076,7 @@
     "cn_gloss": "主光轴",
     "olevel_cloze": {
       "sentence": "Light rays travelling parallel to the ____ of a converging lens refract to meet at the principal focus F.",
+      "sentence_cn": "平行于会聚透镜主光轴传播的光线经折射后会聚于主焦点 F。",
       "answer": "principal axis",
       "accepted_forms": [
         "principal axis"
@@ -8051,6 +8154,7 @@
     "cn_gloss": "虚像",
     "olevel_cloze": {
       "sentence": "Looking into a plane mirror or through a magnifying glass reveals an upright ____ formed where dotted rays meet.",
+      "sentence_cn": "对着平面镜或透过放大镜观察，会看到由虚线光线相交形成的正立虚像。",
       "answer": "virtual image",
       "accepted_forms": [
         "virtual image"
@@ -8127,6 +8231,7 @@
     "cn_gloss": "实像",
     "olevel_cloze": {
       "sentence": "A classroom projector lens casts an enlarged, inverted ____ cleanly onto the white screen.",
+      "sentence_cn": "教室投影仪的镜头将放大、倒立的实像清晰地投射到白色屏幕上。",
       "answer": "real image",
       "accepted_forms": [
         "real image"
@@ -8205,6 +8310,7 @@
     "cn_gloss": "倒立的",
     "olevel_cloze": {
       "sentence": "When an illuminated arrow stands beyond the focal point of a converging lens, the sharp screen image is ____.",
+      "sentence_cn": "当发光箭头位于会聚透镜的焦点之外时，屏幕上形成的清晰像是倒立的。",
       "answer": "inverted",
       "accepted_forms": [
         "inverted"
@@ -8284,6 +8390,7 @@
     "cn_gloss": "放大的",
     "olevel_cloze": {
       "sentence": "Holding a converging lens close to tiny stamp print produces an upright, virtual, and ____ image.",
+      "sentence_cn": "将会聚透镜靠近邮票上的微小印刷字迹，会形成正立、放大的虚像。",
       "answer": "magnified",
       "accepted_forms": [
         "magnified"
@@ -8362,6 +8469,7 @@
     "cn_gloss": "电磁波谱",
     "olevel_cloze": {
       "sentence": "All seven components of the ____ share the same speed of 3.0 × 10⁸ m/s in a vacuum despite differing frequencies.",
+      "sentence_cn": "尽管频率不同，电磁波谱的所有七个组成部分在真空中都具有相同的传播速度 3.0 × 10⁸ m/s。",
       "answer": "electromagnetic spectrum",
       "accepted_forms": [
         "electromagnetic spectrum"
@@ -8440,6 +8548,7 @@
     "cn_gloss": "超声波",
     "olevel_cloze": {
       "sentence": "Hospitals use ____ pulses to produce safe pre-natal scans because the waves are non-ionising.",
+      "sentence_cn": "医院使用超声波脉冲进行安全的产前扫描，因为这种波是非电离辐射。",
       "answer": "ultrasound",
       "accepted_forms": [
         "ultrasound"
@@ -8517,6 +8626,7 @@
     "cn_gloss": "音调",
     "olevel_cloze": {
       "sentence": "Shortening a vibrating violin string raises its frequency, producing a note of higher ____.",
+      "sentence_cn": "缩短振动的小提琴弦会提高其频率，从而发出音调更高的音符。",
       "answer": "pitch",
       "accepted_forms": [
         "pitch"
@@ -8594,6 +8704,7 @@
     "cn_gloss": "响度",
     "olevel_cloze": {
       "sentence": "Striking the drumskin with greater force increases the wave amplitude and boosts the ____ of the beat.",
+      "sentence_cn": "用更大的力敲击鼓皮会增大波的振幅，从而提高鼓声的响度。",
       "answer": "loudness",
       "accepted_forms": [
         "loudness"
@@ -8673,6 +8784,7 @@
     "cn_gloss": "回声",
     "olevel_cloze": {
       "sentence": "Standing 170 m from a cliff face, the student hears her clap's ____ exactly 1.0 s later (2d = vt).",
+      "sentence_cn": "该学生站在距离悬崖峭壁 170 m 处拍手，恰好在 1.0 s 后听到了回声（2d = vt）。",
       "answer": "echo",
       "accepted_forms": [
         "echo"
@@ -8749,6 +8861,7 @@
     "cn_gloss": "入射角",
     "olevel_cloze": {
       "sentence": "If a laser beam strikes a glass block along the normal line, its ____ is 0° and it passes straight through.",
+      "sentence_cn": "如果一束激光沿法线方向射向玻璃砖，其入射角为 0°，光线将沿直线穿过。",
       "answer": "angle of incidence",
       "accepted_forms": [
         "angle of incidence"
@@ -8826,6 +8939,7 @@
     "cn_gloss": "光密度",
     "olevel_cloze": {
       "sentence": "Light slows down and bends towards the normal when passing from air into diamond, which has higher ____.",
+      "sentence_cn": "当光从空气射入光密度更高的金刚石时，光速减慢并向法线方向偏折。",
       "answer": "optical density",
       "accepted_forms": [
         "optical density"
@@ -8902,6 +9016,7 @@
     "cn_gloss": "光路图",
     "olevel_cloze": {
       "sentence": "Students must use a sharp pencil and ruler to construct a scaled ____ locating the lens image accurately.",
+      "sentence_cn": "学生必须使用削尖的铅笔和直尺绘制按比例缩放的光路图，以准确确定透镜成像的位置。",
       "answer": "ray diagram",
       "accepted_forms": [
         "ray diagram"
@@ -8980,6 +9095,7 @@
     "cn_gloss": "赫兹（频率单位）",
     "olevel_cloze": {
       "sentence": "Singapore's mains electricity alternates at a frequency of 50 ____, completing fifty cycles every second.",
+      "sentence_cn": "新加坡市电的交流频率为 50 赫兹，每秒完成五十个周期。",
       "answer": "hertz",
       "accepted_forms": [
         "hertz",
@@ -9061,6 +9177,7 @@
     "cn_gloss": "折射（动词）",
     "olevel_cloze": {
       "sentence": "When an oblique light ray crosses from air into a glass prism, it slows down and will ____ towards the normal.",
+      "sentence_cn": "当斜射光线从空气进入玻璃棱镜时，光速减慢并向法线方向折射。",
       "answer": "refract",
       "accepted_forms": [
         "refract",
@@ -9142,6 +9259,7 @@
     "cn_gloss": "振荡；摆动",
     "olevel_cloze": {
       "sentence": "In a transverse water wave, floating cork pieces ____ vertically up and down while the wave travels forward.",
+      "sentence_cn": "在横水波中，漂浮的软木塞上下垂直振荡，而波则向前传播。",
       "answer": "oscillate",
       "accepted_forms": [
         "oscillate",
@@ -9224,6 +9342,7 @@
     "cn_gloss": "振动；震动",
     "olevel_cloze": {
       "sentence": "Heating one end of an iron rod makes metal ions ____ faster about their fixed lattice positions.",
+      "sentence_cn": "加热铁棒的一端会使金属离子在其固定晶格位置附近振动得更快。",
       "answer": "vibrate",
       "accepted_forms": [
         "vibrate",
@@ -9306,6 +9425,7 @@
     "cn_gloss": "听得见的；可听的",
     "olevel_cloze": {
       "sentence": "A 25 000 Hz dog-whistle tone lies well above the human ____ frequency range of 20 Hz to 20 kHz.",
+      "sentence_cn": "25 000 Hz 的狗哨声远高于人类 20 Hz 至 20 kHz 的可听频率范围。",
       "answer": "audible",
       "accepted_forms": [
         "audible"
@@ -9383,6 +9503,7 @@
     "cn_gloss": "正立的",
     "olevel_cloze": {
       "sentence": "A plane mirror always forms a virtual, same-size, laterally inverted, and ____ image behind the glass.",
+      "sentence_cn": "平面镜总是在玻璃后方形成等大、左右相反、正立的虚像。",
       "answer": "upright",
       "accepted_forms": [
         "upright"
@@ -9461,6 +9582,7 @@
     "cn_gloss": "缩小的（像）",
     "olevel_cloze": {
       "sentence": "When an object stands more than twice the focal length from a camera lens, the real image formed is ____.",
+      "sentence_cn": "当物体位于照相机镜头两倍焦距以外时，所成的实像是缩小的。",
       "answer": "diminished",
       "accepted_forms": [
         "diminished"
@@ -9541,6 +9663,7 @@
     "cn_gloss": "紫外的；紫外线的",
     "olevel_cloze": {
       "sentence": "Singapore currency notes contain fluorescent security markings that glow under ____ lamps.",
+      "sentence_cn": "新加坡纸币上印有荧光防伪标记，在紫外线灯照射下会发光。",
       "answer": "ultraviolet",
       "accepted_forms": [
         "ultraviolet"
@@ -9619,6 +9742,7 @@
     "cn_gloss": "伽马射线",
     "olevel_cloze": {
       "sentence": "Because each ____ carries extreme penetrating energy, hospitals use it to kill cancer cells and sterilise scalpels.",
+      "sentence_cn": "由于每条伽马射线都具有极高的穿透能量，医院用它来杀灭癌细胞并对手术刀进行消毒。",
       "answer": "gamma ray",
       "accepted_forms": [
         "gamma ray",
@@ -9698,6 +9822,7 @@
     "cn_gloss": "静电的",
     "olevel_cloze": {
       "sentence": "Photocopiers and spray-painting robots rely on ____ attraction between oppositely charged particles.",
+      "sentence_cn": "复印机和喷漆机器人依靠带有相反电荷的粒子之间的静电吸引力来工作。",
       "answer": "electrostatic",
       "accepted_forms": [
         "electrostatic"
@@ -9776,6 +9901,7 @@
     "cn_gloss": "导体",
     "olevel_cloze": {
       "sentence": "Power cables use copper as the inner ____ because its abundant free electrons offer very low resistance.",
+      "sentence_cn": "电力电缆采用铜作为内部导体，因为铜中丰富的自由电子使得电阻非常低。",
       "answer": "conductor",
       "accepted_forms": [
         "conductor"
@@ -9854,6 +9980,7 @@
     "cn_gloss": "绝缘体",
     "olevel_cloze": {
       "sentence": "Mains cables are sheathed in flexible PVC plastic, a reliable electrical ____ that prevents electric shock.",
+      "sentence_cn": "市电电缆外包覆着柔韧的 PVC 塑料，这是一种可靠的电绝缘体，可以防止触电。",
       "answer": "insulator",
       "accepted_forms": [
         "insulator"
@@ -9931,6 +10058,7 @@
     "cn_gloss": "电场",
     "olevel_cloze": {
       "sentence": "Field lines around an isolated positive sphere point radially outwards to show the direction of the ____.",
+      "sentence_cn": "孤立带正电球体周围的电场线呈放射状向外指出，以表示电场的方向。",
       "answer": "electric field",
       "accepted_forms": [
         "electric field"
@@ -10007,6 +10135,7 @@
     "cn_gloss": "电流",
     "olevel_cloze": {
       "sentence": "When 18 C of charge flows through a lamp filament in 6.0 s, the ____ measured by the ammeter is 3.0 A.",
+      "sentence_cn": "当 18 C 的电荷在 6.0 s 内流过灯丝时，电流表测得的电流为 3.0 A。",
       "answer": "electric current",
       "accepted_forms": [
         "electric current"
@@ -10085,6 +10214,7 @@
     "cn_gloss": "库仑（电荷单位）",
     "olevel_cloze": {
       "sentence": "Using Q = It, a steady current of 2.5 A flowing for 40 s transfers 100 ____ of electric charge.",
+      "sentence_cn": "根据公式 Q = It，2.5 A 的恒定电流持续流动 40 s 会传送 100 库仑的电荷量。",
       "answer": "coulomb",
       "accepted_forms": [
         "coulomb",
@@ -10164,6 +10294,7 @@
     "cn_gloss": "电势差；电压",
     "olevel_cloze": {
       "sentence": "A voltmeter connected in parallel across the resistor recorded a ____ of 4.5 V.",
+      "sentence_cn": "并联在电阻两端的电压表测得电势差为 4.5 V。",
       "answer": "potential difference",
       "accepted_forms": [
         "potential difference"
@@ -10241,6 +10372,7 @@
     "cn_gloss": "电动势",
     "olevel_cloze": {
       "sentence": "A dry cell with an ____ of 1.5 V converts 1.5 J of chemical energy into electrical energy per coulomb.",
+      "sentence_cn": "一节电动势为 1.5 V 的干电池，每传送 1 库仑电荷便将 1.5 J 的化学能转化为电能。",
       "answer": "electromotive force",
       "accepted_forms": [
         "electromotive force",
@@ -10322,6 +10454,7 @@
     "cn_gloss": "电阻",
     "olevel_cloze": {
       "sentence": "Using a thinner, longer nichrome heating wire increases its electrical ____ and limits the circuit current.",
+      "sentence_cn": "使用更细、更长的镍铬合金电热丝会增大其电阻，从而限制电路中的电流。",
       "answer": "resistance",
       "accepted_forms": [
         "resistance"
@@ -10400,6 +10533,7 @@
     "cn_gloss": "欧姆定律",
     "olevel_cloze": {
       "sentence": "A straight I-V graph passing through the origin confirms that the metallic wire obeys ____ at constant temperature.",
+      "sentence_cn": "一条通过原点的直线 I-V 图像证实，该金属导线在恒定温度下遵循欧姆定律。",
       "answer": "Ohm's law",
       "accepted_forms": [
         "Ohm's law"
@@ -10476,6 +10610,7 @@
     "cn_gloss": "串联电路",
     "olevel_cloze": {
       "sentence": "In a ____ containing three identical lamps, removing one bulb breaks the single path and switches off all three.",
+      "sentence_cn": "在包含三个相同灯泡的串联电路中，取下其中一个灯泡会断开唯一的通路，使三个灯泡全部熄灭。",
       "answer": "series circuit",
       "accepted_forms": [
         "series circuit"
@@ -10553,6 +10688,7 @@
     "cn_gloss": "并联电路",
     "olevel_cloze": {
       "sentence": "Household ceiling lights in an HDB flat are wired in a ____ so each room can be switched independently at 230 V.",
+      "sentence_cn": "组屋住宅内的家用吸顶灯采用并联电路连接，以便每个房间都能在 230 V 电压下独立开关控制。",
       "answer": "parallel circuit",
       "accepted_forms": [
         "parallel circuit"
@@ -10631,6 +10767,7 @@
     "cn_gloss": "电位器；分压器",
     "olevel_cloze": {
       "sentence": "Sliding the jockey contact along the resistance wire of a ____ adjusts the output voltage smoothly from 0 V to 6 V.",
+      "sentence_cn": "沿电位器的电阻丝滑动触头，可将输出电压在 0 V 至 6 V 之间平稳调节。",
       "answer": "potentiometer",
       "accepted_forms": [
         "potentiometer"
@@ -10709,6 +10846,7 @@
     "cn_gloss": "热敏电阻",
     "olevel_cloze": {
       "sentence": "In a fire-alarm potential divider, heating the NTC ____ lowers its resistance and raises the voltage across the buzzer.",
+      "sentence_cn": "在火灾报警分压电路中，加热负温度系数热敏电阻会降低其阻值，从而提高蜂鸣器两端的电压。",
       "answer": "thermistor",
       "accepted_forms": [
         "thermistor"
@@ -10787,6 +10925,7 @@
     "cn_gloss": "光敏电阻",
     "olevel_cloze": {
       "sentence": "Automatic street lamps along Marina Bay use a ____ whose high resistance in darkness triggers the switching circuit.",
+      "sentence_cn": "滨海湾沿线的自动路灯使用光敏电阻，其在黑暗中的高电阻会触发开关电路。",
       "answer": "light-dependent resistor",
       "accepted_forms": [
         "light-dependent resistor",
@@ -10868,6 +11007,7 @@
     "cn_gloss": "保险丝；熔断器",
     "olevel_cloze": {
       "sentence": "A 10 A kettle should be fitted with a 13 A ____ connected on the live wire so it melts during a fault.",
+      "sentence_cn": "额定电流为 10 A 的电水壶应在火线上配接一个 13 A 的保险丝，以便在发生故障时熔断。",
       "answer": "fuse",
       "accepted_forms": [
         "fuse"
@@ -10947,6 +11087,7 @@
     "cn_gloss": "地线",
     "olevel_cloze": {
       "sentence": "If a loose live strand touches the washing machine's steel drum, the ____ provides a low-resistance path to blow the fuse.",
+      "sentence_cn": "如果松脱的火线铜丝触及洗衣机的钢制滚筒，地线会提供一条低电阻通路以熔断保险丝。",
       "answer": "earth wire",
       "accepted_forms": [
         "earth wire"
@@ -11025,6 +11166,7 @@
     "cn_gloss": "断路器；空气开关",
     "olevel_cloze": {
       "sentence": "Unlike a melted fuse that must be replaced, a tripped miniature ____ in the HDB distribution box can simply be reset.",
+      "sentence_cn": "与熔断后必须更换的保险丝不同，组屋配电箱中跳闸的小型断路器只需复位即可继续使用。",
       "answer": "circuit breaker",
       "accepted_forms": [
         "circuit breaker"
@@ -11105,6 +11247,7 @@
     "cn_gloss": "千瓦时；度（电）",
     "olevel_cloze": {
       "sentence": "Running a 2.0 kW air-conditioner for 5 hours consumes 10 ____ of electrical energy on the SP Group bill.",
+      "sentence_cn": "运行一台 2.0 kW 的空调 5 小时，在新能源集团（SP Group）账单上会消耗 10 千瓦时的电能。",
       "answer": "kilowatt-hour",
       "accepted_forms": [
         "kilowatt-hour",
@@ -11185,6 +11328,7 @@
     "cn_gloss": "磁场",
     "olevel_cloze": {
       "sentence": "Sprinkling iron filings around a bar magnet reveals curved ____ lines running from its north pole to its south pole.",
+      "sentence_cn": "在条形磁铁周围撒上铁屑，可以显示出从北极延伸到南极的弯曲磁场线。",
       "answer": "magnetic field",
       "accepted_forms": [
         "magnetic field"
@@ -11262,6 +11406,7 @@
     "cn_gloss": "螺线管",
     "olevel_cloze": {
       "sentence": "Inserting a soft iron core inside a current-carrying ____ dramatically concentrates and strengthens its magnetic field.",
+      "sentence_cn": "将软铁芯插入通电螺线管内部，会显著集中并增强其磁场。",
       "answer": "solenoid",
       "accepted_forms": [
         "solenoid"
@@ -11340,6 +11485,7 @@
     "cn_gloss": "电磁铁",
     "olevel_cloze": {
       "sentence": "Scrapyard cranes lift heavy steel girders with a giant ____ and release them simply by switching off the current.",
+      "sentence_cn": "废料场起重机用巨型电磁铁吊起沉重的钢梁，只需切断电流即可将其放下。",
       "answer": "electromagnet",
       "accepted_forms": [
         "electromagnet"
@@ -11416,6 +11562,7 @@
     "cn_gloss": "弗莱明左手定则",
     "olevel_cloze": {
       "sentence": "To determine whether the current-carrying copper wire jumps upwards or downwards between the magnet poles, apply ____.",
+      "sentence_cn": "要判断磁极之间的通电铜线是向上还是向下跳动，应使用弗莱明左手定则。",
       "answer": "Fleming's left-hand rule",
       "accepted_forms": [
         "Fleming's left-hand rule"
@@ -11493,6 +11640,7 @@
     "cn_gloss": "电磁感应",
     "olevel_cloze": {
       "sentence": "Spinning a copper coil inside a bicycle dynamo generates electricity to light the headlamp through ____.",
+      "sentence_cn": "在自行车发电机内旋转铜线圈，可通过电磁感应产生电流以点亮前照灯。",
       "answer": "electromagnetic induction",
       "accepted_forms": [
         "electromagnetic induction"
@@ -11573,6 +11721,7 @@
     "cn_gloss": "交流电",
     "olevel_cloze": {
       "sentence": "Transformers operate exclusively on ____ because only a continually changing current creates changing magnetic flux.",
+      "sentence_cn": "变压器只能使用交流电工作，因为只有不断变化的电流才能产生变化的磁通量。",
       "answer": "alternating current",
       "accepted_forms": [
         "alternating current",
@@ -11654,6 +11803,7 @@
     "cn_gloss": "直流电",
     "olevel_cloze": {
       "sentence": "Phone chargers use a diode bridge to convert Singapore's mains a.c. into smooth ____ for the lithium battery.",
+      "sentence_cn": "手机充电器利用二极管桥式整流电路，将新加坡市电交流电转换为平稳的直流电供锂电池充电。",
       "answer": "direct current",
       "accepted_forms": [
         "direct current",
@@ -11736,6 +11886,7 @@
     "cn_gloss": "变压器",
     "olevel_cloze": {
       "sentence": "For an ideal ____ with 100% efficiency, primary power equals secondary power (VpIp = VsIs).",
+      "sentence_cn": "对于效率为 100% 的理想变压器，原线圈功率等于副线圈功率（VpIp = VsIs）。",
       "answer": "transformer",
       "accepted_forms": [
         "transformer"
@@ -11813,6 +11964,7 @@
     "cn_gloss": "升压变压器",
     "olevel_cloze": {
       "sentence": "Power stations connect a ____ before transmission pylons to raise voltage, reducing current and I²R cable heat loss.",
+      "sentence_cn": "发电厂在输电塔之前接入升压变压器以提高电压，从而减小电流并降低输电线的 I²R 热损耗。",
       "answer": "step-up transformer",
       "accepted_forms": [
         "step-up transformer"
@@ -11891,6 +12043,7 @@
     "cn_gloss": "阴极射线示波器",
     "olevel_cloze": {
       "sentence": "With Y-gain set to 2.0 V/div, a sine wave peaking 3 divisions above centre on the ____ has a 6.0 V amplitude.",
+      "sentence_cn": "当 Y 轴增益设为 2.0 V/div 时，阴极射线示波器上峰值位于中心上方 3 格的正弦波，其振幅为 6.0 V。",
       "answer": "cathode-ray oscilloscope",
       "accepted_forms": [
         "cathode-ray oscilloscope",
@@ -11972,6 +12125,7 @@
     "cn_gloss": "同位素衰变；放射性衰变",
     "olevel_cloze": {
       "sentence": "Because ____ is completely random and spontaneous, heating or compressing the sample cannot speed it up.",
+      "sentence_cn": "由于同位素衰变是完全随机且自发的，加热或压缩样品都无法加速该过程。",
       "answer": "isotope decay",
       "accepted_forms": [
         "isotope decay"
@@ -12051,6 +12205,7 @@
     "cn_gloss": "半衰期",
     "olevel_cloze": {
       "sentence": "An iodine-131 sample with a ____ of 8 days drops from 400 counts/min to 50 counts/min after 24 days.",
+      "sentence_cn": "半衰期为 8 天的碘-131 样品，在经过 24 天后，其计数率从 400 次/分钟降至 50 次/分钟。",
       "answer": "half-life",
       "accepted_forms": [
         "half-life"
@@ -12128,6 +12283,7 @@
     "cn_gloss": "降压变压器",
     "olevel_cloze": {
       "sentence": "A neighbourhood substation uses a ____ to lower 22 000 V grid lines to a safe 230 V for Singapore homes.",
+      "sentence_cn": "社区变电站使用降压变压器将 22 000 V 的电网高压降至 230 V 的安全电压，供新加坡家庭使用。",
       "answer": "step-down transformer",
       "accepted_forms": [
         "step-down transformer"
@@ -12205,6 +12361,7 @@
     "cn_gloss": "火线",
     "olevel_cloze": {
       "sentence": "Every wall switch and cartridge fuse must be wired strictly on the ____ to isolate the appliance from 230 V.",
+      "sentence_cn": "每个墙壁开关和管式保险丝都必须严格连接在火线上，以便将电器与 230 V 电压隔离开。",
       "answer": "live wire",
       "accepted_forms": [
         "live wire"
@@ -12282,6 +12439,7 @@
     "cn_gloss": "零线；中性线",
     "olevel_cloze": {
       "sentence": "Current flows into the electric iron via the brown live wire and returns safely along the blue ____.",
+      "sentence_cn": "电流经由棕色火线流入电熨斗，并沿蓝色零线安全返回。",
       "answer": "neutral wire",
       "accepted_forms": [
         "neutral wire"
@@ -12360,6 +12518,7 @@
     "cn_gloss": "短路",
     "olevel_cloze": {
       "sentence": "Frayed insulation let the live and neutral copper strands touch, triggering a ____ that immediately blew the fuse.",
+      "sentence_cn": "磨损的绝缘层使火线和零线的铜丝相互接触，引发短路并立即烧断了保险丝。",
       "answer": "short circuit",
       "accepted_forms": [
         "short circuit"
@@ -12437,6 +12596,7 @@
     "cn_gloss": "分压电路",
     "olevel_cloze": {
       "sentence": "In a ____ combining a fixed resistor and an LDR, V_out = [R₂ / (R₁ + R₂)] × V_supply.",
+      "sentence_cn": "在由定值电阻和光敏电阻组成的分压电路中，V_out = [R₂ / (R₁ + R₂)] × V_supply。",
       "answer": "potential divider",
       "accepted_forms": [
         "potential divider"
@@ -12514,6 +12674,7 @@
     "cn_gloss": "滑动变阻器",
     "olevel_cloze": {
       "sentence": "Moving the slider of the ____ increased the length of nichrome coil in the circuit and lowered the ammeter reading.",
+      "sentence_cn": "移动滑动变阻器的滑片增加了接入电路的镍铬合金线圈长度，从而降低了电流表的读数。",
       "answer": "rheostat",
       "accepted_forms": [
         "rheostat"
@@ -12593,6 +12754,7 @@
     "cn_gloss": "二极管",
     "olevel_cloze": {
       "sentence": "Connecting a silicon ____ in reverse bias creates virtually infinite resistance and blocks current through the lamp.",
+      "sentence_cn": "将硅二极管反向偏置连接会产生几乎无穷大的电阻，从而阻断流过灯泡的电流。",
       "answer": "diode",
       "accepted_forms": [
         "diode"
@@ -12671,6 +12833,7 @@
     "cn_gloss": "欧姆的；遵循欧姆定律的",
     "olevel_cloze": {
       "sentence": "Unlike a hot tungsten filament bulb, a constantan wire kept in a water bath behaves as an ____ conductor.",
+      "sentence_cn": "与炽热的钨丝灯泡不同，置于水浴中的康铜丝表现为欧姆导体。",
       "answer": "ohmic",
       "accepted_forms": [
         "ohmic"
@@ -12749,6 +12912,7 @@
     "cn_gloss": "导电的；导热的",
     "olevel_cloze": {
       "sentence": "Graphite is uniquely ____ among non-metal solids because each carbon atom contributes one delocalised electron.",
+      "sentence_cn": "石墨在非金属固体中具有独特的导电性，因为每个碳原子都提供一个离域电子。",
       "answer": "conductive",
       "accepted_forms": [
         "conductive"
@@ -12828,6 +12992,7 @@
     "cn_gloss": "放射性的",
     "olevel_cloze": {
       "sentence": "Technicians store ____ cobalt-60 sources inside thick lead-lined containers and handle them with long forceps.",
+      "sentence_cn": "技术人员将放射性钴-60 源存放在厚重的铅衬容器中，并使用长镊子进行操作。",
       "answer": "radioactive",
       "accepted_forms": [
         "radioactive"
@@ -12909,6 +13074,7 @@
     "cn_gloss": "磁化",
     "olevel_cloze": {
       "sentence": "Placing a steel bar inside a solenoid carrying direct current will ____ it into a strong permanent magnet.",
+      "sentence_cn": "将钢棒放入通有直流电的螺线管内，会将其磁化为强永久磁铁。",
       "answer": "magnetise",
       "accepted_forms": [
         "magnetise",
@@ -12990,6 +13156,7 @@
     "cn_gloss": "退磁；消磁",
     "olevel_cloze": {
       "sentence": "Slowly pulling a steel magnet out of a solenoid connected to an a.c. supply will completely ____ it.",
+      "sentence_cn": "将钢磁铁从接有交流电源的螺线管中缓慢抽出，会使其完全退磁。",
       "answer": "demagnetise",
       "accepted_forms": [
         "demagnetise",
@@ -13073,6 +13240,7 @@
     "cn_gloss": "偏转；使偏向",
     "olevel_cloze": {
       "sentence": "Because beta particles are light negatively charged electrons, a uniform magnetic field will ____ them sharply.",
+      "sentence_cn": "由于 β 粒子是质量很轻的带负电电子，匀强磁场会使其发生显著偏转。",
       "answer": "deflect",
       "accepted_forms": [
         "deflect",
@@ -13155,6 +13323,7 @@
     "cn_gloss": "感应（产生）；诱导",
     "olevel_cloze": {
       "sentence": "Plunging a bar magnet rapidly into a solenoid will ____ a momentary e.m.f. across the coil ends.",
+      "sentence_cn": "将条形磁铁迅速插入螺线管中，会在螺线管线圈两端感应出瞬时电动势。",
       "answer": "induce",
       "accepted_forms": [
         "induce",
@@ -13234,6 +13403,7 @@
     "cn_gloss": "核裂变",
     "olevel_cloze": {
       "sentence": "Nuclear power stations generate steam by sustaining a controlled chain reaction of uranium-235 ____.",
+      "sentence_cn": "核电站通过维持可控的铀-235 核裂变链式反应来产生蒸汽。",
       "answer": "nuclear fission",
       "accepted_forms": [
         "nuclear fission"

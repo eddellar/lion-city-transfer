@@ -657,6 +657,7 @@ class LionCityTransferApp {
         if (it) void this.audio.playWord(it.id, it.headword);
       },
       onSwiftSkip: () => this.handleSwiftSkip(),
+      ukUsVariants: this.controller.getUkUsVariants(),
     });
 
     theater.appendChild(this.stageView.element);

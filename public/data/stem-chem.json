@@ -24,6 +24,7 @@
     "cn_gloss": "扩散",
     "olevel_cloze": {
       "sentence": "Because hydrogen has a smaller relative molecular mass than chlorine, its rate of ____ through porous clay is faster.",
+      "sentence_cn": "由于氢气的相对分子质量比氯气小，因此它通过多孔陶土的扩散速率更快。",
       "answer": "diffusion",
       "accepted_forms": [
         "diffusion"
@@ -103,6 +104,7 @@
     "cn_gloss": "过滤",
     "olevel_cloze": {
       "sentence": "After dissolving rock salt in warm water, sand is separated from the salt solution by ____.",
+      "sentence_cn": "将岩盐溶于温水后，可通过过滤将沙子从盐溶液中分离出来。",
       "answer": "filtration",
       "accepted_forms": [
         "filtration"
@@ -181,6 +183,7 @@
     "cn_gloss": "结晶",
     "olevel_cloze": {
       "sentence": "Copper(II) sulfate decomposes if heated to dryness, so hydrated blue crystals must be obtained by ____.",
+      "sentence_cn": "硫酸铜若加热蒸干会发生分解，因此必须通过结晶获取蓝色水合晶体。",
       "answer": "crystallisation",
       "accepted_forms": [
         "crystallisation",
@@ -259,6 +262,7 @@
     "cn_gloss": "简单蒸馏",
     "olevel_cloze": {
       "sentence": "Pure drinking water can be recovered from seawater in the school laboratory using ____ with a Liebig condenser.",
+      "sentence_cn": "在学校实验室中，可以使用配有利比希冷凝管的简单蒸馏装置从海水中提取纯净饮用水。",
       "answer": "simple distillation",
       "accepted_forms": [
         "simple distillation"
@@ -336,6 +340,7 @@
     "cn_gloss": "分馏",
     "olevel_cloze": {
       "sentence": "Ethanol (78 °C) and water (100 °C) form a miscible mixture that must be separated by ____.",
+      "sentence_cn": "乙醇（78 °C）与水（100 °C）形成互溶混合物，必须通过分馏进行分离。",
       "answer": "fractional distillation",
       "accepted_forms": [
         "fractional distillation"
@@ -413,6 +418,7 @@
     "cn_gloss": "纸层析法；纸色谱法",
     "olevel_cloze": {
       "sentence": "Food inspectors use ____ to verify whether a banned synthetic dye is present in a packet of sweets.",
+      "sentence_cn": "食品检验员使用纸层析法来验证一袋糖果中是否含有违禁合成色素。",
       "answer": "paper chromatography",
       "accepted_forms": [
         "paper chromatography"
@@ -489,6 +495,7 @@
     "cn_gloss": "比移值（Rf值）",
     "olevel_cloze": {
       "sentence": "A food dye spot moving 4.2 cm when the ethanol solvent front rises 6.0 cm has an ____ of 0.70.",
+      "sentence_cn": "当乙醇溶剂前沿上升 6.0 cm 时，移动了 4.2 cm 的食用色素斑点的比移值（Rf值）为 0.70。",
       "answer": "Rf value",
       "accepted_forms": [
         "Rf value"
@@ -568,6 +575,7 @@
     "cn_gloss": "纯度",
     "olevel_cloze": {
       "sentence": "Pharmaceutical chemists check the ____ of aspirin crystals by confirming a sharp melting point of 135 °C.",
+      "sentence_cn": "药物化学家通过确认阿司匹林晶体具有 135 °C 的敏锐熔点来检验其纯度。",
       "answer": "purity",
       "accepted_forms": [
         "purity"
@@ -648,6 +656,7 @@
     "cn_gloss": "互溶的",
     "olevel_cloze": {
       "sentence": "Ethanol and water are completely ____ liquids, so they must be separated by fractional distillation.",
+      "sentence_cn": "乙醇和水是完全互溶的液体，因此必须通过分馏来分离。",
       "answer": "miscible",
       "accepted_forms": [
         "miscible"
@@ -726,6 +735,7 @@
     "cn_gloss": "不互溶的",
     "olevel_cloze": {
       "sentence": "Cooking oil and aqueous brine are ____ liquids that separate cleanly using a tap separating funnel.",
+      "sentence_cn": "食用油和盐水是不互溶的液体，使用带活塞的分液漏斗即可清晰分离。",
       "answer": "immiscible",
       "accepted_forms": [
         "immiscible"
@@ -803,6 +813,7 @@
     "cn_gloss": "水溶液的",
     "olevel_cloze": {
       "sentence": "Adding ____ silver nitrate acidified with dilute nitric acid tests for chloride ions by forming white AgCl.",
+      "sentence_cn": "加入经稀硝酸酸化的硝酸银水溶液，可通过生成白色 AgCl 沉淀来检验氯离子。",
       "answer": "aqueous",
       "accepted_forms": [
         "aqueous"
@@ -882,6 +893,7 @@
     "cn_gloss": "溶质",
     "olevel_cloze": {
       "sentence": "In a beaker of aqueous sodium chloride, solid table salt is the ____ and distilled water is the solvent.",
+      "sentence_cn": "在一烧杯氯化钠水溶液中，固体食盐是溶质，蒸馏水是溶剂。",
       "answer": "solute",
       "accepted_forms": [
         "solute"
@@ -959,6 +971,7 @@
     "cn_gloss": "溶剂",
     "olevel_cloze": {
       "sentence": "Because grease does not dissolve in water, organic ethanol is chosen as the ____ in chromatography.",
+      "sentence_cn": "由于油脂不溶于水，在层析法中选用有机溶剂乙醇作为溶剂。",
       "answer": "solvent",
       "accepted_forms": [
         "solvent"
@@ -1037,6 +1050,7 @@
     "cn_gloss": "溶液",
     "olevel_cloze": {
       "sentence": "Unlike a cloudy suspension, a true aqueous ____ stays completely clear and leaves no residue upon filtration.",
+      "sentence_cn": "与浑浊的悬浊液不同，真正的水溶液始终保持完全澄清，且过滤后不留残渣。",
       "answer": "solution",
       "accepted_forms": [
         "solution"
@@ -1115,6 +1129,7 @@
     "cn_gloss": "饱和的",
     "olevel_cloze": {
       "sentence": "In crystallisation, heat the copper(II) sulfate solution until it becomes ____, then allow it to cool slowly.",
+      "sentence_cn": "在结晶过程中，将硫酸铜溶液加热至饱和状态，然后使其缓慢冷却。",
       "answer": "saturated",
       "accepted_forms": [
         "saturated"
@@ -1194,6 +1209,7 @@
     "cn_gloss": "悬浊液",
     "olevel_cloze": {
       "sentence": "Shaking chalk powder with water produces a milky white ____ whose solid particles can be removed by filtration.",
+      "sentence_cn": "将粉笔灰与水振荡混合会生成乳白色的悬浊液，其中的固体颗粒可通过过滤除去。",
       "answer": "suspension",
       "accepted_forms": [
         "suspension"
@@ -1272,6 +1288,7 @@
     "cn_gloss": "不溶性沉淀",
     "olevel_cloze": {
       "sentence": "Mixing aqueous barium nitrate with dilute sulfuric acid produces a thick white ____ of barium sulfate.",
+      "sentence_cn": "将硝酸钡水溶液与稀硫酸混合，会生成浓厚的硫酸钡白色不溶性沉淀。",
       "answer": "insoluble precipitate",
       "accepted_forms": [
         "insoluble precipitate"
@@ -1351,6 +1368,7 @@
     "cn_gloss": "泡腾；剧烈冒泡",
     "olevel_cloze": {
       "sentence": "Dropping magnesium ribbon into dilute hydrochloric acid causes vigorous ____ as hydrogen gas bubbles out.",
+      "sentence_cn": "将镁条投入稀盐酸中会引起剧烈冒泡（泡腾），同时释放出氢气。",
       "answer": "effervescence",
       "accepted_forms": [
         "effervescence"
@@ -1429,6 +1447,7 @@
     "cn_gloss": "铝",
     "olevel_cloze": {
       "sentence": "Aircraft frames use low-density ____ alloys that naturally form a tough, protective oxide layer against corrosion.",
+      "sentence_cn": "飞机机身采用低密度铝合金，它能自然形成一层坚固的保护性氧化膜以防止腐蚀。",
       "answer": "aluminium",
       "accepted_forms": [
         "aluminium",
@@ -1507,6 +1526,7 @@
     "cn_gloss": "铝土矿",
     "olevel_cloze": {
       "sentence": "Purified aluminium oxide from mined ____ is dissolved in molten cryolite to lower its melting point before electrolysis.",
+      "sentence_cn": "从开采的铝土矿中提纯的氧化铝在电解前会先溶于熔融冰晶石中，以降低其熔点。",
       "answer": "bauxite",
       "accepted_forms": [
         "bauxite"
@@ -1584,6 +1604,7 @@
     "cn_gloss": "化学计量学",
     "olevel_cloze": {
       "sentence": "Applying balanced-equation ____ shows that 2 mol of hydrogen gas react with 1 mol of oxygen to form 2 mol of water.",
+      "sentence_cn": "应用配平方程式的化学计量学可知，2 mol 氢气与 1 mol 氧气反应生成 2 mol 水。",
       "answer": "stoichiometry",
       "accepted_forms": [
         "stoichiometry"
@@ -1661,6 +1682,7 @@
     "cn_gloss": "色谱图；层析谱",
     "olevel_cloze": {
       "sentence": "Because sample X produced three separate vertical spots on the ____, the student deduced it is a mixture.",
+      "sentence_cn": "由于样品 X 在色谱图上形成了三个分离的纵向斑点，该学生推断它是一种混合物。",
       "answer": "chromatogram",
       "accepted_forms": [
         "chromatogram"
@@ -1737,6 +1759,7 @@
     "cn_gloss": "显色剂；定位剂",
     "olevel_cloze": {
       "sentence": "Because amino acids and simple sugars are colourless on paper, a ____ is sprayed onto the dried chromatogram.",
+      "sentence_cn": "由于氨基酸和单糖在滤纸上呈无色，因此需向干燥后的色谱图喷洒显色剂。",
       "answer": "locating agent",
       "accepted_forms": [
         "locating agent"
@@ -1817,6 +1840,7 @@
     "cn_gloss": "溶解",
     "olevel_cloze": {
       "sentence": "Stirring warm water helps solid potassium nitrate ____ completely without leaving crystals at the bottom.",
+      "sentence_cn": "搅拌温水有助于固体硝酸钾完全溶解，不在底部留下晶体。",
       "answer": "dissolve",
       "accepted_forms": [
         "dissolve",
@@ -1896,6 +1920,7 @@
     "cn_gloss": "质子",
     "olevel_cloze": {
       "sentence": "The identity of every chemical element is uniquely fixed by the number of ____ in its atomic nucleus.",
+      "sentence_cn": "每种化学元素的种类均由其原子核内的质子数唯一决定。",
       "answer": "proton",
       "accepted_forms": [
         "proton",
@@ -1975,6 +2000,7 @@
     "cn_gloss": "中子",
     "olevel_cloze": {
       "sentence": "Carbon-12 and carbon-14 are isotopes because both have 6 protons but differ in their number of ____.",
+      "sentence_cn": "碳-12 和碳-14 互为同位素，因为两者都含有 6 个质子，但中子数不同。",
       "answer": "neutron",
       "accepted_forms": [
         "neutron",
@@ -2054,6 +2080,7 @@
     "cn_gloss": "电子",
     "olevel_cloze": {
       "sentence": "When a sodium atom reacts with chlorine, it transfers its single outer-shell ____ to form Na⁺.",
+      "sentence_cn": "当钠原子与氯气反应时，它会转移其最外层的单个电子以形成 Na⁺。",
       "answer": "electron",
       "accepted_forms": [
         "electron",
@@ -2132,6 +2159,7 @@
     "cn_gloss": "核子数；质量数",
     "olevel_cloze": {
       "sentence": "An aluminium atom with 13 protons and 14 neutrons has a ____ of 27.",
+      "sentence_cn": "一个含有 13 个质子和 14 个中子的铝原子，其核子数（质量数）为 27。",
       "answer": "nucleon number",
       "accepted_forms": [
         "nucleon number"
@@ -2209,6 +2237,7 @@
     "cn_gloss": "价电子层；最外层",
     "olevel_cloze": {
       "sentence": "Noble gases like neon and argon are unreactive because each already possesses a completely filled ____.",
+      "sentence_cn": "氖气和氩气等稀有气体化学性质不活泼，因为它们的价电子层均已完全填满。",
       "answer": "valence shell",
       "accepted_forms": [
         "valence shell"
@@ -2287,6 +2316,7 @@
     "cn_gloss": "同位素",
     "olevel_cloze": {
       "sentence": "Chlorine-35 and chlorine-37 share identical chemical reactions because every ____ of chlorine has 7 valence electrons.",
+      "sentence_cn": "氯-35 和氯-37 具有相同的化学反应性质，因为氯的每一种同位素都含有 7 个价电子。",
       "answer": "isotope",
       "accepted_forms": [
         "isotope",
@@ -2367,6 +2397,7 @@
     "cn_gloss": "离子",
     "olevel_cloze": {
       "sentence": "When an oxygen atom (2,6) gains two electrons to achieve an octet, it becomes an oxide ____ with a 2- charge.",
+      "sentence_cn": "当一个氧原子（2,6）得到两个电子达到八电子稳定结构时，它就变成带有 2- 电荷的氧离子。",
       "answer": "ion",
       "accepted_forms": [
         "ion",
@@ -2445,6 +2476,7 @@
     "cn_gloss": "阳离子",
     "olevel_cloze": {
       "sentence": "During electrolysis of molten lead(II) bromide, the positive Pb²⁺ ____ migrates towards the negative cathode.",
+      "sentence_cn": "在电解熔融溴化铅(II)的过程中，带正电的 Pb²⁺ 阳离子向负极阴极迁移。",
       "answer": "cation",
       "accepted_forms": [
         "cation",
@@ -2523,6 +2555,7 @@
     "cn_gloss": "阴离子",
     "olevel_cloze": {
       "sentence": "When aqueous sodium sulfate is electrolysed, the hydroxide ____ is selectively discharged at the positive anode.",
+      "sentence_cn": "电解硫酸钠水溶液时，氢氧根阴离子会在正极阳极优先放电。",
       "answer": "anion",
       "accepted_forms": [
         "anion",
@@ -2601,6 +2634,7 @@
     "cn_gloss": "离子键",
     "olevel_cloze": {
       "sentence": "Magnesium transfers two valence electrons to oxygen, forming a strong ____ between Mg²⁺ and O²⁻ ions.",
+      "sentence_cn": "镁向氧转移两个价电子，在 Mg²⁺ 与 O²⁻ 离子之间形成牢固的离子键。",
       "answer": "ionic bond",
       "accepted_forms": [
         "ionic bond"
@@ -2678,6 +2712,7 @@
     "cn_gloss": "共价键",
     "olevel_cloze": {
       "sentence": "Each hydrogen atom shares one electron with carbon in methane (CH₄), forming four single ____ linkages.",
+      "sentence_cn": "在甲烷（CH₄）中，每个氢原子与碳原子共用一个电子，形成四个单共价键连接。",
       "answer": "covalent bond",
       "accepted_forms": [
         "covalent bond",
@@ -2756,6 +2791,7 @@
     "cn_gloss": "金属键",
     "olevel_cloze": {
       "sentence": "Tungsten has an extraordinarily high melting point because vast thermal energy is needed to overcome its strong ____.",
+      "sentence_cn": "钨具有极高的熔点，因为需要巨大的热能才能克服其强大的金属键。",
       "answer": "metallic bond",
       "accepted_forms": [
         "metallic bond"
@@ -2832,6 +2868,7 @@
     "cn_gloss": "静电引力",
     "olevel_cloze": {
       "sentence": "Sodium chloride melts only at 801 °C because huge energy is required to overcome the strong ____ between Na⁺ and Cl⁻.",
+      "sentence_cn": "氯化钠在高达 801 °C 时才熔化，因为需要极大的能量才能克服 Na⁺ 与 Cl⁻ 之间强烈的静电引力。",
       "answer": "electrostatic attraction",
       "accepted_forms": [
         "electrostatic attraction"
@@ -2908,6 +2945,7 @@
     "cn_gloss": "巨型晶格结构",
     "olevel_cloze": {
       "sentence": "Both diamond (giant covalent) and sodium chloride (giant ionic) have very high melting points due to their ____ structure.",
+      "sentence_cn": "金刚石（巨型共价结构）和氯化钠（巨型离子结构）都具有很高的熔点，这归因于它们的巨型晶格结构。",
       "answer": "giant lattice",
       "accepted_forms": [
         "giant lattice"
@@ -2985,6 +3023,7 @@
     "cn_gloss": "简单分子（结构）",
     "olevel_cloze": {
       "sentence": "Carbon dioxide is a gas at room temperature because its ____ structure has only weak intermolecular forces.",
+      "sentence_cn": "二氧化碳在室温下呈气态，因为其简单分子结构之间仅存在微弱的分子间作用力。",
       "answer": "simple molecular",
       "accepted_forms": [
         "simple molecular"
@@ -3064,6 +3103,7 @@
     "cn_gloss": "同素异形体",
     "olevel_cloze": {
       "sentence": "Diamond and graphite are each a giant covalent ____ of pure carbon with dramatically different hardness and conductivity.",
+      "sentence_cn": "金刚石和石墨分别是纯碳的巨型共价同素异形体，二者的硬度和导电性截然不同。",
       "answer": "allotrope",
       "accepted_forms": [
         "allotrope",
@@ -3142,6 +3182,7 @@
     "cn_gloss": "离域电子；自由电子",
     "olevel_cloze": {
       "sentence": "Each carbon atom in graphite contributes one mobile ____ parallel to the hexagonal layers, allowing electrical conduction.",
+      "sentence_cn": "石墨中的每个碳原子都提供一个可沿六边形层平行移动的离域电子，从而使其能够导电。",
       "answer": "delocalised electron",
       "accepted_forms": [
         "delocalised electron",
@@ -3221,6 +3262,7 @@
     "cn_gloss": "有延展性的；可锻造的",
     "olevel_cloze": {
       "sentence": "Pure copper is soft and ____ because its neatly arranged layers of identically sized atoms slide easily when struck.",
+      "sentence_cn": "纯铜质软且具有延展性，因为其排列整齐、大小相同的原子层在受到敲击时容易发生滑动。",
       "answer": "malleable",
       "accepted_forms": [
         "malleable"
@@ -3298,6 +3340,7 @@
     "cn_gloss": "具延展性的（可拉成丝）",
     "olevel_cloze": {
       "sentence": "Copper is widely used for household electrical cables because it is both highly conductive and ____.",
+      "sentence_cn": "铜被广泛用于制造家用电线电缆，因为它既具有高导电性又具有良好的延展性（可拉成丝）。",
       "answer": "ductile",
       "accepted_forms": [
         "ductile"
@@ -3375,6 +3418,7 @@
     "cn_gloss": "脆的；易碎的",
     "olevel_cloze": {
       "sentence": "Ionic salt crystals are ____ because shifting one layer aligns like-charged ions that immediately repel and split the crystal.",
+      "sentence_cn": "离子盐晶体很脆，因为当一层发生错动时，同种电荷的离子会对齐并立即相互排斥，导致晶体裂开。",
       "answer": "brittle",
       "accepted_forms": [
         "brittle"
@@ -3453,6 +3497,7 @@
     "cn_gloss": "质子数；原子序数",
     "olevel_cloze": {
       "sentence": "Elements in the modern Periodic Table are arranged strictly in order of increasing ____ from left to right.",
+      "sentence_cn": "现代元素周期表中的元素从左到右严格按照质子数（原子序数）递增的顺序排列。",
       "answer": "proton number",
       "accepted_forms": [
         "proton number"
@@ -3529,6 +3574,7 @@
     "cn_gloss": "电子排布；电子层结构",
     "olevel_cloze": {
       "sentence": "A chlorine atom (Z = 17) has the ____ 2,8,7 and gains one electron to achieve the stable 2,8,8 octet.",
+      "sentence_cn": "氯原子（Z = 17）的电子排布为 2,8,7，它通过获得一个电子达到稳定的 2,8,8 八电子结构。",
       "answer": "electronic configuration",
       "accepted_forms": [
         "electronic configuration"
@@ -3607,6 +3653,7 @@
     "cn_gloss": "价电子；最外层电子",
     "olevel_cloze": {
       "sentence": "All Group I alkali metals react vigorously with cold water because each atom easily loses its single ____.",
+      "sentence_cn": "所有第 I 族碱金属都能与冷水剧烈反应，因为每个原子都很容易失去其唯一的价电子。",
       "answer": "valence electron",
       "accepted_forms": [
         "valence electron",
@@ -3685,6 +3732,7 @@
     "cn_gloss": "分子间作用力",
     "olevel_cloze": {
       "sentence": "Longer-chain alkanes have higher boiling points because stronger ____ between larger molecules require more energy to overcome.",
+      "sentence_cn": "碳链更长的烷烃具有更高的沸点，因为较大分子之间更强的分子间作用力需要更多能量才能克服。",
       "answer": "intermolecular force",
       "accepted_forms": [
         "intermolecular force",
@@ -3762,6 +3810,7 @@
     "cn_gloss": "电子点叉图",
     "olevel_cloze": {
       "sentence": "Draw a ____ for magnesium chloride showing square brackets, ionic charges, and a clear key for Mg and Cl electrons.",
+      "sentence_cn": "画出氯化镁的电子点叉图，标出方括号、离子电荷以及区分 Mg 和 Cl 电子的清晰图例。",
       "answer": "dot-and-cross diagram",
       "accepted_forms": [
         "dot-and-cross diagram"
@@ -3838,6 +3887,7 @@
     "cn_gloss": "单原子的",
     "olevel_cloze": {
       "sentence": "Helium and argon exist as ____ gases because their full valence shells make bonding with other atoms unnecessary.",
+      "sentence_cn": "氦气和氩气以单原子气体形式存在，因为它们已填满的价电子层使其无需与其他原子成键。",
       "answer": "monatomic",
       "accepted_forms": [
         "monatomic"
@@ -3915,6 +3965,7 @@
     "cn_gloss": "双原子的",
     "olevel_cloze": {
       "sentence": "Chlorine exists at room temperature as a yellowish-green ____ molecule (Cl₂) held by a single covalent bond.",
+      "sentence_cn": "氯气在室温下以黄绿色双原子分子（Cl₂）形式存在，两个氯原子由一个单共价键连接。",
       "answer": "diatomic",
       "accepted_forms": [
         "diatomic"
@@ -3994,6 +4045,7 @@
     "cn_gloss": "电离；离子化",
     "olevel_cloze": {
       "sentence": "Ethanoic acid is classified as a weak acid because its molecules only partially ____ in water to produce H⁺ ions.",
+      "sentence_cn": "乙酸被归类为弱酸，因为其分子在水中只能部分电离产生 H⁺ 离子。",
       "answer": "ionise",
       "accepted_forms": [
         "ionise",
@@ -4076,6 +4128,7 @@
     "cn_gloss": "不饱和的",
     "olevel_cloze": {
       "sentence": "Rapid decolourisation of reddish-brown aqueous bromine confirms that ethene is an ____ hydrocarbon.",
+      "sentence_cn": "红棕色溴水迅速褪色证实了乙烯是一种不饱和烃。",
       "answer": "unsaturated",
       "accepted_forms": [
         "unsaturated"
@@ -4155,6 +4208,7 @@
     "cn_gloss": "易挥发的",
     "olevel_cloze": {
       "sentence": "Short-chain organic liquids like petrol and ethanol are highly ____ and must be kept away from naked Bunsen flames.",
+      "sentence_cn": "汽油和乙醇等短链有机液体极易挥发，必须远离本生灯明火。",
       "answer": "volatile",
       "accepted_forms": [
         "volatile"
@@ -4234,6 +4288,7 @@
     "cn_gloss": "惰性的；不活泼的",
     "olevel_cloze": {
       "sentence": "Argon provides an ____ atmosphere inside tungsten light bulbs so the hot metal filament does not oxidise.",
+      "sentence_cn": "氩气在钨丝灯泡内部提供惰性气氛，从而防止炽热的金属灯丝发生氧化。",
       "answer": "inert",
       "accepted_forms": [
         "inert"
@@ -4312,6 +4367,7 @@
     "cn_gloss": "相对原子质量",
     "olevel_cloze": {
       "sentence": "Chlorine has a non-integer ____ of 35.5 because natural chlorine consists of 75% Cl-35 and 25% Cl-37.",
+      "sentence_cn": "氯的相对原子质量为非整数 35.5，因为天然氯由 75% 的 Cl-35 和 25% 的 Cl-37 组成。",
       "answer": "relative atomic mass",
       "accepted_forms": [
         "relative atomic mass",
@@ -4390,6 +4446,7 @@
     "cn_gloss": "相对分子质量",
     "olevel_cloze": {
       "sentence": "Adding Ar(C) = 12 and two Ar(O) = 32 gives carbon dioxide a ____ of 44.",
+      "sentence_cn": "将 Ar(C) = 12 与两个氧原子的 Ar(O) = 32 相加，得出二氧化碳的相对分子质量为 44。",
       "answer": "relative molecular mass",
       "accepted_forms": [
         "relative molecular mass",
@@ -4470,6 +4527,7 @@
     "cn_gloss": "摩尔（物质的量单位）",
     "olevel_cloze": {
       "sentence": "Dividing 18 g of water by its molar mass of 18 g/mol shows the beaker contains exactly 1.0 ____ of H₂O.",
+      "sentence_cn": "将 18 g 水除以其摩尔质量 18 g/mol，可知烧杯中恰好含有 1.0 mol 的 H₂O。",
       "answer": "mole",
       "accepted_forms": [
         "mole",
@@ -4549,6 +4607,7 @@
     "cn_gloss": "阿伏伽德罗常数",
     "olevel_cloze": {
       "sentence": "Multiplying 0.50 mol of helium atoms by the ____ shows the balloon holds 3.01 × 10²³ atoms.",
+      "sentence_cn": "将 0.50 mol 氦原子乘以阿伏伽德罗常数，可知气球中含有 3.01 × 10²³ 个原子。",
       "answer": "Avogadro constant",
       "accepted_forms": [
         "Avogadro constant"
@@ -4627,6 +4686,7 @@
     "cn_gloss": "摩尔质量",
     "olevel_cloze": {
       "sentence": "Since calcium carbonate (CaCO₃) has a ____ of 100 g/mol, 25 g of marble chips equals 0.25 mol.",
+      "sentence_cn": "由于碳酸钙（CaCO₃）的摩尔质量为 100 g/mol，25 g 大理石碎块相当于 0.25 mol。",
       "answer": "molar mass",
       "accepted_forms": [
         "molar mass"
@@ -4703,6 +4763,7 @@
     "cn_gloss": "气体摩尔体积",
     "olevel_cloze": {
       "sentence": "At r.t.p., 0.25 mol of carbon dioxide occupies 6.0 dm³ because the ____ of any gas is 24 dm³.",
+      "sentence_cn": "在室温常压（r.t.p.）下，0.25 mol 二氧化碳占据 6.0 dm³ 体积，因为任何气体的摩尔体积均为 24 dm³。",
       "answer": "molar volume",
       "accepted_forms": [
         "molar volume"
@@ -4780,6 +4841,7 @@
     "cn_gloss": "最简式；实验式",
     "olevel_cloze": {
       "sentence": "Glucose (C₆H₁₂O₆) and ethanoic acid (C₂H₄O₂) both simplify to the same ____ of CH₂O.",
+      "sentence_cn": "葡萄糖（C₆H₁₂O₆）和乙酸（C₂H₄O₂）都可化简为相同的最简式 CH₂O。",
       "answer": "empirical formula",
       "accepted_forms": [
         "empirical formula"
@@ -4856,6 +4918,7 @@
     "cn_gloss": "分子式",
     "olevel_cloze": {
       "sentence": "Given empirical formula CH₂ and Mr = 56, dividing 56 by 14 gives n = 4, so the ____ of butene is C₄H₈.",
+      "sentence_cn": "已知最简式为 CH₂ 且 Mr = 56，用 56 除以 14 得 n = 4，因此丁烯的分子式为 C₄H₈。",
       "answer": "molecular formula",
       "accepted_forms": [
         "molecular formula"
@@ -4932,6 +4995,7 @@
     "cn_gloss": "限量反应物",
     "olevel_cloze": {
       "sentence": "Always calculate the theoretical volume of hydrogen gas using the moles of the ____, never the excess reagent.",
+      "sentence_cn": "计算氢气的理论体积时，始终应使用限量反应物的物质的量，而绝不能使用过量试剂。",
       "answer": "limiting reactant",
       "accepted_forms": [
         "limiting reactant"
@@ -5008,6 +5072,7 @@
     "cn_gloss": "产率；百分比产率",
     "olevel_cloze": {
       "sentence": "Collecting 16 g of aspirin when stoichiometry predicts a 20 g maximum gives a ____ of 80%.",
+      "sentence_cn": "当化学计量学预测最大产量为 20 g 时，实际收集到 16 g 阿司匹林，其百分比产率为 80%。",
       "answer": "percentage yield",
       "accepted_forms": [
         "percentage yield"
@@ -5086,6 +5151,7 @@
     "cn_gloss": "浓度",
     "olevel_cloze": {
       "sentence": "Doubling the ____ of hydrochloric acid packs twice as many H⁺ ions per unit volume, speeding up collisions.",
+      "sentence_cn": "将盐酸的浓度翻倍会使单位体积内的 H⁺ 离子数量增加一倍，从而加快碰撞速率。",
       "answer": "concentration",
       "accepted_forms": [
         "concentration"
@@ -5164,6 +5230,7 @@
     "cn_gloss": "滴定（实验）",
     "olevel_cloze": {
       "sentence": "To prepare soluble sodium nitrate cleanly from NaOH and HNO₃, students first find exact volumes by ____.",
+      "sentence_cn": "为了用 NaOH 和 HNO₃ 洁净地制备可溶性硝酸钠，学生首先通过滴定测出精确体积。",
       "answer": "titration",
       "accepted_forms": [
         "titration"
@@ -5241,6 +5308,7 @@
     "cn_gloss": "滴定终点",
     "olevel_cloze": {
       "sentence": "Adding dilute HCl dropwise near the ____ turns methyl orange in the conical flask from yellow to orange.",
+      "sentence_cn": "在接近滴定终点时逐滴加入稀 HCl，会使锥形瓶中的甲基橙由黄色变为橙色。",
       "answer": "endpoint",
       "accepted_forms": [
         "endpoint",
@@ -5321,6 +5389,7 @@
     "cn_gloss": "过量反应物",
     "olevel_cloze": {
       "sentence": "When preparing copper(II) sulfate, insoluble CuO is added as the ____ to ensure all sulfuric acid is used up.",
+      "sentence_cn": "在制备硫酸铜时，加入不溶性 CuO 作为过量反应物，以确保所有硫酸完全反应。",
       "answer": "excess reactant",
       "accepted_forms": [
         "excess reactant"
@@ -5397,6 +5466,7 @@
     "cn_gloss": "离子方程式",
     "olevel_cloze": {
       "sentence": "Cancelling Na⁺ and Cl⁻ from NaOH + HCl leaves the classic neutralisation ____: H⁺(aq) + OH⁻(aq) -> H₂O(l).",
+      "sentence_cn": "从 NaOH + HCl 反应中消去 Na⁺ 和 Cl⁻ 后，便得到经典的中和离子方程式：H⁺(aq) + OH⁻(aq) -> H₂O(l)。",
       "answer": "ionic equation",
       "accepted_forms": [
         "ionic equation"
@@ -5474,6 +5544,7 @@
     "cn_gloss": "旁观离子",
     "olevel_cloze": {
       "sentence": "When silver nitrate reacts with sodium chloride, Na⁺(aq) and NO₃⁻(aq) remain unchanged and are cancelled as each ____.",
+      "sentence_cn": "当硝酸银与氯化钠反应时，Na⁺(aq) 和 NO₃⁻(aq) 保持不变，各自作为旁观离子被消去。",
       "answer": "spectator ion",
       "accepted_forms": [
         "spectator ion",
@@ -5553,6 +5624,7 @@
     "cn_gloss": "滴定（动词）",
     "olevel_cloze": {
       "sentence": "Pipette 25.0 cm³ of potassium hydroxide into a conical flask and ____ it with 0.10 mol/dm³ nitric acid.",
+      "sentence_cn": "用移液管量取 25.0 cm³ 氢氧化钾溶液移入锥形瓶中，并用 0.10 mol/dm³ 硝酸进行滴定。",
       "answer": "titrate",
       "accepted_forms": [
         "titrate",
@@ -5634,6 +5706,7 @@
     "cn_gloss": "酸性的",
     "olevel_cloze": {
       "sentence": "Farmers spread powdered slaked lime (Ca(OH)₂) onto overly ____ soil to raise its pH for healthy crops.",
+      "sentence_cn": "农民将熟石灰粉末（Ca(OH)₂）撒在过酸性的土壤上，以提高土壤 pH 值，促进作物健康生长。",
       "answer": "acidic",
       "accepted_forms": [
         "acidic"
@@ -5714,6 +5787,7 @@
     "cn_gloss": "碱性的",
     "olevel_cloze": {
       "sentence": "Aqueous ammonia is a weakly ____ solution (pH ~10) because ammonia molecules only partially react with water.",
+      "sentence_cn": "氨水是一种弱碱性溶液（pH 约为 10），因为氨分子只能与水发生部分反应。",
       "answer": "alkaline",
       "accepted_forms": [
         "alkaline"
@@ -5793,6 +5867,7 @@
     "cn_gloss": "中和反应",
     "olevel_cloze": {
       "sentence": "Every strong acid-strong alkali ____ releases heat and follows the net ionic equation H⁺(aq) + OH⁻(aq) -> H₂O(l).",
+      "sentence_cn": "每一次强酸与强碱的中和反应都会放热，并遵循净离子方程式 H⁺(aq) + OH⁻(aq) -> H₂O(l)。",
       "answer": "neutralisation",
       "accepted_forms": [
         "neutralisation",
@@ -5871,6 +5946,7 @@
     "cn_gloss": "pH标度；酸碱度标尺",
     "olevel_cloze": {
       "sentence": "Hydrochloric acid sits near 1 on the ____, pure distilled water sits at 7, and sodium hydroxide sits near 14.",
+      "sentence_cn": "在 pH 标度上，盐酸位于 1 附近，纯蒸馏水位于 7，而氢氧化钠位于 14 附近。",
       "answer": "pH scale",
       "accepted_forms": [
         "pH scale"
@@ -5947,6 +6023,7 @@
     "cn_gloss": "广范pH试纸/指示剂",
     "olevel_cloze": {
       "sentence": "Adding three drops of ____ turned the unknown weak acid orange-yellow, indicating a pH of about 4.",
+      "sentence_cn": "滴入三滴广范pH指示剂后，未知弱酸溶液变为橙黄色，表明其 pH 约为 4。",
       "answer": "universal indicator",
       "accepted_forms": [
         "universal indicator"
@@ -6024,6 +6101,7 @@
     "cn_gloss": "石蕊（指示剂）",
     "olevel_cloze": {
       "sentence": "Dipping blue ____ paper into lemon juice immediately turns it red, confirming the presence of acid.",
+      "sentence_cn": "将蓝色石蕊试纸浸入柠檬汁中会立即变红，证实了酸的存在。",
       "answer": "litmus",
       "accepted_forms": [
         "litmus"
@@ -6102,6 +6180,7 @@
     "cn_gloss": "可溶性碱",
     "olevel_cloze": {
       "sentence": "Warming an ammonium salt with an ____ like aqueous sodium hydroxide liberates pungent ammonia gas.",
+      "sentence_cn": "将铵盐与氢氧化钠水溶液等可溶性碱共热，会释放出有刺激性气味的氨气。",
       "answer": "alkali",
       "accepted_forms": [
         "alkali",
@@ -6180,6 +6259,7 @@
     "cn_gloss": "两性氧化物",
     "olevel_cloze": {
       "sentence": "Zinc oxide dissolves in both dilute hydrochloric acid and aqueous sodium hydroxide because it is an ____.",
+      "sentence_cn": "氧化锌既能溶于稀盐酸，也能溶于氢氧化钠水溶液，因为它是一种两性氧化物。",
       "answer": "amphoteric oxide",
       "accepted_forms": [
         "amphoteric oxide"
@@ -6258,6 +6338,7 @@
     "cn_gloss": "酸性氧化物",
     "olevel_cloze": {
       "sentence": "Silicon dioxide (sand) is a giant covalent ____ that reacts with hot basic calcium oxide in a blast furnace to form slag.",
+      "sentence_cn": "二氧化硅（沙子）是一种巨型共价酸性氧化物，在高炉中与炽热的碱性氧化钙反应生成炉渣。",
       "answer": "acidic oxide",
       "accepted_forms": [
         "acidic oxide"
@@ -6334,6 +6415,7 @@
     "cn_gloss": "碱性氧化物",
     "olevel_cloze": {
       "sentence": "Black copper(II) oxide is an insoluble ____ that dissolves in warm dilute sulfuric acid to give blue CuSO₄.",
+      "sentence_cn": "黑色的氧化铜(II)是一种不溶性碱性氧化物，溶于温热的稀硫酸中生成蓝色的 CuSO₄ 溶液。",
       "answer": "basic oxide",
       "accepted_forms": [
         "basic oxide"
@@ -6411,6 +6493,7 @@
     "cn_gloss": "中性氧化物",
     "olevel_cloze": {
       "sentence": "Unlike carbon dioxide, toxic carbon monoxide (CO) passes unchanged through aqueous sodium hydroxide because it is a ____.",
+      "sentence_cn": "与二氧化碳不同，有毒的一氧化碳（CO）通过氢氧化钠水溶液时不发生反应，因为它是一种中性氧化物。",
       "answer": "neutral oxide",
       "accepted_forms": [
         "neutral oxide"
@@ -6487,6 +6570,7 @@
     "cn_gloss": "可溶性盐",
     "olevel_cloze": {
       "sentence": "Because potassium chloride is a Group I ____, it must be prepared by acid-alkali titration followed by crystallisation.",
+      "sentence_cn": "由于氯化钾是第 I 族的可溶性盐，因此必须先通过酸碱滴定再结晶来制备。",
       "answer": "soluble salt",
       "accepted_forms": [
         "soluble salt"
@@ -6563,6 +6647,7 @@
     "cn_gloss": "不溶性盐",
     "olevel_cloze": {
       "sentence": "Pure lead(II) sulfate is an ____ prepared by mixing aqueous lead(II) nitrate with aqueous sodium sulfate.",
+      "sentence_cn": "纯净的硫酸铅(II)是一种不溶性盐，可通过混合硝酸铅(II)水溶液与硫酸钠水溶液来制备。",
       "answer": "insoluble salt",
       "accepted_forms": [
         "insoluble salt"
@@ -6639,6 +6724,7 @@
     "cn_gloss": "离子沉淀法",
     "olevel_cloze": {
       "sentence": "Mixing aqueous silver nitrate and aqueous potassium chloride yields pure solid AgCl via ____.",
+      "sentence_cn": "将硝酸银水溶液与氯化钾水溶液混合，可通过离子沉淀法制得纯净的固体 AgCl。",
       "answer": "ionic precipitation",
       "accepted_forms": [
         "ionic precipitation"
@@ -6715,6 +6801,7 @@
     "cn_gloss": "热分解",
     "olevel_cloze": {
       "sentence": "In the blast furnace, limestone (CaCO₃) undergoes ____ to form calcium oxide and carbon dioxide.",
+      "sentence_cn": "在高炉中，石灰石（CaCO₃）发生热分解，生成氧化钙和二氧化碳。",
       "answer": "thermal decomposition",
       "accepted_forms": [
         "thermal decomposition"
@@ -6792,6 +6879,7 @@
     "cn_gloss": "定性分析",
     "olevel_cloze": {
       "sentence": "During Paper 3 ____, adding aqueous ammonia dropwise and then in excess distinguishes Cu²⁺ from Zn²⁺.",
+      "sentence_cn": "在试卷 3 的定性分析中，先逐滴加入氨水再过量加入，可以区分 Cu²⁺ 和 Zn²⁺。",
       "answer": "qualitative analysis",
       "accepted_forms": [
         "qualitative analysis",
@@ -6869,6 +6957,7 @@
     "cn_gloss": "湿润的红色石蕊试纸",
     "olevel_cloze": {
       "sentence": "Warming the unknown nitrate with aqueous NaOH and aluminium foil released a gas that turned ____ blue.",
+      "sentence_cn": "将未知硝酸盐与 NaOH 水溶液及铝箔共热，释放出一种能使湿润的红色石蕊试纸变蓝的气体。",
       "answer": "damp red litmus",
       "accepted_forms": [
         "damp red litmus"
@@ -6946,6 +7035,7 @@
     "cn_gloss": "澄清石灰水",
     "olevel_cloze": {
       "sentence": "Bubbling gas from hydrochloric acid and marble chips through ____ forms a white precipitate of calcium carbonate.",
+      "sentence_cn": "将盐酸与大理石碎块反应生成的气体通入澄清石灰水中，会生成碳酸钙白色沉淀。",
       "answer": "limewater",
       "accepted_forms": [
         "limewater"
@@ -7022,6 +7112,7 @@
     "cn_gloss": "带火星的木条",
     "olevel_cloze": {
       "sentence": "Inserting a ____ into the test tube of gas evolved from decomposing hydrogen peroxide causes it to relight.",
+      "sentence_cn": "将带火星的木条伸入盛有双氧水分解产生气体的试管中，木条会复燃。",
       "answer": "glowing splint",
       "accepted_forms": [
         "glowing splint"
@@ -7098,6 +7189,7 @@
     "cn_gloss": "燃着的木条",
     "olevel_cloze": {
       "sentence": "When zinc reacts with dilute sulfuric acid, the gas collected extinguishes a ____ with a squeaky \"pop\".",
+      "sentence_cn": "当锌与稀硫酸反应时，收集到的气体能使燃着的木条熄灭并发出尖锐的“噗”声。",
       "answer": "lighted splint",
       "accepted_forms": [
         "lighted splint"
@@ -7175,6 +7267,7 @@
     "cn_gloss": "无水的",
     "olevel_cloze": {
       "sentence": "Adding a drop of water turns white ____ copper(II) sulfate powder immediately blue, confirming the presence of water.",
+      "sentence_cn": "滴入一滴水会使白色的无水硫酸铜(II)粉末立即变蓝，从而证实水的存在。",
       "answer": "anhydrous",
       "accepted_forms": [
         "anhydrous"
@@ -7253,6 +7346,7 @@
     "cn_gloss": "两性的",
     "olevel_cloze": {
       "sentence": "Aluminium hydroxide precipitate redissolves in excess sodium hydroxide to give a colourless solution because it is ____.",
+      "sentence_cn": "氢氧化铝沉淀能重新溶解在过量氢氧化钠溶液中形成无色溶液，因为它是两性的。",
       "answer": "amphoteric",
       "accepted_forms": [
         "amphoteric"
@@ -7334,6 +7428,7 @@
     "cn_gloss": "中和（动词）",
     "olevel_cloze": {
       "sentence": "Magnesium hydroxide antacid tablets ____ excess hydrochloric acid in the stomach to relieve indigestion.",
+      "sentence_cn": "氢氧化镁抗酸药片可以中和胃中多余的盐酸，从而缓解消化不良。",
       "answer": "neutralise",
       "accepted_forms": [
         "neutralise",
@@ -7416,6 +7511,7 @@
     "cn_gloss": "解离；离解",
     "olevel_cloze": {
       "sentence": "Strong acids like sulfuric acid ____ completely in water, yielding a high concentration of mobile H⁺ ions.",
+      "sentence_cn": "硫酸等强酸在水中完全解离，产生高浓度的自由移动 H⁺ 离子。",
       "answer": "dissociate",
       "accepted_forms": [
         "dissociate",
@@ -7496,6 +7592,7 @@
     "cn_gloss": "氧化（反应）",
     "olevel_cloze": {
       "sentence": "At the positive anode during electrolysis, anions lose electrons and always undergo ____.",
+      "sentence_cn": "在电解过程中的正极阳极上，阴离子失去电子并始终发生氧化反应。",
       "answer": "oxidation",
       "accepted_forms": [
         "oxidation"
@@ -7574,6 +7671,7 @@
     "cn_gloss": "还原（反应）",
     "olevel_cloze": {
       "sentence": "In the blast furnace, carbon monoxide removes oxygen from iron(III) oxide in a ____ yielding molten iron.",
+      "sentence_cn": "在高炉中，一氧化碳在还原反应中夺取氧化铁(III)中的氧，生成熔融铁。",
       "answer": "reduction",
       "accepted_forms": [
         "reduction"
@@ -7652,6 +7750,7 @@
     "cn_gloss": "氧化还原反应",
     "olevel_cloze": {
       "sentence": "Displacement of copper from CuSO₄ by zinc is a ____ because Zn is oxidised to Zn²⁺ while Cu²⁺ is reduced to Cu.",
+      "sentence_cn": "锌从 CuSO₄ 中置换出铜是一个氧化还原反应，因为 Zn 被氧化为 Zn²⁺，同时 Cu²⁺ 被还原为 Cu。",
       "answer": "redox reaction",
       "accepted_forms": [
         "redox reaction"
@@ -7728,6 +7827,7 @@
     "cn_gloss": "氧化剂",
     "olevel_cloze": {
       "sentence": "Acidified aqueous potassium manganate(VII) is a strong ____ that turns from purple to colourless when reduced.",
+      "sentence_cn": "酸化的高锰酸钾(VII)水溶液是一种强氧化剂，被还原时会由紫色变为无色。",
       "answer": "oxidising agent",
       "accepted_forms": [
         "oxidising agent",
@@ -7806,6 +7906,7 @@
     "cn_gloss": "还原剂",
     "olevel_cloze": {
       "sentence": "Aqueous potassium iodide acts as a ____ when testing for oxidising agents, turning colourless KI brown as I₂ forms.",
+      "sentence_cn": "在检验氧化剂时，碘化钾水溶液作为还原剂，随着 I₂ 的生成，无色的 KI 溶液会变为棕色。",
       "answer": "reducing agent",
       "accepted_forms": [
         "reducing agent"
@@ -7883,6 +7984,7 @@
     "cn_gloss": "氧化态；化合价",
     "olevel_cloze": {
       "sentence": "In potassium manganate(VII) (KMnO₄), manganese exhibits an ____ of +7 while each oxygen is -2.",
+      "sentence_cn": "在高锰酸钾(VII)（KMnO₄）中，锰表现出 +7 的氧化态，而每个氧原子的氧化态为 -2。",
       "answer": "oxidation state",
       "accepted_forms": [
         "oxidation state"
@@ -7959,6 +8061,7 @@
     "cn_gloss": "放热的",
     "olevel_cloze": {
       "sentence": "Combustion, respiration, and neutralisation are ____ reactions because bond forming releases more energy than bond breaking absorbs.",
+      "sentence_cn": "燃烧、呼吸作用和中和反应都是放热的反应，因为成键释放的能量大于断键吸收的能量。",
       "answer": "exothermic",
       "accepted_forms": [
         "exothermic"
@@ -8036,6 +8139,7 @@
     "cn_gloss": "吸热的",
     "olevel_cloze": {
       "sentence": "Dissolving ammonium nitrate in water for an instant sports cold pack is an ____ process that chills the beaker.",
+      "sentence_cn": "用于制作运动冰敷袋的硝酸铵溶于水是一个吸热的过程，会使烧杯变凉。",
       "answer": "endothermic",
       "accepted_forms": [
         "endothermic"
@@ -8114,6 +8218,7 @@
     "cn_gloss": "焓变（ΔH）",
     "olevel_cloze": {
       "sentence": "Adding a catalyst lowers activation energy but leaves the overall ____ (ΔH) between reactants and products untouched.",
+      "sentence_cn": "加入催化剂会降低活化能，但不会改变反应物与生成物之间的总焓变（ΔH）。",
       "answer": "enthalpy change",
       "accepted_forms": [
         "enthalpy change",
@@ -8192,6 +8297,7 @@
     "cn_gloss": "活化能",
     "olevel_cloze": {
       "sentence": "Finely divided iron speeds up ammonia synthesis by providing an alternative pathway with lower ____.",
+      "sentence_cn": "铁粉通过提供一条活化能更低的替代反应途径，加快了氨的合成速率。",
       "answer": "activation energy",
       "accepted_forms": [
         "activation energy",
@@ -8270,6 +8376,7 @@
     "cn_gloss": "催化作用",
     "olevel_cloze": {
       "sentence": "Transition metals like iron and nickel show strong ____, lowering Ea without increasing final product yield.",
+      "sentence_cn": "铁和镍等过渡金属表现出很强的催化作用，它们能降低 Ea，但不会提高最终产物的产率。",
       "answer": "catalytic action",
       "accepted_forms": [
         "catalytic action"
@@ -8347,6 +8454,7 @@
     "cn_gloss": "碰撞理论",
     "olevel_cloze": {
       "sentence": "Using ____, higher temperature speeds up reactions because more particles possess energy >= Ea and collide more often.",
+      "sentence_cn": "根据碰撞理论，升高温度能加快反应速率，因为更多粒子具有 >= Ea 的能量且碰撞更加频繁。",
       "answer": "collision theory",
       "accepted_forms": [
         "collision theory"
@@ -8423,6 +8531,7 @@
     "cn_gloss": "表面积；比表面积",
     "olevel_cloze": {
       "sentence": "Powdered calcium carbonate reacts far faster with dilute HCl than large marble chips because of its larger ____.",
+      "sentence_cn": "粉末状碳酸钙与稀 HCl 的反应速率远快于大块大理石碎块，因为前者的表面积更大。",
       "answer": "surface area",
       "accepted_forms": [
         "surface area"
@@ -8500,6 +8609,7 @@
     "cn_gloss": "可逆反应",
     "olevel_cloze": {
       "sentence": "In the Haber process, nitrogen and hydrogen combine in a ____ (N₂ + 3H₂ ⇌ 2NH₃) so ammonia can also decompose back.",
+      "sentence_cn": "在哈伯法中，氮气和氢气通过可逆反应（N₂ + 3H₂ ⇌ 2NH₃）化合，因此氨气也会重新分解。",
       "answer": "reversible reaction",
       "accepted_forms": [
         "reversible reaction"
@@ -8576,6 +8686,7 @@
     "cn_gloss": "动态平衡",
     "olevel_cloze": {
       "sentence": "At ____ inside the sealed Haber converter, ammonia forms and breaks down at equal rates while concentrations stay steady.",
+      "sentence_cn": "在密闭哈伯合成塔内达到动态平衡时，氨的生成速率与分解速率相等，各物质浓度保持恒定。",
       "answer": "dynamic equilibrium",
       "accepted_forms": [
         "dynamic equilibrium"
@@ -8653,6 +8764,7 @@
     "cn_gloss": "哈伯法（合成氨工艺）",
     "olevel_cloze": {
       "sentence": "The ____ uses 450 °C as a compromise temperature to balance an economic reaction rate against a reasonable ammonia yield.",
+      "sentence_cn": "哈伯法采用 450 °C 作为折中温度，以在经济的反应速率与合理的氨产率之间取得平衡。",
       "answer": "Haber process",
       "accepted_forms": [
         "Haber process"
@@ -8732,6 +8844,7 @@
     "cn_gloss": "氧化（动词）",
     "olevel_cloze": {
       "sentence": "Heating ethanol with acidified potassium manganate(VII) will ____ it into ethanoic acid as purple turns colourless.",
+      "sentence_cn": "将乙醇与酸化的高锰酸钾(VII)共热会将其氧化为乙酸，同时溶液由紫色变为无色。",
       "answer": "oxidise",
       "accepted_forms": [
         "oxidise",
@@ -8813,6 +8926,7 @@
     "cn_gloss": "碱金属（第I族）",
     "olevel_cloze": {
       "sentence": "Down Group I from lithium to potassium, each ____ becomes softer, melts lower, and reacts more violently with water.",
+      "sentence_cn": "在第 I 族中从锂到钾自上而下，每种碱金属都变得更软、熔点更低，且与水反应更剧烈。",
       "answer": "alkali metal",
       "accepted_forms": [
         "alkali metal",
@@ -8892,6 +9006,7 @@
     "cn_gloss": "卤素（第VII族）",
     "olevel_cloze": {
       "sentence": "Because chlorine is a more reactive ____ than bromine, bubbling Cl₂ into aqueous KBr displaces brown Br₂.",
+      "sentence_cn": "由于氯是比溴更活泼的卤素，将 Cl₂ 通入 KBr 水溶液中会置换出棕色的 Br₂。",
       "answer": "halogen",
       "accepted_forms": [
         "halogen",
@@ -8970,6 +9085,7 @@
     "cn_gloss": "稀有气体；惰性气体",
     "olevel_cloze": {
       "sentence": "Helium is the lightest ____ used safely in weather balloons because it has a stable duplet and will not burn.",
+      "sentence_cn": "氦气是最轻的稀有气体，由于它具有稳定的二电子结构且不可燃，被安全地用于气象气球。",
       "answer": "noble gas",
       "accepted_forms": [
         "noble gas",
@@ -9049,6 +9165,7 @@
     "cn_gloss": "过渡金属",
     "olevel_cloze": {
       "sentence": "Iron displays classic ____ behaviour: it forms both green Fe²⁺ and brown Fe³⁺ salts and acts as the Haber catalyst.",
+      "sentence_cn": "铁展现出典型的过渡金属特性：它既能形成绿色的 Fe²⁺ 盐和棕色的 Fe³⁺ 盐，又可作为哈伯法催化剂。",
       "answer": "transition metal",
       "accepted_forms": [
         "transition metal",
@@ -9126,6 +9243,7 @@
     "cn_gloss": "金属活动性顺序表",
     "olevel_cloze": {
       "sentence": "Because zinc sits above iron in the ____, zinc displaces Fe²⁺ ions from aqueous iron(II) sulfate.",
+      "sentence_cn": "由于锌在金属活动性顺序表中位于铁之上，锌能从硫酸亚铁(II)水溶液中置换出 Fe²⁺ 离子。",
       "answer": "reactivity series",
       "accepted_forms": [
         "reactivity series"
@@ -9202,6 +9320,7 @@
     "cn_gloss": "置换反应",
     "olevel_cloze": {
       "sentence": "Dipping an iron nail into blue CuSO₄ triggers a ____, coating the nail pink-brown as the solution fades pale green.",
+      "sentence_cn": "将铁钉浸入蓝色的 CuSO₄ 溶液中会引发置换反应，铁钉表面覆盖一层粉棕色铜，而溶液褪色变为浅绿色。",
       "answer": "displacement reaction",
       "accepted_forms": [
         "displacement reaction"
@@ -9279,6 +9398,7 @@
     "cn_gloss": "合金",
     "olevel_cloze": {
       "sentence": "Stainless steel is a durable ____ of iron, chromium, nickel, and carbon that resists rusting in humid kitchens.",
+      "sentence_cn": "不锈钢是由铁、铬、镍和碳组成的耐用合金，在潮湿的厨房环境中不易生锈。",
       "answer": "alloy",
       "accepted_forms": [
         "alloy",
@@ -9359,6 +9479,7 @@
     "cn_gloss": "腐蚀",
     "olevel_cloze": {
       "sentence": "Coating steel bridges with zinc paint prevents ____ by blocking moist sea air from contacting the iron.",
+      "sentence_cn": "在钢桥表面涂覆富锌漆可以通过隔绝潮湿海风与铁的接触来防止腐蚀。",
       "answer": "corrosion",
       "accepted_forms": [
         "corrosion"
@@ -9438,6 +9559,7 @@
     "cn_gloss": "生锈（铁）",
     "olevel_cloze": {
       "sentence": "Boiling water to expel dissolved oxygen and sealing it under an oil layer stops iron nails from ____.",
+      "sentence_cn": "将水煮沸以赶出溶解氧并用油层密封隔绝空气，可以防止铁钉生锈。",
       "answer": "rusting",
       "accepted_forms": [
         "rusting"
@@ -9515,6 +9637,7 @@
     "cn_gloss": "牺牲阳极保护法",
     "olevel_cloze": {
       "sentence": "Ship hulls in Tuas shipyard have zinc blocks bolted underneath for ____ so zinc oxidises in place of the steel.",
+      "sentence_cn": "大士船厂的船体底部用螺栓固定了锌块以实现牺牲阳极保护法，使锌代替钢铁发生氧化。",
       "answer": "sacrificial protection",
       "accepted_forms": [
         "sacrificial protection"
@@ -9594,6 +9717,7 @@
     "cn_gloss": "镀锌（防锈）",
     "olevel_cloze": {
       "sentence": "Corrugated steel roofing undergoes ____ by dipping it into molten zinc so it stays rust-free even if scratched.",
+      "sentence_cn": "波纹钢屋顶板通过浸入熔融锌液进行镀锌处理，即使表面被刮伤也能保持不生锈。",
       "answer": "galvanising",
       "accepted_forms": [
         "galvanising",
@@ -9672,6 +9796,7 @@
     "cn_gloss": "高炉（炼铁炉）",
     "olevel_cloze": {
       "sentence": "Three raw materials—haematite, coke, and limestone—are fed continuously into the top of the ____.",
+      "sentence_cn": "赤铁矿、焦炭和石灰石三种原料从高炉顶部连续送入。",
       "answer": "blast furnace",
       "accepted_forms": [
         "blast furnace"
@@ -9750,6 +9875,7 @@
     "cn_gloss": "矿石",
     "olevel_cloze": {
       "sentence": "Because aluminium lies above carbon in the reactivity series, molten bauxite ____ must be extracted by electrolysis.",
+      "sentence_cn": "由于铝在金属活动性顺序表中位于碳之上，熔融铝土矿石必须通过电解法来提取。",
       "answer": "ore",
       "accepted_forms": [
         "ore",
@@ -9827,6 +9953,7 @@
     "cn_gloss": "赤铁矿（主要含Fe₂O₃）",
     "olevel_cloze": {
       "sentence": "In the blast furnace, carbon monoxide reduces iron(III) oxide in ____ into liquid iron and carbon dioxide.",
+      "sentence_cn": "在高炉中，一氧化碳将赤铁矿中的氧化铁(III)还原为液态铁和二氧化碳。",
       "answer": "haematite",
       "accepted_forms": [
         "haematite",
@@ -9905,6 +10032,7 @@
     "cn_gloss": "炉渣（硅酸钙）",
     "olevel_cloze": {
       "sentence": "Less dense molten ____ floats neatly on top of liquid iron at the blast furnace base, shielding iron from re-oxidation.",
+      "sentence_cn": "密度较小的熔融炉渣稳稳漂浮在高炉底部的液态铁上方，保护铁不被重新氧化。",
       "answer": "slag",
       "accepted_forms": [
         "slag"
@@ -9983,6 +10111,7 @@
     "cn_gloss": "电解",
     "olevel_cloze": {
       "sentence": "Passing direct current through acidified water performs ____, liberating hydrogen at the cathode and oxygen at the anode.",
+      "sentence_cn": "将直流电通入酸化水可进行电解，在阴极释放出氢气并在阳极释放出氧气。",
       "answer": "electrolysis",
       "accepted_forms": [
         "electrolysis"
@@ -10060,6 +10189,7 @@
     "cn_gloss": "电解质",
     "olevel_cloze": {
       "sentence": "Solid sodium chloride does not act as an ____ because its ions are locked rigidly in the lattice until melted or dissolved.",
+      "sentence_cn": "固体氯化钠不能作为电解质，因为它的离子被牢牢锁定在晶格中，直到熔融或溶解后才能自由移动。",
       "answer": "electrolyte",
       "accepted_forms": [
         "electrolyte",
@@ -10138,6 +10268,7 @@
     "cn_gloss": "阳极（电解正极）",
     "olevel_cloze": {
       "sentence": "During electrolysis of concentrated aqueous NaCl, greenish-yellow chlorine gas is oxidised and evolved at the ____.",
+      "sentence_cn": "在电解浓 NaCl 水溶液时，黄绿色的氯气在阳极被氧化并逸出。",
       "answer": "anode",
       "accepted_forms": [
         "anode"
@@ -10215,6 +10346,7 @@
     "cn_gloss": "阴极（电解负极）",
     "olevel_cloze": {
       "sentence": "In copper electroplating, the iron key to be coated is connected as the negative ____ so Cu²⁺ ions reduce onto its surface.",
+      "sentence_cn": "在电镀铜过程中，待镀铁钥匙连接为负极阴极，使 Cu²⁺ 离子在其表面还原析出。",
       "answer": "cathode",
       "accepted_forms": [
         "cathode"
@@ -10292,6 +10424,7 @@
     "cn_gloss": "惰性电极",
     "olevel_cloze": {
       "sentence": "When electrolysing aqueous copper(II) sulfate using each ____ made of graphite, oxygen bubbles off at the anode.",
+      "sentence_cn": "当使用石墨制成的惰性电极电解硫酸铜(II)水溶液时，阳极会冒出氧气泡。",
       "answer": "inert electrode",
       "accepted_forms": [
         "inert electrode",
@@ -10369,6 +10502,7 @@
     "cn_gloss": "选择性放电",
     "olevel_cloze": {
       "sentence": "In dilute aqueous NaCl, H⁺ beats Na⁺ at the cathode while OH⁻ beats Cl⁻ at the anode by ____.",
+      "sentence_cn": "在稀 NaCl 水溶液中，通过选择性放电，H⁺ 在阴极优先于 Na⁺ 放电，而 OH⁻ 在阳极优先于 Cl⁻ 放电。",
       "answer": "selective discharge",
       "accepted_forms": [
         "selective discharge"
@@ -10446,6 +10580,7 @@
     "cn_gloss": "电镀",
     "olevel_cloze": {
       "sentence": "Jewellers coat brass trophies with a thin layer of pure silver via ____ using aqueous silver nitrate electrolyte.",
+      "sentence_cn": "珠宝匠以硝酸银水溶液为电解质，通过电镀工艺在黄铜奖杯表面镀上一层薄薄的纯银。",
       "answer": "electroplating",
       "accepted_forms": [
         "electroplating"
@@ -10524,6 +10659,7 @@
     "cn_gloss": "燃料电池",
     "olevel_cloze": {
       "sentence": "Zero-emission buses powered by a hydrogen-oxygen ____ emit clean water vapour instead of carbon dioxide.",
+      "sentence_cn": "由氢氧燃料电池驱动的零排放公交车排放的是洁净水蒸气，而不是二氧化碳。",
       "answer": "fuel cell",
       "accepted_forms": [
         "fuel cell",
@@ -10602,6 +10738,7 @@
     "cn_gloss": "熔融的",
     "olevel_cloze": {
       "sentence": "Electrolysing ____ lead(II) bromide (PbBr₂) produces silvery lead metal at the cathode and brown bromine vapour at the anode.",
+      "sentence_cn": "电解熔融溴化铅(II)（PbBr₂）会在阴极生成银白色的金属铅，并在阳极产生棕色的溴蒸气。",
       "answer": "molten",
       "accepted_forms": [
         "molten"
@@ -10683,6 +10820,7 @@
     "cn_gloss": "腐蚀（动词）",
     "olevel_cloze": {
       "sentence": "In sacrificial protection, more reactive magnesium blocks ____ preferentially so underground steel pipes stay intact.",
+      "sentence_cn": "在牺牲阳极保护法中，更活泼的镁块会优先被腐蚀，从而使地下钢制管道保持完好。",
       "answer": "corrode",
       "accepted_forms": [
         "corrode",
@@ -10766,6 +10904,7 @@
     "cn_gloss": "电解（动词）",
     "olevel_cloze": {
       "sentence": "Industrial aluminium plants ____ molten aluminium oxide dissolved in cryolite to extract pure aluminium metal.",
+      "sentence_cn": "工业铝厂通过电解溶于冰晶石中的熔融氧化铝来提取纯金属铝。",
       "answer": "electrolyse",
       "accepted_forms": [
         "electrolyse",
@@ -10846,6 +10985,7 @@
     "cn_gloss": "空气分馏",
     "olevel_cloze": {
       "sentence": "Industrial nitrogen for the Haber process and medical oxygen are obtained cleanly by ____.",
+      "sentence_cn": "用于哈伯法的工业氮气和医用氧气均通过空气分馏洁净制得。",
       "answer": "fractional distillation of air",
       "accepted_forms": [
         "fractional distillation of air"
@@ -10924,6 +11064,7 @@
     "cn_gloss": "空气污染物",
     "olevel_cloze": {
       "sentence": "Sulfur dioxide from coal-fired power plants is a major acidic ____ that irritates airways and causes acid rain.",
+      "sentence_cn": "燃煤电厂排放的二氧化硫是一种主要的酸性空气污染物，会刺激呼吸道并引发酸雨。",
       "answer": "air pollutant",
       "accepted_forms": [
         "air pollutant",
@@ -11002,6 +11143,7 @@
     "cn_gloss": "一氧化碳",
     "olevel_cloze": {
       "sentence": "Faulty car engines with limited oxygen emit deadly ____, which binds irreversibly with haemoglobin and starves cells of O₂.",
+      "sentence_cn": "氧气供应不足的故障汽车发动机会排放致命的一氧化碳，它与血红蛋白不可逆结合，使细胞因缺 O₂ 而窒息。",
       "answer": "carbon monoxide",
       "accepted_forms": [
         "carbon monoxide",
@@ -11080,6 +11222,7 @@
     "cn_gloss": "二氧化硫",
     "olevel_cloze": {
       "sentence": "Power stations scrub exhaust gases with powdered calcium carbonate to remove acidic ____ before it escapes into clouds.",
+      "sentence_cn": "发电厂用碳酸钙粉末洗涤废气，在酸性的二氧化硫逸散进入云层前将其脱除。",
       "answer": "sulfur dioxide",
       "accepted_forms": [
         "sulfur dioxide",
@@ -11159,6 +11302,7 @@
     "cn_gloss": "酸雨",
     "olevel_cloze": {
       "sentence": "Industrial emissions of SO₂ and NO₂ dissolve in rain clouds to form ____, which corrodes limestone and kills aquatic life.",
+      "sentence_cn": "工业排放的 SO₂ 和 NO₂ 溶于雨云中形成酸雨，腐蚀石灰岩并导致水生生物死亡。",
       "answer": "acid rain",
       "accepted_forms": [
         "acid rain"
@@ -11236,6 +11380,7 @@
     "cn_gloss": "催化转化器（汽车尾气）",
     "olevel_cloze": {
       "sentence": "Inside a petrol vehicle's ____, toxic carbon monoxide and nitrogen monoxide undergo redox to form harmless CO₂ and N₂.",
+      "sentence_cn": "在汽油车的催化转化器内部，有毒的一氧化碳和一氧化氮发生氧化还原反应，转化为无害的 CO₂ 和 N₂。",
       "answer": "catalytic converter",
       "accepted_forms": [
         "catalytic converter"
@@ -11314,6 +11459,7 @@
     "cn_gloss": "温室气体",
     "olevel_cloze": {
       "sentence": "Methane emitted from rice paddies and cattle digestion is a potent ____ accelerating global warming.",
+      "sentence_cn": "稻田和牛消化过程排放的甲烷是一种强效温室气体，会加剧全球变暖。",
       "answer": "greenhouse gas",
       "accepted_forms": [
         "greenhouse gas",
@@ -11393,6 +11539,7 @@
     "cn_gloss": "臭氧层破坏",
     "olevel_cloze": {
       "sentence": "Banning aerosol chlorofluorocarbons (CFCs) under international treaties helped slow stratospheric ____ and reduce UV skin cancer risk.",
+      "sentence_cn": "根据国际条约禁用气溶胶中的氯氟烃（CFCs），有助于减缓平流层臭氧层破坏并降低紫外线诱发皮肤癌的风险。",
       "answer": "ozone depletion",
       "accepted_forms": [
         "ozone depletion"
@@ -11471,6 +11618,7 @@
     "cn_gloss": "烃；碳氢化合物",
     "olevel_cloze": {
       "sentence": "Ethanol (C₂H₅OH) is NOT classified as a ____ because its molecule also contains an oxygen atom.",
+      "sentence_cn": "乙醇（C₂H₅OH）不被归类为烃，因为它的分子中还含有一个氧原子。",
       "answer": "hydrocarbon",
       "accepted_forms": [
         "hydrocarbon",
@@ -11549,6 +11697,7 @@
     "cn_gloss": "同系物；同系列",
     "olevel_cloze": {
       "sentence": "Methane, ethane, propane, and butane belong to the alkane ____, showing similar chemical properties and rising boiling points.",
+      "sentence_cn": "甲烷、乙烷、丙烷和丁烷属于烷烃同系物，它们表现出相似的化学性质且沸点依次升高。",
       "answer": "homologous series",
       "accepted_forms": [
         "homologous series"
@@ -11625,6 +11774,7 @@
     "cn_gloss": "官能团",
     "olevel_cloze": {
       "sentence": "All alcohols undergo oxidation to carboxylic acids because every member contains the hydroxyl (-OH) ____.",
+      "sentence_cn": "所有醇都能被氧化为羧酸，因为该系列每个成员都含有羟基（-OH）官能团。",
       "answer": "functional group",
       "accepted_forms": [
         "functional group"
@@ -11702,6 +11852,7 @@
     "cn_gloss": "烷烃",
     "olevel_cloze": {
       "sentence": "Because propane (C₃H₈) is a saturated ____ with only single bonds, it reacts with chlorine solely under ultraviolet light.",
+      "sentence_cn": "由于丙烷（C₃H₈）是仅含单键的饱和烷烃，它只能在紫外光照射下与氯气发生反应。",
       "answer": "alkane",
       "accepted_forms": [
         "alkane",
@@ -11780,6 +11931,7 @@
     "cn_gloss": "烯烃",
     "olevel_cloze": {
       "sentence": "Shaking liquid hexene with reddish-brown aqueous bromine immediately turns it colourless, proving it is an ____.",
+      "sentence_cn": "将液态己烯与红棕色溴水振荡混合会使其立即变为无色，证明它是一种烯烃。",
       "answer": "alkene",
       "accepted_forms": [
         "alkene",
@@ -11858,6 +12010,7 @@
     "cn_gloss": "醇（有机化合物）",
     "olevel_cloze": {
       "sentence": "Ethanol is a versatile ____ produced either by fermenting glucose with yeast or reacting ethene with high-pressure steam.",
+      "sentence_cn": "乙醇是一种用途广泛的醇，既可通过酵母发酵葡萄糖制得，也可通过乙烯与高压水蒸气反应制得。",
       "answer": "alcohol",
       "accepted_forms": [
         "alcohol",
@@ -11936,6 +12089,7 @@
     "cn_gloss": "羧酸",
     "olevel_cloze": {
       "sentence": "Vinegar owes its sharp sour taste and fizzing reaction with sodium carbonate to ethanoic acid, a weak ____.",
+      "sentence_cn": "食醋尖锐的酸味以及与碳酸钠反应冒气泡的性质源于乙酸，一种弱羧酸。",
       "answer": "carboxylic acid",
       "accepted_forms": [
         "carboxylic acid",
@@ -12015,6 +12169,7 @@
     "cn_gloss": "酯（有机化合物）",
     "olevel_cloze": {
       "sentence": "Warming ethanol with ethanoic acid and concentrated sulfuric acid catalyst forms ethyl ethanoate, a fruity ____.",
+      "sentence_cn": "将乙醇与乙酸在浓硫酸催化剂作用下共热，会生成具有果香味的酯——乙酸乙酯。",
       "answer": "ester",
       "accepted_forms": [
         "ester",
@@ -12094,6 +12249,7 @@
     "cn_gloss": "同分异构体",
     "olevel_cloze": {
       "sentence": "Butane and 2-methylpropane both share the molecular formula C₄H₁₀, making them a structural ____ pair.",
+      "sentence_cn": "丁烷和 2-甲基丙烷具有相同的分子式 C₄H₁₀，因此它们是一对结构同分异构体。",
       "answer": "isomer",
       "accepted_forms": [
         "isomer",
@@ -12173,6 +12329,7 @@
     "cn_gloss": "裂化；裂解（石油）",
     "olevel_cloze": {
       "sentence": "Passing hot vaporised heavy oil over aluminium oxide catalyst at 600 °C performs ____ to produce ethene and petrol.",
+      "sentence_cn": "在 600 °C 下将高温气化的重油通过氧化铝催化剂可进行裂化，从而生产乙烯和汽油。",
       "answer": "cracking",
       "accepted_forms": [
         "cracking"
@@ -12249,6 +12406,7 @@
     "cn_gloss": "取代反应",
     "olevel_cloze": {
       "sentence": "In sunlight, methane and chlorine undergo a ____ forming chloromethane and misty fumes of HCl gas.",
+      "sentence_cn": "在日光照射下，甲烷与氯气发生取代反应，生成一氯甲烷和呈白雾状的 HCl 气体。",
       "answer": "substitution reaction",
       "accepted_forms": [
         "substitution reaction"
@@ -12325,6 +12483,7 @@
     "cn_gloss": "加成反应",
     "olevel_cloze": {
       "sentence": "Bubbling ethene into aqueous bromine triggers a rapid ____ across the C=C bond, forming colourless 1,2-dibromoethane.",
+      "sentence_cn": "将乙烯通入溴水中会在 C=C 双键处引发快速的加成反应，生成无色的 1,2-二溴乙烷。",
       "answer": "addition reaction",
       "accepted_forms": [
         "addition reaction"
@@ -12403,6 +12562,7 @@
     "cn_gloss": "加氢；氢化反应",
     "olevel_cloze": {
       "sentence": "Food factories harden liquid polyunsaturated vegetable oils into solid margarine by catalytic ____ over nickel.",
+      "sentence_cn": "食品厂利用镍催化剂进行催化加氢，将液态多不饱和植物油硬化为固态人造黄油。",
       "answer": "hydrogenation",
       "accepted_forms": [
         "hydrogenation"
@@ -12481,6 +12641,7 @@
     "cn_gloss": "发酵",
     "olevel_cloze": {
       "sentence": "In laboratory ____, an airlock filled with limewater keeps oxygen out so yeast converts glucose to ethanol instead of vinegar.",
+      "sentence_cn": "在实验室发酵中，装有澄清石灰水的水封管可隔绝氧气，使酵母将葡萄糖转化为乙醇而不是食醋。",
       "answer": "fermentation",
       "accepted_forms": [
         "fermentation"
@@ -12559,6 +12720,7 @@
     "cn_gloss": "酯化反应",
     "olevel_cloze": {
       "sentence": "Heating propanol and ethanoic acid with a few drops of concentrated sulfuric acid catalyst drives ____ to form propyl ethanoate.",
+      "sentence_cn": "将丙醇和乙酸与几滴浓硫酸催化剂共热，可推动酯化反应生成乙酸丙酯。",
       "answer": "esterification",
       "accepted_forms": [
         "esterification"
@@ -12636,6 +12798,7 @@
     "cn_gloss": "单体",
     "olevel_cloze": {
       "sentence": "To deduce the alkene ____ used to make poly(propene), take one repeat unit and restore its C=C double bond.",
+      "sentence_cn": "要推断用于制备聚丙烯的烯烃单体，只需取一个重复单元并恢复其 C=C 双键即可。",
       "answer": "monomer",
       "accepted_forms": [
         "monomer",
@@ -12717,6 +12880,7 @@
     "cn_gloss": "聚合物；高分子",
     "olevel_cloze": {
       "sentence": "Poly(ethene) is a flexible synthetic ____ manufactured for plastic shopping bags and squeeze bottles.",
+      "sentence_cn": "聚乙烯是一种柔韧的合成聚合物，常用于制造塑料购物袋和挤压瓶。",
       "answer": "polymer",
       "accepted_forms": [
         "polymer",
@@ -12796,6 +12960,7 @@
     "cn_gloss": "加聚反应（加成聚合）",
     "olevel_cloze": {
       "sentence": "Under high pressure and catalyst, ethene monomers undergo ____ to form long saturated poly(ethene) chains with 100% atom economy.",
+      "sentence_cn": "在高压和催化剂作用下，乙烯单体发生加聚反应，以 100% 的原子经济性生成饱和的聚乙烯长链。",
       "answer": "addition polymerisation",
       "accepted_forms": [
         "addition polymerisation",
@@ -12875,6 +13040,7 @@
     "cn_gloss": "缩聚反应（缩合聚合）",
     "olevel_cloze": {
       "sentence": "Dicarboxylic acids and diols link via ester bonds in ____ to manufacture Terylene polyester fibres, releasing H₂O.",
+      "sentence_cn": "二元羧酸与二元醇通过缩聚反应以酯键相连，制造涤纶（Terylene）聚酯纤维并释放出 H₂O。",
       "answer": "condensation polymerisation",
       "accepted_forms": [
         "condensation polymerisation",
@@ -12954,6 +13120,7 @@
     "cn_gloss": "不可生物降解的",
     "olevel_cloze": {
       "sentence": "Because poly(ethene) has strong unreactive C-C bonds, plastic bags are ____ and accumulate in landfills and oceans.",
+      "sentence_cn": "由于聚乙烯含有坚固且不活泼的 C-C 键，塑料袋不可生物降解，从而在垃圾填埋场和海洋中不断累积。",
       "answer": "non-biodegradable",
       "accepted_forms": [
         "non-biodegradable"
@@ -13035,6 +13202,7 @@
     "cn_gloss": "大分子；高分子",
     "olevel_cloze": {
       "sentence": "Both natural proteins and synthetic nylon are polyamide ____ chains containing thousands of repeating amide linkages.",
+      "sentence_cn": "天然蛋白质和合成尼龙都是由数千个重复酰胺键构成的聚酰胺大分子链。",
       "answer": "macromolecule",
       "accepted_forms": [
         "macromolecule",
@@ -13116,6 +13284,7 @@
     "cn_gloss": "分解（动词）",
     "olevel_cloze": {
       "sentence": "Strong heating causes green copper(II) carbonate to ____ into black copper(II) oxide and carbon dioxide gas.",
+      "sentence_cn": "强热会使绿色的碳酸铜(II)分解为黑色的氧化铜(II)和二氧化碳气体。",
       "answer": "decompose",
       "accepted_forms": [
         "decompose",
@@ -13197,6 +13366,7 @@
     "cn_gloss": "使褪色",
     "olevel_cloze": {
       "sentence": "Unlike saturated hexane, unsaturated hexene will rapidly ____ reddish-brown aqueous bromine in the dark.",
+      "sentence_cn": "与饱和的己烷不同，不饱和的己烯在暗处也能迅速使红棕色溴水褪色。",
       "answer": "decolourise",
       "accepted_forms": [
         "decolourise",

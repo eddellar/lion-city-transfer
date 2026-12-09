@@ -262,6 +262,10 @@ export class ReviewController {
     return this.activeMode;
   }
 
+  getUkUsVariants(): UkUsVariantsData {
+    return this.ukUsVariants;
+  }
+
   getDailyStatsSnapshot(now: Date = new Date()): DailyStatsSnapshot {
     if (this.controller) {
       return this.controller.getDailyStatsSnapshot(now);

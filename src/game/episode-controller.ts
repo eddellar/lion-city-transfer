@@ -248,6 +248,10 @@ export class EpisodeController {
     return this.state;
   }
 
+  getUkUsVariants(): UkUsVariantsData {
+    return this.ukUsVariants;
+  }
+
   getMode(): AppMode {
     return this.mode;
   }

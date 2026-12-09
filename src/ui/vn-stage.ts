@@ -267,7 +267,7 @@ export class VnStageView {
       this.suspicionChipsEl.innerHTML = list
         .map(
           (item) =>
-            `<span class="clue-chip${item.isDue ? ' is-due' : ''}" data-clue-id="${escapeHtml(item.wordId)}">${escapeHtml(item.headword)} <span class="mono" style="opacity:0.85">${escapeHtml(formatSuspicionTimer(item))}</span></span>`
+            `<span class="clue-chip${item.isDue ? ' is-due' : ''}" data-clue-id="${escapeHtml(item.wordId)}"><span data-remediation-mask="word">${escapeHtml(item.headword)}</span> <span class="mono" style="opacity:0.85">${escapeHtml(formatSuspicionTimer(item))}</span></span>`
         )
         .join('');
     }

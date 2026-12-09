@@ -4925,6 +4925,210 @@ textarea:focus-visible {
   }
 }
 
+/* ==========================================================================
+   v2.4.0 Wrong-Answer Bilingual Translation & Instant-Recall Remediation
+   ========================================================================== */
+
+.remediation-sentence-cn {
+  margin-top: 6px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #38BDF8;
+  background: rgba(15, 23, 42, 0.52);
+  color: #E0F2FE;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.spelling-prompt-card .remediation-sentence-cn {
+  background: #EFF6FF;
+  border-left-color: #0284C7;
+  color: #0F172A;
+}
+
+.remediation-example-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.58);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.remediation-example-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #38BDF8;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.remediation-example-en {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: #F8FAFC;
+  overflow-wrap: anywhere;
+}
+
+.remediation-spell-box {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.8);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.remediation-spell-box.is-passed {
+  border-color: #10B981;
+  background: rgba(6, 78, 59, 0.58);
+}
+
+.remediation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.remediation-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #FDE68A;
+}
+
+.remediation-peek-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border: 1.5px solid rgba(253, 230, 138, 0.48);
+  color: #FEF3C7;
+  white-space: nowrap;
+}
+
+.remediation-peek-btn.is-active {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: #FBBF24;
+  color: #FFFFFF;
+}
+
+.remediation-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.remediation-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(248, 250, 252, 0.38);
+  background: rgba(2, 6, 23, 0.88);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.remediation-input:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+.remediation-input.is-correct {
+  border-color: #10B981;
+  background: rgba(6, 78, 59, 0.82);
+  color: #D1FAE5;
+}
+
+.remediation-input.is-wrong {
+  border-color: #FB7185;
+  background: rgba(76, 5, 25, 0.85);
+}
+
+.remediation-submit-btn {
+  min-height: 52px;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+.remediation-diff-card {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1.5px solid;
+}
+
+.remediation-diff-card.is-retry {
+  background: rgba(127, 29, 29, 0.45);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.remediation-diff-card.is-bre-reject {
+  background: rgba(120, 53, 15, 0.58);
+  border-color: rgba(251, 191, 36, 0.72);
+}
+
+.remediation-diff-msg {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #FEF3C7;
+}
+
+.remediation-diff-strip {
+  font-size: 1.16rem;
+}
+
+.remediation-pass-msg {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #6EE7B7;
+}
+
+.is-remediation-masked [data-remediation-mask="word"] {
+  filter: blur(7px);
+  opacity: 0.14;
+  user-select: none;
+  pointer-events: none;
+}
+
+.duel-next-btn:disabled {
+  opacity: 0.76;
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #CBD5E1;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .remediation-form {
+    flex-direction: column;
+  }
+  .remediation-submit-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+  .remediation-peek-btn {
+    min-height: 52px;
+    padding: 8px 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

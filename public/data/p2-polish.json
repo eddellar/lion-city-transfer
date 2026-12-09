@@ -26,6 +26,7 @@
     "cn_gloss": "时代错置；过时之物",
     "olevel_cloze": {
       "sentence": "Critics argued that requiring handwritten cheque books for routine municipal payments had become an inconvenient ____ in a cashless city.",
+      "sentence_cn": "批评人士认为，在这座无现金城市里，要求日常市政缴费仍使用手写支票簿已成为一种不便的过时做法。",
       "answer": "anachronism",
       "accepted_forms": [
         "anachronism"
@@ -110,6 +111,7 @@
     "cn_gloss": "混淆；将不同概念混为一谈",
     "olevel_cloze": {
       "sentence": "Online commentators frequently ____ healthy public scrutiny of policies with disloyalty to national institutions.",
+      "sentence_cn": "网络评论员常常将公众对政策的理性审视与对国家机构的不忠混为一谈。",
       "answer": "conflate",
       "accepted_forms": [
         "conflate"
@@ -193,6 +195,7 @@
     "cn_gloss": "二分法；截然对立",
     "olevel_cloze": {
       "sentence": "Educators caution against framing academic rigour and student wellbeing as a rigid ____ rather than complementary goals.",
+      "sentence_cn": "教育工作者提醒，切忌将严谨治学与学生身心健康塑造成非此即彼的截然对立，而应视作相辅相成的目标。",
       "answer": "dichotomy",
       "accepted_forms": [
         "dichotomy"
@@ -277,6 +280,7 @@
     "cn_gloss": "霸权；主导地位",
     "olevel_cloze": {
       "sentence": "Regional filmmakers worry that the commercial ____ of global streaming conglomerates may sideline local languages and stories.",
+      "sentence_cn": "区域电影人担忧，全球流媒体巨头的商业霸权可能会将本土语言和本土故事边缘化。",
       "answer": "hegemony",
       "accepted_forms": [
         "hegemony"
@@ -361,6 +365,7 @@
     "cn_gloss": "不妥协的；顽固强硬的",
     "olevel_cloze": {
       "sentence": "Climate negotiations stalled after several major emitters adopted an ____ stance on phasing out coal subsidies.",
+      "sentence_cn": "在多个主要排放国就逐步取消煤炭补贴采取毫不妥协的强硬立场后，气候谈判陷入僵局。",
       "answer": "intransigent",
       "accepted_forms": [
         "intransigent"
@@ -445,6 +450,7 @@
     "cn_gloss": "宽宏大量的；大度的",
     "olevel_cloze": {
       "sentence": "In a ____ gesture after the tense inter-school debate final, the winning captain publicly praised her opponents' research.",
+      "sentence_cn": "在紧张激烈的校际辩论决赛结束后，获胜队队长大度地公开赞扬了对手扎实的资料研究。",
       "answer": "magnanimous",
       "accepted_forms": [
         "magnanimous"
@@ -528,6 +534,7 @@
     "cn_gloss": "表面上的；佯称的",
     "olevel_cloze": {
       "sentence": "While the ____ aim of the fee hike was environmental conservation, critics noted that revenues went straight into general profits.",
+      "sentence_cn": "尽管此次涨价表面上的目的是保护环境，但批评人士指出，所收费用直接流入了企业的一般利润。",
       "answer": "ostensible",
       "accepted_forms": [
         "ostensible"
@@ -611,6 +618,7 @@
     "cn_gloss": "万灵药；包治百病的良方",
     "olevel_cloze": {
       "sentence": "Although generative AI can personalise revision drills, teachers stress that technology is no ____ for disciplined reading habits.",
+      "sentence_cn": "尽管生成式人工智能可以定制个性化复习训练，但教师强调，技术绝非替代严谨阅读习惯的万灵药。",
       "answer": "panacea",
       "accepted_forms": [
         "panacea"
@@ -695,6 +703,7 @@
     "cn_gloss": "有先见之明的；预见性的",
     "olevel_cloze": {
       "sentence": "Singapore's early investment in water self-sufficiency now appears remarkably ____ amid intensifying regional droughts.",
+      "sentence_cn": "在区域干旱日益加剧的背景下，新加坡早期在水资源自给自足方面的投入如今显得极具先见之明。",
       "answer": "prescient",
       "accepted_forms": [
         "prescient"
@@ -779,6 +788,7 @@
     "cn_gloss": "无处不在；普遍存在",
     "olevel_cloze": {
       "sentence": "The sheer ____ of short-form video platforms has fundamentally reshaped how teenagers consume news and form opinions.",
+      "sentence_cn": "短视频平台无处不在的普及程度，已从根本上重塑了青少年获取新闻和形成观点的方式。",
       "answer": "ubiquity",
       "accepted_forms": [
         "ubiquity"
@@ -863,6 +873,7 @@
     "cn_gloss": "犹豫不决；摇摆不定",
     "olevel_cloze": {
       "sentence": "Investors lost confidence when the board continued to ____ between expanding overseas and retrenching local staff.",
+      "sentence_cn": "由于董事会在海外扩张与裁减本地员工之间持续摇摆不定，投资者失去了信心。",
       "answer": "vacillate",
       "accepted_forms": [
         "vacillate"
@@ -946,6 +957,7 @@
     "cn_gloss": "不言自明的；公理般的",
     "olevel_cloze": {
       "sentence": "In preventive medicine, it is ____ that early screening costs far less than treating advanced chronic disease.",
+      "sentence_cn": "在预防医学中，早期筛查的成本远低于治疗晚期慢性病，这是不言自明的道理。",
       "answer": "axiomatic",
       "accepted_forms": [
         "axiomatic"
@@ -1030,6 +1042,7 @@
     "cn_gloss": "激烈的论战文章；抨击性言论",
     "olevel_cloze": {
       "sentence": "Rather than offering balanced fiscal projections, the commentator delivered a blistering ____ against urban congestion charges.",
+      "sentence_cn": "这位评论员没有提出均衡的财政预测，而是发表了一篇猛烈抨击城市拥堵费的激烈论战文章。",
       "answer": "polemic",
       "accepted_forms": [
         "polemic"
@@ -1113,6 +1126,7 @@
     "cn_gloss": "诡辩；强词夺理",
     "olevel_cloze": {
       "sentence": "Dismissing the firm's defence of deceptive subscription fees as mere ____, the consumer watchdog ordered immediate refunds.",
+      "sentence_cn": "消费者权益监管机构将该企业对欺骗性订阅费用的辩护斥为纯粹的诡辩，并责令其立即退款。",
       "answer": "sophistry",
       "accepted_forms": [
         "sophistry"
@@ -1195,6 +1209,7 @@
     "cn_gloss": "辩证过程；对立统一张力",
     "olevel_cloze": {
       "sentence": "Singapore's urban architecture reflects an ongoing ____ between rapid economic modernisation and cherished neighbourhood heritage.",
+      "sentence_cn": "新加坡的城市建筑折射出快速经济现代化与备受珍视的邻里历史遗产之间持续的辩证张力。",
       "answer": "dialectic",
       "accepted_forms": [
         "dialectic"
@@ -1278,6 +1293,7 @@
     "cn_gloss": "假定；提出（理论前提）",
     "olevel_cloze": {
       "sentence": "Several behavioural economists ____ that nudge policies succeed best when default options align with citizens' long-term habits.",
+      "sentence_cn": "多位行为经济学家假定，当默认选项与公民的长期习惯相契合时，助推政策最容易取得成功。",
       "answer": "postulate",
       "accepted_forms": [
         "postulate"
@@ -1361,6 +1377,7 @@
     "cn_gloss": "推断；外推预测",
     "olevel_cloze": {
       "sentence": "Demographers warn that it is risky to ____ national fertility trends solely from a single post-pandemic year.",
+      "sentence_cn": "人口学家警告称，仅凭疫情后单一年度的数据来外推全国生育率趋势存在很大风险。",
       "answer": "extrapolate",
       "accepted_forms": [
         "extrapolate"
@@ -1444,6 +1461,7 @@
     "cn_gloss": "断然否认；彻底摒弃",
     "olevel_cloze": {
       "sentence": "The independent inquiry led the agency to ____ its earlier assurances that the data breach had been fully contained.",
+      "sentence_cn": "独立调查促使该机构推翻了此前关于数据泄露已完全受控的保证。",
       "answer": "repudiate",
       "accepted_forms": [
         "repudiate"
@@ -1525,6 +1543,7 @@
     "cn_gloss": "僭取；擅自据为己有",
     "olevel_cloze": {
       "sentence": "Civil-society groups objected when unelected platform algorithms began to ____ sweeping control over which news reports reached voters.",
+      "sentence_cn": "当未经选举产生的平台算法开始擅自揽起决定选民能看到哪些新闻报道的广泛控制权时，民间社会团体提出了反对。",
       "answer": "arrogate",
       "accepted_forms": [
         "arrogate"
@@ -1608,6 +1627,7 @@
     "cn_gloss": "薄弱的；牵强的",
     "olevel_cloze": {
       "sentence": "The reviewer dismantled the study by pointing out the ____ link between tablet ownership and genuine reading comprehension.",
+      "sentence_cn": "审稿人指出拥有平板电脑与真正阅读理解能力之间联系甚微，从而彻底驳倒了这项研究。",
       "answer": "tenuous",
       "accepted_forms": [
         "tenuous"
@@ -1691,6 +1711,7 @@
     "cn_gloss": "似是而非的；华而不实的",
     "olevel_cloze": {
       "sentence": "Students must learn to spot ____ claims in viral infographics that cherry-pick statistics to manufacture outrage.",
+      "sentence_cn": "学生必须学会识别那些在疯传的信息图表中专挑片面数据、制造愤怒情绪的似是而非的论断。",
       "answer": "specious",
       "accepted_forms": [
         "specious"
@@ -1775,6 +1796,7 @@
     "cn_gloss": "无懈可击的；无可辩驳的",
     "olevel_cloze": {
       "sentence": "Back-to-back peer-reviewed trials gave the public health team an ____ case for subsidising childhood vaccinations.",
+      "sentence_cn": "接连不断的同行评审临床试验，为公共卫生团队争取儿童疫苗补贴提供了无可辩驳的论据。",
       "answer": "unassailable",
       "accepted_forms": [
         "unassailable"
@@ -1858,6 +1880,7 @@
     "cn_gloss": "真实性；准确性",
     "olevel_cloze": {
       "sentence": "Fact-checking agencies urged citizens to verify the ____ of deepfake clips before forwarding them to family chats.",
+      "sentence_cn": "事实核查机构敦促民众在将深度伪造视频片段转发至家庭群聊前，务必核实其真实性。",
       "answer": "veracity",
       "accepted_forms": [
         "veracity"
@@ -1940,6 +1963,7 @@
     "cn_gloss": "廉洁正直；操守端正",
     "olevel_cloze": {
       "sentence": "Public trust in statutory boards depends heavily on visible financial ____ and transparent tender audits.",
+      "sentence_cn": "公众对法定机构的信任很大程度上取决于清晰可见的财务廉洁与透明的招标审计。",
       "answer": "probity",
       "accepted_forms": [
         "probity"
@@ -2024,6 +2048,7 @@
     "cn_gloss": "教条主义；武断僵化",
     "olevel_cloze": {
       "sentence": "Scientific progress withers whenever institutional ____ discourages junior researchers from questioning orthodox assumptions.",
+      "sentence_cn": "每当体制内的教条主义打击年轻研究人员质疑传统假设的积极性时，科学进步便会停滞萎缩。",
       "answer": "dogmatism",
       "accepted_forms": [
         "dogmatism"
@@ -2106,6 +2131,7 @@
     "cn_gloss": "必然结果；推论",
     "olevel_cloze": {
       "sentence": "An unintended ____ of twenty-four-hour workplace messaging apps has been the steady erosion of evening family rest.",
+      "sentence_cn": "全天候职场即时通讯应用带来的一个始料未及的必然结果，便是晚间家庭休息时间受到持续侵蚀。",
       "answer": "corollary",
       "accepted_forms": [
         "corollary"
@@ -2190,6 +2216,7 @@
     "cn_gloss": "技术官僚式的；专家治国的",
     "olevel_cloze": {
       "sentence": "Residents welcomed the estate's efficiency yet felt the purely ____ redevelopment plan overlooked cherished informal gathering spots.",
+      "sentence_cn": "居民们赞赏该组屋区的高效规划，但也觉得纯粹技术官僚式的重建方案忽视了大家珍视的非正式聚会场所。",
       "answer": "technocratic",
       "accepted_forms": [
         "technocratic"
@@ -2274,6 +2301,7 @@
     "cn_gloss": "家长式作风；父爱主义管控",
     "olevel_cloze": {
       "sentence": "Debates over mandatory sugar caps often hinge on where sensible public health intervention crosses into state ____.",
+      "sentence_cn": "关于强制性限糖措施的争论，往往聚焦于合理的公共卫生干预究竟在何处越界成为国家家长式管控。",
       "answer": "paternalism",
       "accepted_forms": [
         "paternalism"
@@ -2355,6 +2383,7 @@
     "cn_gloss": "寡头垄断",
     "olevel_cloze": {
       "sentence": "Consumer advocates warned that merging two regional delivery platforms could entrench an ____ capable of raising merchant commissions.",
+      "sentence_cn": "消费者权益倡导者警告说，合并两家区域配送平台可能会固化寡头垄断格局，使平台得以提高商家佣金。",
       "answer": "oligopoly",
       "accepted_forms": [
         "oligopoly"
@@ -2436,6 +2465,7 @@
     "cn_gloss": "外部性；外溢影响",
     "olevel_cloze": {
       "sentence": "Carbon levies compel manufacturers to account for pollution as a real operating cost rather than an unpaid environmental ____.",
+      "sentence_cn": "碳税迫使制造商将污染计入真实的运营成本，而非将其视作无需买单的环境外部性代价。",
       "answer": "externality",
       "accepted_forms": [
         "externality"
@@ -2518,6 +2548,7 @@
     "cn_gloss": "暂停令；延期执行",
     "olevel_cloze": {
       "sentence": "Marine biologists petitioned coastal authorities for a five-year ____ on deep-sea sand dredging to let coral reefs recover.",
+      "sentence_cn": "海洋生物学家向沿海管理部门请愿，呼吁对深海采砂实施为期五年的暂停令，以使珊瑚礁得以休养生息。",
       "answer": "moratorium",
       "accepted_forms": [
         "moratorium"
@@ -2601,6 +2632,7 @@
     "cn_gloss": "特权；专属权利",
     "olevel_cloze": {
       "sentence": "Lifelong learning should no longer be treated as the ____ of affluent professionals with spare tuition budgets.",
+      "sentence_cn": "终身学习不应再被视为拥有充裕学费预算的富裕专业人士的专属特权。",
       "answer": "prerogative",
       "accepted_forms": [
         "prerogative"
@@ -2684,6 +2716,7 @@
     "cn_gloss": "附带条件；限制条款",
     "olevel_cloze": {
       "sentence": "The heritage grant was approved with the strict ____ that the shophouse's original timber facade remain untouched.",
+      "sentence_cn": "这笔古迹修缮拨款获批时附带了一项严格条件：该店屋原有的木质立面必须保持原貌、不得改动。",
       "answer": "proviso",
       "accepted_forms": [
         "proviso"
@@ -2766,6 +2799,7 @@
     "cn_gloss": "颁布；正式推行",
     "olevel_cloze": {
       "sentence": "Following a spate of e-commerce scams, regulators moved swiftly to ____ tighter identity-verification standards for online sellers.",
+      "sentence_cn": "在接连发生多起电商诈骗案后，监管机构迅速行动，正式颁布了更为严格的网店卖家身份核验标准。",
       "answer": "promulgate",
       "accepted_forms": [
         "promulgate"
@@ -2849,6 +2883,7 @@
     "cn_gloss": "编纂成典；系统化规章",
     "olevel_cloze": {
       "sentence": "Several universities have moved to ____ transparent rules governing when students may cite AI brainstorming tools.",
+      "sentence_cn": "多所大学已着手将透明规则制度化，以明确规范学生在何种情况下可以引用人工智能头脑风暴工具。",
       "answer": "codify",
       "accepted_forms": [
         "codify"
@@ -2931,6 +2966,7 @@
     "cn_gloss": "破坏效力；使失效变质",
     "olevel_cloze": {
       "sentence": "Undisclosed conflicts of interest can completely ____ the credibility of an otherwise thorough environmental impact audit.",
+      "sentence_cn": "未予披露的利益冲突会彻底毁掉一份原本详尽的环境影响审计报告的可信度。",
       "answer": "vitiate",
       "accepted_forms": [
         "vitiate"
@@ -3013,6 +3049,7 @@
     "cn_gloss": "废除；正式取消（法律/条约）",
     "olevel_cloze": {
       "sentence": "Legal scholars warned that hastily choosing to ____ bilateral water treaties would destabilise regional cooperation.",
+      "sentence_cn": "法律学者警告说，草率选择废除双边水供协定将会动摇区域合作的稳定。",
       "answer": "abrogate",
       "accepted_forms": [
         "abrogate"
@@ -3096,6 +3133,7 @@
     "cn_gloss": "严格限制；划定界限",
     "olevel_cloze": {
       "sentence": "While emergency powers may be necessary in a crisis, constitutional safeguards exist to ____ how long they remain active.",
+      "sentence_cn": "尽管紧急权力在危机时期或许确有必要，但宪法保障机制的存在正是为了严格限制其生效时长。",
       "answer": "circumscribe",
       "accepted_forms": [
         "circumscribe"
@@ -3178,6 +3216,7 @@
     "cn_gloss": "征用；依法没收充公",
     "olevel_cloze": {
       "sentence": "In land-scarce cities, authorities occasionally ____ underused private plots with fair compensation to build MRT interchanges.",
+      "sentence_cn": "在土地稀缺的城市里，当局有时会在给予合理补偿的前提下依法征用未充分利用的私人地块，用于建设地铁转换站。",
       "answer": "expropriate",
       "accepted_forms": [
         "expropriate"
@@ -3259,6 +3298,7 @@
     "cn_gloss": "挥霍无度；肆意浪费",
     "olevel_cloze": {
       "sentence": "Environmentalists argue that single-use packaging exemplifies the ecological ____ of convenience-driven consumer culture.",
+      "sentence_cn": "环保人士指出，一次性包装正是以便利为导向的消费文化在生态上肆意挥霍的典型体现。",
       "answer": "profligacy",
       "accepted_forms": [
         "profligacy"
@@ -3343,6 +3383,7 @@
     "cn_gloss": "报酬；薪酬待遇",
     "olevel_cloze": {
       "sentence": "Healthcare unions stressed that fair ____ and manageable shift rosters are equally vital to retaining experienced nurses.",
+      "sentence_cn": "医疗工会强调，公平的薪酬待遇与合理可控的轮班表对于留住经验丰富的护士同样至关重要。",
       "answer": "remuneration",
       "accepted_forms": [
         "remuneration"
@@ -3426,6 +3467,7 @@
     "cn_gloss": "超国家的；超越国界的",
     "olevel_cloze": {
       "sentence": "Because transboundary haze and cybercrime ignore borders, analysts call for stronger ____ frameworks across Southeast Asia.",
+      "sentence_cn": "由于跨境烟霾和网络犯罪不分国界，分析人士呼吁在东南亚地区建立更强有力的超国家合作框架。",
       "answer": "supranational",
       "accepted_forms": [
         "supranational"
@@ -3509,6 +3551,7 @@
     "cn_gloss": "时代精神；社会思潮",
     "olevel_cloze": {
       "sentence": "The sudden surge in retro film photography captures a nostalgic ____ reacting against hyper-curated digital feeds.",
+      "sentence_cn": "复古胶片摄影的突然兴起，捕捉到了一种抗拒过度精致化数字信息流的怀旧时代精神。",
       "answer": "zeitgeist",
       "accepted_forms": [
         "zeitgeist"
@@ -3590,6 +3633,7 @@
     "cn_gloss": "认知的；知识验证层面的",
     "olevel_cloze": {
       "sentence": "Media theorists warn that effortless synthetic audio poses an ____ crisis by making everyday eyewitness footage harder to trust.",
+      "sentence_cn": "媒体理论家警告说，极易生成的合成音频正引发一场认知危机，使日常目击者拍摄的影像越来越难以采信。",
       "answer": "epistemic",
       "accepted_forms": [
         "epistemic"
@@ -3671,6 +3715,7 @@
     "cn_gloss": "蓄意模糊；搅浑（视听）",
     "olevel_cloze": {
       "sentence": "Consumer rights groups accused several airlines of using dense legal jargon to ____ hidden baggage and refund surcharges.",
+      "sentence_cn": "消费者维权组织指责多家航空公司故意使用晦涩冗长的法律术语，以掩盖隐蔽的行李及退票附加费。",
       "answer": "obfuscate",
       "accepted_forms": [
         "obfuscate"
@@ -3753,6 +3798,7 @@
     "cn_gloss": "人类中心主义的",
     "olevel_cloze": {
       "sentence": "Ecologists contend that a narrowly ____ view of forests reduces rich habitats to mere timber and land banks.",
+      "sentence_cn": "生态学家认为，狭隘的人类中心主义森林观会将物种丰富的栖息地简化为纯粹的木材来源和土地储备。",
       "answer": "anthropocentric",
       "accepted_forms": [
         "anthropocentric"
@@ -3831,6 +3877,7 @@
     "cn_gloss": "人为引起的；人类活动导致的",
     "olevel_cloze": {
       "sentence": "Satellite measurements confirm that ____ greenhouse emissions have accelerated coastal warming far beyond natural climate cycles.",
+      "sentence_cn": "卫星监测数据证实，人类活动导致的温室气体排放已使沿海变暖速度远远超出了自然气候周期的波动范围。",
       "answer": "anthropogenic",
       "accepted_forms": [
         "anthropogenic"
@@ -3913,6 +3960,7 @@
     "cn_gloss": "共生关系；互利依存",
     "olevel_cloze": {
       "sentence": "Healthy neighbourhood hawker centres rely on a delicate ____ between affordable rentals and steady daily footfall.",
+      "sentence_cn": "良性运转的邻里小贩中心依赖于可负担的租金与稳定的日常客流量之间微妙的共生关系。",
       "answer": "symbiosis",
       "accepted_forms": [
         "symbiosis"
@@ -3995,6 +4043,7 @@
     "cn_gloss": "富豪统治；财阀政治",
     "olevel_cloze": {
       "sentence": "Political theorists warn that unchecked campaign lobbying can quietly convert a competitive republic into a de facto ____.",
+      "sentence_cn": "政治理论家警告称，不受约束的竞选游说会悄然将竞争性共和国演变为事实上的富豪统治。",
       "answer": "plutocracy",
       "accepted_forms": [
         "plutocracy"
@@ -4076,6 +4125,7 @@
     "cn_gloss": "再犯率；重蹈犯罪覆辙",
     "olevel_cloze": {
       "sentence": "Vocational retraining and inclusive hiring schemes have demonstrably lowered ____ among former inmates re-entering the workforce.",
+      "sentence_cn": "职业再培训和包容性雇佣计划已显著降低了重返职场的前囚犯的再犯率。",
       "answer": "recidivism",
       "accepted_forms": [
         "recidivism"
@@ -4159,6 +4209,7 @@
     "cn_gloss": "狭隘的地方观念；视野局限",
     "olevel_cloze": {
       "sentence": "Student exchange programmes help counter cultural ____ by encouraging youths to view shared global challenges from fresh angles.",
+      "sentence_cn": "学生交流项目通过鼓励青年从全新视角审视共同的全球挑战，有助于打破文化上的狭隘偏见。",
       "answer": "parochialism",
       "accepted_forms": [
         "parochialism"
@@ -4242,6 +4293,7 @@
     "cn_gloss": "多元共存；多元化体制",
     "olevel_cloze": {
       "sentence": "Interfaith dialogues and shared public spaces help sustain civic ____ in densely populated multicultural cities.",
+      "sentence_cn": "跨宗教对话与共享公共空间有助于在人口稠密的多元文化城市中维系公民社会的多元共存。",
       "answer": "pluralism",
       "accepted_forms": [
         "pluralism"
@@ -4325,6 +4377,7 @@
     "cn_gloss": "社群主义的；重集体责任的",
     "olevel_cloze": {
       "sentence": "Volunteer befriending networks for solitary seniors embody a ____ ethos that values shared care over solitary self-reliance.",
+      "sentence_cn": "面向独居长者的志愿关爱网络体现了一种重集体互助、而非孤立自保的社群主义精神。",
       "answer": "communitarian",
       "accepted_forms": [
         "communitarian"
@@ -4409,6 +4462,7 @@
     "cn_gloss": "功利主义的；重实用性的",
     "olevel_cloze": {
       "sentence": "Arts educators lament that a strictly ____ view of schooling reduces literature and music to mere exam-scoring tools.",
+      "sentence_cn": "艺术教育工作者感叹，纯粹功利主义的学校教育观将文学和音乐贬低为单纯的应试得分工具。",
       "answer": "utilitarian",
       "accepted_forms": [
         "utilitarian"
@@ -4492,6 +4546,7 @@
     "cn_gloss": "规范性的；设定标准的",
     "olevel_cloze": {
       "sentence": "Beyond documenting screen-time averages, the youth commission issued ____ guidelines on healthy evening device boundaries.",
+      "sentence_cn": "除了记录平均屏幕使用时间外，青年委员会还发布了关于健康设定夜间电子设备使用界限的规范性指导原则。",
       "answer": "normative",
       "accepted_forms": [
         "normative"
@@ -4576,6 +4631,7 @@
     "cn_gloss": "有害无益的；潜移默化致害的",
     "olevel_cloze": {
       "sentence": "Psychologists highlight the ____ effect of relentless social comparison on adolescents' self-esteem and sleep quality.",
+      "sentence_cn": "心理学家强调，无休止的攀比心理对青少年的自尊心和睡眠质量具有潜移默化的严重危害。",
       "answer": "pernicious",
       "accepted_forms": [
         "pernicious"
@@ -4660,6 +4716,7 @@
     "cn_gloss": "潜伏危害的；暗中蔓延的",
     "olevel_cloze": {
       "sentence": "Microplastic accumulation in coastal food chains is an ____ threat because its early symptoms remain invisible to consumers.",
+      "sentence_cn": "沿海食物链中的微塑料富集是一种暗中蔓延的隐蔽威胁，因为消费者在早期根本无法察觉其征兆。",
       "answer": "insidious",
       "accepted_forms": [
         "insidious"
@@ -4742,6 +4799,7 @@
     "cn_gloss": "有害健康的；造成损害的",
     "olevel_cloze": {
       "sentence": "Prolonged nocturnal light pollution has a ____ impact on migratory birds navigating urban coastal corridors.",
+      "sentence_cn": "长期的夜间光污染对沿着城市海岸走廊迁徙的候鸟造成了严重的负面影响。",
       "answer": "deleterious",
       "accepted_forms": [
         "deleterious"
@@ -4825,6 +4883,7 @@
     "cn_gloss": "有益教训的；发人深省的",
     "olevel_cloze": {
       "sentence": "The brief regional supply disruption proved a ____ reminder of why Singapore diversifies its food import sources.",
+      "sentence_cn": "这场短暂的区域供应链中断发人深省，提醒人们新加坡为何必须实现食品进口来源的多元化。",
       "answer": "salutary",
       "accepted_forms": [
         "salutary"
@@ -4908,6 +4967,7 @@
     "cn_gloss": "有利的；时机吉祥的",
     "olevel_cloze": {
       "sentence": "Falling solar-panel prices and supportive green financing created a ____ moment for upgrading ageing industrial rooftops.",
+      "sentence_cn": "太阳能电池板价格下跌与支持性的绿色金融政策相叠加，为升级改造老旧工业厂房屋顶创造了极为有利的契机。",
       "answer": "propitious",
       "accepted_forms": [
         "propitious"
@@ -4991,6 +5051,7 @@
     "cn_gloss": "新兴的；处于萌芽阶段的",
     "olevel_cloze": {
       "sentence": "Targeted seed grants can shield ____ clean-energy start-ups until their battery prototypes reach commercial scale.",
+      "sentence_cn": "有针对性的种子基金资助能够保护处于萌芽阶段的清洁能源初创企业，直至其电池原型实现商业化量产。",
       "answer": "nascent",
       "accepted_forms": [
         "nascent"
@@ -5074,6 +5135,7 @@
     "cn_gloss": "不可阻挡的；势不可逆的",
     "olevel_cloze": {
       "sentence": "With rising life expectancy and falling birth rates, the ____ demographic shift towards an older workforce demands bold workplace redesign.",
+      "sentence_cn": "随着预期寿命延长和出生率下降，劳动力老龄化这一不可逆转的人口结构转变，要求我们对工作场所进行大胆的重新设计。",
       "answer": "inexorable",
       "accepted_forms": [
         "inexorable"
@@ -5157,6 +5219,7 @@
     "cn_gloss": "永恒不变的；不可更改的",
     "olevel_cloze": {
       "sentence": "Cultural historians remind readers that culinary traditions evolve continuously rather than staying frozen as ____ artefacts.",
+      "sentence_cn": "文化史学家提醒读者，饮食传统是在不断演变发展的，而非像永恒不变的古董文物那样凝固不前。",
       "answer": "immutable",
       "accepted_forms": [
         "immutable"
@@ -5241,6 +5304,7 @@
     "cn_gloss": "使同质化；抹平差异",
     "olevel_cloze": {
       "sentence": "Critics of franchise-heavy malls fear that identical retail chains gradually ____ neighbourhood character across different towns.",
+      "sentence_cn": "批评特许经营店林立的购物中心的人担心，千篇一律的零售连锁品牌正逐步抹平不同市镇的邻里特色。",
       "answer": "homogenise",
       "accepted_forms": [
         "homogenise"
@@ -5324,6 +5388,7 @@
     "cn_gloss": "无定形的；模糊散漫的",
     "olevel_cloze": {
       "sentence": "Without concrete targets and timelines, the committee's pledge to \"foster digital kindness\" remained an ____ slogan.",
+      "sentence_cn": "由于缺乏具体指标和时间表，该委员会作出的“倡导数字友善”的承诺始终只是一句空洞模糊的口号。",
       "answer": "amorphous",
       "accepted_forms": [
         "amorphous"
@@ -5407,6 +5472,7 @@
     "cn_gloss": "铁板一块的；僵化单一的",
     "olevel_cloze": {
       "sentence": "Commentators should avoid treating \"youth\" as a ____ bloc when teenagers hold widely diverging views on career success.",
+      "sentence_cn": "当青少年对职业成功抱有截然不同的看法时，评论员应当避免将“青年群体”视作铁板一块的单一阵营。",
       "answer": "monolithic",
       "accepted_forms": [
         "monolithic"
@@ -5490,6 +5556,7 @@
     "cn_gloss": "多变的；灵活多才的",
     "olevel_cloze": {
       "sentence": "Regulating online scams is difficult precisely because fraud schemes are ____, mutating swiftly to exploit each new payment tool.",
+      "sentence_cn": "监管网络诈骗之所以困难，恰恰在于诈骗手段变幻莫测，总能迅速翻新以利用每一种新出现的支付工具。",
       "answer": "protean",
       "accepted_forms": [
         "protean"
@@ -5571,6 +5638,7 @@
     "cn_gloss": "内讧的；两败俱伤的",
     "olevel_cloze": {
       "sentence": "Rather than uniting around a viable sustainability charter, the industry association fractured into ____ feuds over short-term quotas.",
+      "sentence_cn": "该行业协会非但没有围绕切实可行的可持续发展章程团结一致，反而因短期配额问题陷入了损耗内力的内讧之中。",
       "answer": "internecine",
       "accepted_forms": [
         "internecine"
@@ -5654,6 +5722,7 @@
     "cn_gloss": "代价惨重的（胜利）",
     "olevel_cloze": {
       "sentence": "Achieving record GDP growth by depleting irreplaceable wetlands would prove a ____ triumph for any coastal nation.",
+      "sentence_cn": "对任何沿海国家而言，靠透支不可替代的湿地资源来换取创纪录的GDP增长，终将是一场得不偿失的惨胜。",
       "answer": "pyrrhic",
       "accepted_forms": [
         "pyrrhic",
@@ -5737,6 +5806,7 @@
     "cn_gloss": "不切实际地理想化的；堂吉诃德式的",
     "olevel_cloze": {
       "sentence": "Critics initially mocked the goal of turning a concrete canal into a naturalised river park as a ____ dream.",
+      "sentence_cn": "起初，批评者嘲笑将混凝土水渠改造成自然化河道公园的目标是一个不切实际的空想。",
       "answer": "quixotic",
       "accepted_forms": [
         "quixotic"
@@ -5820,6 +5890,7 @@
     "cn_gloss": "极其严苛的；严刑峻法般的",
     "olevel_cloze": {
       "sentence": "Digital-rights lawyers argued that blanket jail sentences for minor online infractions would represent a ____ overreaction.",
+      "sentence_cn": "数字权利律师认为，对轻微网络违规行为一律处以监禁，将是一种过于严苛的过度反应。",
       "answer": "draconian",
       "accepted_forms": [
         "draconian"
@@ -5903,6 +5974,7 @@
     "cn_gloss": "减弱；削弱（强度或效力）",
     "olevel_cloze": {
       "sentence": "Coastal mangrove belts naturally ____ storm-surge wave energy long before floodwaters reach residential seawalls.",
+      "sentence_cn": "沿海红树林带早在洪水抵达居民区海堤之前，就能自然削弱风暴潮的波浪能量。",
       "answer": "attenuate",
       "accepted_forms": [
         "attenuate"
@@ -5986,6 +6058,7 @@
     "cn_gloss": "融合凝聚；汇合成一体",
     "olevel_cloze": {
       "sentence": "Disparate neighbourhood clean-up groups eventually ____ into a city-wide zero-waste coalition with real policy influence.",
+      "sentence_cn": "原本各自为战的邻里清洁志愿团体最终汇合成了一个在全市范围内具有实质政策影响力的零废弃联盟。",
       "answer": "coalesced",
       "accepted_forms": [
         "coalesced"
@@ -6069,6 +6142,7 @@
     "cn_gloss": "僵化；固步自封",
     "olevel_cloze": {
       "sentence": "Without periodic curriculum reviews, once-innovative teaching frameworks can ____ into joyless rote drills.",
+      "sentence_cn": "若缺乏定期的课程检讨，曾经富有创意的教学框架也可能逐渐僵化为枯燥乏味的死记硬背训练。",
       "answer": "ossify",
       "accepted_forms": [
         "ossify"
@@ -6152,6 +6226,7 @@
     "cn_gloss": "刻意回避；摒弃不用",
     "olevel_cloze": {
       "sentence": "A growing cohort of mindful young diners ____ heavily packaged takeaway meals in favour of reusable tiffin carriers.",
+      "sentence_cn": "越来越多有环保意识的年轻食客刻意摒弃过度包装的外卖餐盒，转而使用可重复利用的提格饭盒。",
       "answer": "eschew",
       "accepted_forms": [
         "eschew"
@@ -6234,6 +6309,7 @@
     "cn_gloss": "质疑（动机/诚信）；抨击",
     "olevel_cloze": {
       "sentence": "Healthy policy debate critiques flawed assumptions without resorting to personal smears that ____ an opponent's integrity.",
+      "sentence_cn": "健康的政策辩论应当批判存在漏洞的前提假设，而不应诉诸人身攻击去诋毁对手的操守与诚信。",
       "answer": "impugn",
       "accepted_forms": [
         "impugn"
@@ -6316,6 +6392,7 @@
     "cn_gloss": "煽动；蓄意挑起（动荡/对立）",
     "olevel_cloze": {
       "sentence": "Social-cohesion analysts warn that sensationalised bots are engineered to ____ sectarian distrust during election cycles.",
+      "sentence_cn": "社会凝聚力分析人士警告说，煽动性水军机器人正是被刻意设计用于在选举周期期间挑拨派系互信。",
       "answer": "foment",
       "accepted_forms": [
         "foment"
@@ -6399,6 +6476,7 @@
     "cn_gloss": "取代；排挤并替代",
     "olevel_cloze": {
       "sentence": "Educators generally insist that AI tutors should augment human mentorship rather than ____ the empathetic role of classroom teachers.",
+      "sentence_cn": "教育工作者普遍坚持，人工智能导师应当辅助人类师长的指导，而非取代课堂教师富有同理心的育人角色。",
       "answer": "supplant",
       "accepted_forms": [
         "supplant"
@@ -6482,6 +6560,7 @@
     "cn_gloss": "使失去活力；窒息（创造力）",
     "olevel_cloze": {
       "sentence": "Excessive micromanagement can ____ intellectual curiosity, prompting capable students to play safe rather than experiment.",
+      "sentence_cn": "过度的事无巨细管控会窒息求知欲，促使有能力的学生宁可墨守成规、求稳怕错，也不敢大胆尝试。",
       "answer": "stultify",
       "accepted_forms": [
         "stultify"
@@ -6564,6 +6643,7 @@
     "cn_gloss": "彻底抹去；从记录中删去",
     "olevel_cloze": {
       "sentence": "Right-to-be-forgotten statutes debate when rehabilitated citizens may request search engines to ____ outdated minor offences.",
+      "sentence_cn": "“被遗忘权”相关法规探讨的是，已改过自新的公民何时有权要求搜索引擎彻底删除过时的轻微违法记录。",
       "answer": "expunge",
       "accepted_forms": [
         "expunge"
@@ -6648,6 +6728,7 @@
     "cn_gloss": "减弱；平息；缓和",
     "olevel_cloze": {
       "sentence": "Commuters waited beneath the sheltered walkway until the fierce Sumatra squall finally began to ____.",
+      "sentence_cn": "通勤者在有顶盖的走廊下静候，直到猛烈的苏门答腊飑线风暴终于开始减弱平息。",
       "answer": "abate",
       "accepted_forms": [
         "abate"
@@ -6733,6 +6814,7 @@
     "cn_gloss": "删节；精简；缩减",
     "olevel_cloze": {
       "sentence": "To meet the strict eighty-word ceiling, candidates must ____ rambling anecdotes without omitting the passage's core arguments.",
+      "sentence_cn": "为符合严格的八十字字数上限，考生必须在不遗漏文章核心论点的前提下精简冗长枝蔓的轶事。",
       "answer": "abridge",
       "accepted_forms": [
         "abridge"
@@ -6817,6 +6899,7 @@
     "cn_gloss": "逐步累积；自然增长",
     "olevel_cloze": {
       "sentence": "Consistent daily reading allows vocabulary gains to ____ quietly long before examination season begins.",
+      "sentence_cn": "持之以恒的每日阅读能使词汇积累早在考季来临之前便悄然增长。",
       "answer": "accrue",
       "accepted_forms": [
         "accrue"
@@ -6900,6 +6983,7 @@
     "cn_gloss": "安抚；平息（忧虑/内疚）",
     "olevel_cloze": {
       "sentence": "Transparent construction timelines helped ____ residents' fears that the underground tunnel works would crack older flats.",
+      "sentence_cn": "公开透明的施工时间表有助于平息居民对地下隧道工程可能导致老旧组屋开裂的担忧。",
       "answer": "assuage",
       "accepted_forms": [
         "assuage"
@@ -6983,6 +7067,7 @@
     "cn_gloss": "抢先阻止；预先防范",
     "olevel_cloze": {
       "sentence": "Early flood-barrier upgrades along low-lying canals were designed to ____ severe disruption during king-tide surges.",
+      "sentence_cn": "沿低洼水渠提前开展的防洪堤升级工程，旨在预先防范特大天文潮汐涌来时造成严重瘫痪。",
       "answer": "forestall",
       "accepted_forms": [
         "forestall"
@@ -7066,6 +7151,7 @@
     "cn_gloss": "招致；催生；引发",
     "olevel_cloze": {
       "sentence": "Left unchecked, hostile online anonymity tends to ____ further cynicism and drives moderate voices out of public forums.",
+      "sentence_cn": "若任其发展，充满敌意的网络匿名环境往往会滋生更深的犬儒情绪，并将理性温和的声音排挤出公共论坛。",
       "answer": "beget",
       "accepted_forms": [
         "beget"
@@ -7149,6 +7235,7 @@
     "cn_gloss": "阻挠；使陷入僵局",
     "olevel_cloze": {
       "sentence": "Conflicting municipal permits continued to ____ the charity's efforts to convert vacant lots into community farms.",
+      "sentence_cn": "相互冲突的市政审批许可持续阻挠着该慈善机构将闲置空地改建为社区农场的努力。",
       "answer": "stymie",
       "accepted_forms": [
         "stymie"
@@ -7232,6 +7319,7 @@
     "cn_gloss": "支吾搪塞；含糊其辞",
     "olevel_cloze": {
       "sentence": "Pressed on why customer data had been shared with third-party brokers, the spokesperson began to ____ rather than answer plainly.",
+      "sentence_cn": "当被追问为何将客户数据共享给第三方数据经纪商时，该发言人非但没有正面作答，反而开始支吾搪塞。",
       "answer": "prevaricate",
       "accepted_forms": [
         "prevaricate"
@@ -7314,6 +7402,7 @@
     "cn_gloss": "筛选；去粗取精",
     "olevel_cloze": {
       "sentence": "Skilled researchers must ____ reliable peer-reviewed findings from thousands of unverified social-media threads.",
+      "sentence_cn": "经验丰富的研究人员必须从数以千计未经核实的社交媒体讨论帖中去伪存真，筛选出可靠的同行评审研究成果。",
       "answer": "winnow",
       "accepted_forms": [
         "winnow"
@@ -7397,6 +7486,7 @@
     "cn_gloss": "剥光；使光秃；抽空",
     "olevel_cloze": {
       "sentence": "Decades of unchecked hillside logging can ____ tropical slopes of topsoil, triggering lethal mudslides each monsoon.",
+      "sentence_cn": "数十年不受约束的山坡伐木会剥蚀热带斜坡的表土，导致每逢季风季节便引发致命的泥石流。",
       "answer": "denude",
       "accepted_forms": [
         "denude"
@@ -7481,6 +7571,7 @@
     "cn_gloss": "提炼；浓缩精华",
     "olevel_cloze": {
       "sentence": "Effective Paper 2 summary writing requires students to ____ four dense paragraphs into a lucid eighty-word synthesis.",
+      "sentence_cn": "高效的试卷二概要写作要求学生将四个内容密集的段落提炼成一篇条理清晰的八十字浓缩摘要。",
       "answer": "distil",
       "accepted_forms": [
         "distil"
@@ -7565,6 +7656,7 @@
     "cn_gloss": "智胜；以策略压倒对手",
     "olevel_cloze": {
       "sentence": "Nimble regional start-ups can occasionally ____ larger incumbents by tailoring services swiftly to hyper-local tastes.",
+      "sentence_cn": "敏捷的区域初创企业有时能够迅速根据高度本地化的口味定制服务，从而在竞争中智胜体量更大的老牌企业。",
       "answer": "outmanoeuvre",
       "accepted_forms": [
         "outmanoeuvre"
@@ -7648,6 +7740,7 @@
     "cn_gloss": "使清晰化；具体成型",
     "olevel_cloze": {
       "sentence": "Weeks of town-hall consultations helped ____ residents' scattered suggestions into an actionable neighbourhood greenery charter.",
+      "sentence_cn": "历时数周的市政厅公众咨询，有助于将居民零散的建议凝练成型为一份切实可行的邻里绿化公约。",
       "answer": "crystallise",
       "accepted_forms": [
         "crystallise"
@@ -7730,6 +7823,7 @@
     "cn_gloss": "抽空核心；彻底削弱",
     "olevel_cloze": {
       "sentence": "Loopholes inserted at the final drafting stage threatened to ____ the clean-air bill before it even took effect.",
+      "sentence_cn": "在最终起草阶段被塞入的漏洞，险些使这部清洁空气法案在尚未生效前就被抽空核心效力。",
       "answer": "eviscerate",
       "accepted_forms": [
         "eviscerate"
@@ -7812,6 +7906,7 @@
     "cn_gloss": "根除；彻底铲除",
     "olevel_cloze": {
       "sentence": "Coordinated regional surveillance was vital to ____ dengue-carrying mosquito breeding hotspots across dense housing estates.",
+      "sentence_cn": "协调一致的区域联防监测对于彻底铲除高密度住宅区中传播登革热的伊蚊滋生黑点至关重要。",
       "answer": "extirpate",
       "accepted_forms": [
         "extirpate"
@@ -7895,6 +7990,7 @@
     "cn_gloss": "消除误解；使醒悟",
     "olevel_cloze": {
       "sentence": "Hands-on hospital attachments quickly ____ prospective medical students of the glossy myths promoted by television dramas.",
+      "sentence_cn": "深入医院的实地见习能迅速打破准医学生对电视剧所渲染的光鲜幻想。",
       "answer": "disabuse",
       "accepted_forms": [
         "disabuse"
@@ -7978,6 +8074,7 @@
     "cn_gloss": "免除必要；事先消除障碍",
     "olevel_cloze": {
       "sentence": "Unified digital identity logins ____ the need for elderly citizens to queue repeatedly with paper photocopies.",
+      "sentence_cn": "统一的数字身份登录系统免去了老年公民带着纸质复印件反复排队的麻烦。",
       "answer": "obviate",
       "accepted_forms": [
         "obviate"
@@ -8061,6 +8158,7 @@
     "cn_gloss": "暂缓症状；治标不治本",
     "olevel_cloze": {
       "sentence": "One-off utility rebates may ____ household cost pressures briefly, yet structural energy efficiency is needed for lasting relief.",
+      "sentence_cn": "一次性的水电费回扣或许能暂时缓解家庭的生活成本压力，但要实现持久纾困，仍需依靠结构性的能源效率提升。",
       "answer": "palliate",
       "accepted_forms": [
         "palliate"
@@ -8145,6 +8243,7 @@
     "cn_gloss": "仓促引发；突然招致（危机）",
     "olevel_cloze": {
       "sentence": "Unverified rumours of a bank liquidity freeze threatened to ____ panic withdrawals across the district.",
+      "sentence_cn": "关于银行流动性冻结的未经证实谣言，险些在全区引发恐慌性挤兑取款。",
       "answer": "precipitate",
       "accepted_forms": [
         "precipitate"
@@ -8228,6 +8327,7 @@
     "cn_gloss": "拖延；使旷日持久",
     "olevel_cloze": {
       "sentence": "Endless procedural objections served only to ____ the tenancy dispute, exhausting both landlords and small shopkeepers.",
+      "sentence_cn": "没完没了的程序性异议只会拖延这起租约纠纷的解决，令房东和小店主双方都精疲力竭。",
       "answer": "protract",
       "accepted_forms": [
         "protract"
@@ -8310,6 +8410,7 @@
     "cn_gloss": "安抚平息；缓和（怒气）",
     "olevel_cloze": {
       "sentence": "Offering complimentary shuttle buses did little to ____ stranded commuters frustrated by the unannounced weekend track closure.",
+      "sentence_cn": "提供免费接驳巴士，几乎未能安抚因周末轨道未提前通知便封闭而受困、满腹怨气的通勤者。",
       "answer": "mollify",
       "accepted_forms": [
         "mollify"
@@ -8393,6 +8494,7 @@
     "cn_gloss": "打入冷宫；抛弃于（遗忘）",
     "olevel_cloze": {
       "sentence": "Without younger apprentices stepping forward, traditional rattan-weaving skills risk being ____ to museum display cases.",
+      "sentence_cn": "若没有年轻学徒接班传承，传统的藤编技艺便面临被打入博物馆展柜的境地。",
       "answer": "consigned",
       "accepted_forms": [
         "consigned"
@@ -8476,6 +8578,7 @@
     "cn_gloss": "撤销；正式取消（决定/禁令）",
     "olevel_cloze": {
       "sentence": "Following spirited feedback from commuters and shopkeepers, the council agreed to ____ the proposed evening parking surcharge.",
+      "sentence_cn": "在通勤者和店主提出热烈反馈后，市议会同意撤销原拟征收的晚间停车附加费。",
       "answer": "rescind",
       "accepted_forms": [
         "rescind"
@@ -8559,6 +8662,7 @@
     "cn_gloss": "轻蔑地拒绝；断然摒弃",
     "olevel_cloze": {
       "sentence": "Determined to rebuild his family's bakery independently, the young chef chose to ____ buyout offers from corporate chains.",
+      "sentence_cn": "决心独立重建家族烘焙坊的年轻主厨，毅然拒绝了企业连锁品牌的收购报价。",
       "answer": "spurn",
       "accepted_forms": [
         "spurn"
@@ -8641,6 +8745,7 @@
     "cn_gloss": "极度匮乏；寥寥无几",
     "olevel_cloze": {
       "sentence": "Reviewers noted that the report's sweeping recommendations were undermined by a glaring ____ of longitudinal field data.",
+      "sentence_cn": "审稿人指出，该报告提出的宏大建议因明显缺乏长期实地追踪数据而大打折扣。",
       "answer": "paucity",
       "accepted_forms": [
         "paucity"
@@ -8724,6 +8829,7 @@
     "cn_gloss": "过剩；琳琅满目（过多）",
     "olevel_cloze": {
       "sentence": "Faced with a ____ of overlapping subscription apps, many households feel fatigued rather than empowered by digital choice.",
+      "sentence_cn": "面对五花八门且功能重叠的订阅应用，许多家庭感到的不是数字选择带来的便利赋能，而是疲惫不堪。",
       "answer": "plethora",
       "accepted_forms": [
         "plethora"
@@ -8807,6 +8913,7 @@
     "cn_gloss": "关键支柱；核心枢纽",
     "olevel_cloze": {
       "sentence": "Neighbourhood polyclinics serve as the ____ of preventive healthcare, easing caseloads on acute tertiary hospitals.",
+      "sentence_cn": "邻里综合诊疗所是预防医疗体系的核心支柱，有效减轻了急症三级医院的接诊负荷。",
       "answer": "linchpin",
       "accepted_forms": [
         "linchpin"
@@ -8890,6 +8997,7 @@
     "cn_gloss": "泥潭；难以脱身的困境",
     "olevel_cloze": {
       "sentence": "Poorly vetted overseas acquisitions dragged the logistics firm into a costly legal ____ lasting nearly a decade.",
+      "sentence_cn": "审慎不足的海外并购将这家物流公司拖入了一场持续近十年、代价高昂的法律泥潭。",
       "answer": "quagmire",
       "accepted_forms": [
         "quagmire"
@@ -8973,6 +9081,7 @@
     "cn_gloss": "僵局；停滞堵塞",
     "olevel_cloze": {
       "sentence": "Joint cross-ministry task forces were formed to break the regulatory ____ holding back rooftop urban farms.",
+      "sentence_cn": "政府组建了跨部门联合工作组，以打破阻碍屋顶城市农场发展的监管僵局。",
       "answer": "logjam",
       "accepted_forms": [
         "logjam"
@@ -9055,6 +9164,7 @@
     "cn_gloss": "先驱；前身；先兆",
     "olevel_cloze": {
       "sentence": "Nineteenth-century telegraph networks served as a vital ____ to today's instant global financial messaging systems.",
+      "sentence_cn": "十九世纪的电报网络是当今全球即时金融信息传输系统的重要前身。",
       "answer": "precursor",
       "accepted_forms": [
         "precursor"
@@ -9138,6 +9248,7 @@
     "cn_gloss": "残迹；仅存的痕迹",
     "olevel_cloze": {
       "sentence": "A solitary weathered kampung well behind the expressway embankment remains the last ____ of the vanished coastal village.",
+      "sentence_cn": "高速公路路堤后那口饱经风霜的孤零零甘榜水井，是那座早已消失的滨海村落仅存的最后遗迹。",
       "answer": "vestige",
       "accepted_forms": [
         "vestige"
@@ -9221,6 +9332,7 @@
     "cn_gloss": "全套阵容；琳琅纷呈之景",
     "olevel_cloze": {
       "sentence": "Modern urban planners deploy a full ____ of cooling tools, from reflective paints to wind-corridor modelling.",
+      "sentence_cn": "现代城市规划师动用了一整套降温手段，从反光涂料到风道模拟技术一应俱全。",
       "answer": "panoply",
       "accepted_forms": [
         "panoply"
@@ -9304,6 +9416,7 @@
     "cn_gloss": "碎屑残渣；遗留废物",
     "olevel_cloze": {
       "sentence": "After major festive bazaars, volunteers spend hours sweeping plastic ____ from neighbouring monsoon drains.",
+      "sentence_cn": "大型节日集市结束后，志愿者们往往要花费数小时清理周边季风排水沟里的塑料垃圾碎屑。",
       "answer": "detritus",
       "accepted_forms": [
         "detritus"
@@ -9386,6 +9499,7 @@
     "cn_gloss": "空白；缺失之处；漏洞",
     "olevel_cloze": {
       "sentence": "Legal academics spotted a troubling ____ in the draft privacy statute: it omitted voice-cloning scams entirely.",
+      "sentence_cn": "法律学者在隐私法草案中发现了一个令人担忧的空白：草案完全没有涵盖语音克隆诈骗。",
       "answer": "lacuna",
       "accepted_forms": [
         "lacuna"
@@ -9469,6 +9583,7 @@
     "cn_gloss": "顶峰；鼎盛时期",
     "olevel_cloze": {
       "sentence": "At the ____ of its maritime spice trade, the historic port hosted merchants speaking more than thirty tongues.",
+      "sentence_cn": "在海上香料贸易的鼎盛时期，这座历史港口曾云集说着三十多种语言的各国商贾。",
       "answer": "zenith",
       "accepted_forms": [
         "zenith"
@@ -9552,6 +9667,7 @@
     "cn_gloss": "最低谷；最黑暗时刻",
     "olevel_cloze": {
       "sentence": "Public confidence in the ferry operator reached its ____ after three consecutive weekend breakdowns stranded island commuters.",
+      "sentence_cn": "在连续三个周末发生故障导致岛上通勤者受困后，公众对该渡轮运营商的信心跌至谷底。",
       "answer": "nadir",
       "accepted_forms": [
         "nadir"
@@ -9635,6 +9751,7 @@
     "cn_gloss": "转瞬即逝的；稍纵即逝的",
     "olevel_cloze": {
       "sentence": "Viral fame on short-video feeds proves remarkably ____, often fading within days as audiences chase newer spectacles.",
+      "sentence_cn": "短视频平台上的爆红名气往往转瞬即逝，随着观众追逐更新鲜的奇观，通常不出数日便消散无踪。",
       "answer": "evanescent",
       "accepted_forms": [
         "evanescent"
@@ -9718,6 +9835,7 @@
     "cn_gloss": "常年反复的；经久不衰的",
     "olevel_cloze": {
       "sentence": "Balancing peak-hour rail capacity against affordable fares remains a ____ challenge for densely packed Asian metropolises.",
+      "sentence_cn": "在高峰时段铁路运力与亲民票价之间取得平衡，依然是人口稠密的亚洲大都市面临的长期难题。",
       "answer": "perennial",
       "accepted_forms": [
         "perennial"
@@ -9801,6 +9919,7 @@
     "cn_gloss": "草率的；走马观花的",
     "olevel_cloze": {
       "sentence": "Even a ____ glance at the headline statistics revealed that the sample excluded elderly commuters entirely.",
+      "sentence_cn": "哪怕只是草草扫一眼标题统计数据，也能看出调查样本完全排除了老年通勤者。",
       "answer": "cursory",
       "accepted_forms": [
         "cursory"
@@ -9884,6 +10003,7 @@
     "cn_gloss": "敷衍了事的；例行公事的",
     "olevel_cloze": {
       "sentence": "Residents dismissed the developer's ____ consultation session because demolition blueprints had already been finalised.",
+      "sentence_cn": "居民们对开发商敷衍了事的咨询会嗤之以鼻，因为拆除蓝图早已拍板定案。",
       "answer": "perfunctory",
       "accepted_forms": [
         "perfunctory"
@@ -9967,6 +10087,7 @@
     "cn_gloss": "毫无必要的；无端加诸的",
     "olevel_cloze": {
       "sentence": "Film reviewers praised the documentary's restraint, noting it avoided ____ sensationalism when recounting the rescue.",
+      "sentence_cn": "影评人赞赏这部纪录片克制有度，指出其在讲述救援过程时避免了毫无必要的耸人听闻渲染。",
       "answer": "gratuitous",
       "accepted_forms": [
         "gratuitous"
@@ -10050,6 +10171,7 @@
     "cn_gloss": "无异于；等同于",
     "olevel_cloze": {
       "sentence": "Ignoring verified warning signs of wetland drainage is ____ to inviting irreversible coastal erosion.",
+      "sentence_cn": "忽视湿地排水的确凿预警信号，无异于招致不可逆转的海岸侵蚀。",
       "answer": "tantamount",
       "accepted_forms": [
         "tantamount"
@@ -10132,6 +10254,7 @@
     "cn_gloss": "过度的；不成比例地多的",
     "olevel_cloze": {
       "sentence": "Audit findings showed that frontline officers spent an ____ amount of time re-entering identical data across incompatible portals.",
+      "sentence_cn": "审计结果显示，一线工作人员耗费了不成比例的大量时间，在互不兼容的系统门户间重复录入相同数据。",
       "answer": "inordinate",
       "accepted_forms": [
         "inordinate"
@@ -10215,6 +10338,7 @@
     "cn_gloss": "微不足道的；少得可怜的",
     "olevel_cloze": {
       "sentence": "Critics argued that a ____ fine barely deters multinational polluters earning millions each quarter.",
+      "sentence_cn": "批评人士认为，微不足道的罚款根本无法震慑每个季度盈利数百万的跨国污染企业。",
       "answer": "paltry",
       "accepted_forms": [
         "paltry"
@@ -10298,6 +10422,7 @@
     "cn_gloss": "违背良心的；令人发指的",
     "olevel_cloze": {
       "sentence": "Consumer advocates condemned the ____ practice of targeting confused elderly borrowers with hidden compounding fees.",
+      "sentence_cn": "消费者权益倡导者谴责这种专挑糊涂老年借款人下手、暗设复利收费的丧尽天良之举。",
       "answer": "unconscionable",
       "accepted_forms": [
         "unconscionable"
@@ -10381,6 +10506,7 @@
     "cn_gloss": "不知疲倦的；坚持不懈的",
     "olevel_cloze": {
       "sentence": "Thanks to an ____ team of neighbourhood archivists, hundreds of fading oral-history tapes were digitised before they degraded.",
+      "sentence_cn": "多亏了一支不知疲倦的邻里档案整理团队，数百盘日渐老化的口述历史磁带在彻底损毁前得以数字化保存。",
       "answer": "indefatigable",
       "accepted_forms": [
         "indefatigable"
@@ -10463,6 +10589,7 @@
     "cn_gloss": "伴随地；同时发生地",
     "olevel_cloze": {
       "sentence": "Urban tree canopies cool pedestrian avenues and, ____, absorb fine particulate dust emitted by nearby expressways.",
+      "sentence_cn": "城市树冠既能为林荫步道降温，同时也能吸收附近高速公路排放的细颗粒粉尘。",
       "answer": "concomitantly",
       "accepted_forms": [
         "concomitantly"
@@ -10546,6 +10673,7 @@
     "cn_gloss": "据称；号称（未经证实）",
     "olevel_cloze": {
       "sentence": "Watchdogs tested a slimming tea ____ endorsed by local physicians and found every testimonial had been AI-generated.",
+      "sentence_cn": "监管机构检测了一款号称由本地医生代言的减肥茶，结果发现每一条推荐证言竟全由人工智能伪造生成。",
       "answer": "purportedly",
       "accepted_forms": [
         "purportedly"
@@ -10629,6 +10757,7 @@
     "cn_gloss": "密不可分地；难以拆解地",
     "olevel_cloze": {
       "sentence": "For island states, coastal biodiversity and long-term food security are ____ linked.",
+      "sentence_cn": "对岛屿国家而言，沿海生物多样性与长期粮食安全密不可分。",
       "answer": "inextricably",
       "accepted_forms": [
         "inextricably"
@@ -10713,6 +10842,7 @@
     "cn_gloss": "不可挽回地；无法逆转地",
     "olevel_cloze": {
       "sentence": "Once an ancient coral reef bleaches beyond its recovery threshold, the marine ecosystem can be ____ altered.",
+      "sentence_cn": "一旦古老的珊瑚礁白化程度超出自我恢复阈值，整片海洋生态系统就可能发生不可逆转的改变。",
       "answer": "irrevocably",
       "accepted_forms": [
         "irrevocably"
@@ -10796,6 +10926,7 @@
     "cn_gloss": "断然地；明确无误地",
     "olevel_cloze": {
       "sentence": "The audit board ____ rejected claims that emergency relief funds had been diverted to commercial sponsorships.",
+      "sentence_cn": "审计委员会断然驳斥了关于紧急救灾资金被挪用于商业赞助的指控。",
       "answer": "categorically",
       "accepted_forms": [
         "categorically"
@@ -10879,6 +11010,7 @@
     "cn_gloss": "略微相关地；擦边地",
     "olevel_cloze": {
       "sentence": "Examiners penalise scripts that linger on anecdotes only ____ related to the essay prompt's core tension.",
+      "sentence_cn": "考官会对那些沉湎于仅与作文题核心矛盾略微擦边的轶事的答卷予以扣分。",
       "answer": "tangentially",
       "accepted_forms": [
         "tangentially"
@@ -10962,6 +11094,7 @@
     "cn_gloss": "总是；无一例外地",
     "olevel_cloze": {
       "sentence": "Shortcuts taken during software security audits ____ resurface later as far costlier service outages.",
+      "sentence_cn": "在软件安全审计中偷工减料走捷径，日后无一例外地会演变成代价高昂得多的服务中断事故。",
       "answer": "invariably",
       "accepted_forms": [
         "invariably"
@@ -11044,6 +11177,7 @@
     "cn_gloss": "迄今为止；此前一直",
     "olevel_cloze": {
       "sentence": "Deep-ocean robotic submersibles have mapped ____ uncharted thermal vents along the southern seabed.",
+      "sentence_cn": "深海无人潜水器测绘了南部海床沿线此前从未被绘制入图的热液喷口。",
       "answer": "hitherto",
       "accepted_forms": [
         "hitherto"
@@ -11127,6 +11261,7 @@
     "cn_gloss": "不加区分地；肆意盲目地",
     "olevel_cloze": {
       "sentence": "Spraying broad-spectrum pesticides ____ across parklands wipes out vital native pollinators alongside target pests.",
+      "sentence_cn": "在公园绿地肆意喷洒广谱杀虫剂，会在消灭目标害虫的同时将至关重要的本土传粉昆虫一并抹杀。",
       "answer": "indiscriminately",
       "accepted_forms": [
         "indiscriminately"
@@ -11208,6 +11343,7 @@
     "cn_gloss": "暮色微茫的；黄昏时分的",
     "olevel_cloze": {
       "sentence": "Long golden shafts of ____ sunlight slanted between the rain trees as evening settled over MacRitchie Reservoir.",
+      "sentence_cn": "随着暮色降临麦里芝蓄水池，一束束金黄修长的黄昏斜阳穿过雨树枝叶倾泻而下。",
       "answer": "crepuscular",
       "accepted_forms": [
         "crepuscular"
@@ -11289,6 +11425,7 @@
     "cn_gloss": "轻薄透明的；薄如蝉翼的",
     "olevel_cloze": {
       "sentence": "A sea breeze lifted the ____ linen curtains along the veranda, casting rippling shadows across the tiled floor.",
+      "sentence_cn": "一阵海风撩起游廊边轻薄透明的亚麻窗帘，在瓷砖地面上投下潋滟摇曳的光影。",
       "answer": "diaphanous",
       "accepted_forms": [
         "diaphanous"
@@ -11370,6 +11507,7 @@
     "cn_gloss": "恶臭扑鼻的；腐臭的",
     "olevel_cloze": {
       "sentence": "After three rainless weeks, a ____ stench drifted up from the clogged back-alley drain behind the abandoned warehouse.",
+      "sentence_cn": "连续三周无雨之后，废弃仓库后方堵塞的后巷排水沟里飘起一阵令人作呕的恶臭。",
       "answer": "fetid",
       "accepted_forms": [
         "fetid",
@@ -11452,6 +11590,7 @@
     "cn_gloss": "炽热耀眼的；怒火中烧的",
     "olevel_cloze": {
       "sentence": "Usually soft-spoken, Grandfather grew ____ with indignation when he discovered the contractor had cheated his elderly neighbour.",
+      "sentence_cn": "素来温声细语的祖父，在得知承包商欺骗了年迈的邻居后，顿时义愤填膺、怒火中烧。",
       "answer": "incandescent",
       "accepted_forms": [
         "incandescent"
@@ -11533,6 +11672,7 @@
     "cn_gloss": "虹彩闪烁的；流光溢彩的",
     "olevel_cloze": {
       "sentence": "After the downpour cleared, oil droplets across the tarmac caught the afternoon sun in ____ ribbons of violet and teal.",
+      "sentence_cn": "暴雨初霁，柏油路面上的油滴映着午后阳光，泛起紫罗兰与青蓝交织的流光溢彩。",
       "answer": "iridescent",
       "accepted_forms": [
         "iridescent"
@@ -11614,6 +11754,7 @@
     "cn_gloss": "擦亮的；泛着温润金属光泽的",
     "olevel_cloze": {
       "sentence": "Late-afternoon sun turned the Marina Bay skyline into towering sheets of ____ copper before dusk fell.",
+      "sentence_cn": "暮色降临前，傍晚的斜阳将滨海湾的天际线染成了高耸矗立的温润古铜色幕墙。",
       "answer": "burnished",
       "accepted_forms": [
         "burnished"
@@ -11695,6 +11836,7 @@
     "cn_gloss": "澄澈透明的；清朗明晰的",
     "olevel_cloze": {
       "sentence": "From the wooden jetty, we watched silver fry dart through the ____ shallows above rippled white sand.",
+      "sentence_cn": "站在木栈桥上，我们注视着银色鱼苗在泛起涟漪的白沙上方澄澈透明的浅水中穿梭。",
       "answer": "pellucid",
       "accepted_forms": [
         "pellucid"
@@ -11776,6 +11918,7 @@
     "cn_gloss": "蛛丝般纤细轻柔的",
     "olevel_cloze": {
       "sentence": "At daybreak, ____ threads of mist clung delicately to the fern fronds along the Bukit Timah trail.",
+      "sentence_cn": "破晓时分，薄如蛛丝的缕缕晨雾轻柔地依附在武吉知马步道旁的蕨叶之上。",
       "answer": "gossamer",
       "accepted_forms": [
         "gossamer"
@@ -11857,6 +12000,7 @@
     "cn_gloss": "往昔宁静美好的；黄金岁月的",
     "olevel_cloze": {
       "sentence": "Flipping through the faded photo album, my aunt sighed fondly for the ____ summers spent cycling along East Coast Park.",
+      "sentence_cn": "翻阅着泛黄的相册，姑母满怀眷恋地感叹当年在东海岸公园骑行度过的那段宁静美好的夏日时光。",
       "answer": "halcyon",
       "accepted_forms": [
         "halcyon"
@@ -11939,6 +12083,7 @@
     "cn_gloss": "田园牧歌式的；宁静乡间的",
     "olevel_cloze": {
       "sentence": "Stepping off the bumboat onto Pulau Ubin felt like entering a ____ sanctuary untouched by expressway traffic.",
+      "sentence_cn": "走下驳船踏上乌敏岛的那一刻，仿佛步入了一方远离高速公路喧嚣的田园世外桃源。",
       "answer": "bucolic",
       "accepted_forms": [
         "bucolic"
@@ -12020,6 +12165,7 @@
     "cn_gloss": "微咸浑浊的（河口/湿地水）",
     "olevel_cloze": {
       "sentence": "Mudskippers skimmed effortlessly over the ____ shallows winding beneath the Sungei Buloh mangrove boardwalk.",
+      "sentence_cn": "弹涂鱼在双溪布洛红树林栈道下方蜿蜒的微咸浅滩上轻快滑行。",
       "answer": "brackish",
       "accepted_forms": [
         "brackish"
@@ -12101,6 +12247,7 @@
     "cn_gloss": "阴森沉寂的；如墓穴般冷清的",
     "olevel_cloze": {
       "sentence": "Once the last commuters vanished down the stairs, a ____ hush settled over the shuttered underground arcade.",
+      "sentence_cn": "当最后一批通勤者消失在楼梯尽头，卷帘门紧闭的地下商店街随即陷入一片阴森沉寂。",
       "answer": "sepulchral",
       "accepted_forms": [
         "sepulchral"
@@ -12181,6 +12328,7 @@
     "cn_gloss": "漆黑如墨的；阴暗森然的",
     "olevel_cloze": {
       "sentence": "When the emergency generator failed, the stairwell plunged into ____ gloom broken only by distant sirens.",
+      "sentence_cn": "应急发电机失灵后，楼梯间瞬间坠入漆黑如墨的幽暗之中，唯有远处传来的警笛声打破死寂。",
       "answer": "stygian",
       "accepted_forms": [
         "stygian",
@@ -12263,6 +12411,7 @@
     "cn_gloss": "瘴气；令人窒息的阴霾",
     "olevel_cloze": {
       "sentence": "During the worst dry-season haze, a sulphurous ____ hung over the playground, muting the afternoon sky to dull ochre.",
+      "sentence_cn": "在旱季烟霾最严重的日子里，游乐场上空笼罩着一股刺鼻的硫磺味阴霾，将午后的天空染成了暗淡的赭黄色。",
       "answer": "miasma",
       "accepted_forms": [
         "miasma"
@@ -12345,6 +12494,7 @@
     "cn_gloss": "刺耳的杂音；喧嚣刺耳声",
     "olevel_cloze": {
       "sentence": "At dusk, a deafening ____ of jackhammers, blaring horns, and screeching brakes echoed across the junction.",
+      "sentence_cn": "黄昏时分，风镐钻击声、刺耳的鸣笛声与尖锐的刹车声交织成震耳欲聋的嘈杂声浪，在十字路口久久回荡。",
       "answer": "cacophony",
       "accepted_forms": [
         "cacophony"
@@ -12426,6 +12576,7 @@
     "cn_gloss": "悦耳之声；和谐音韵",
     "olevel_cloze": {
       "sentence": "Stepping inside the conservatory, we traded traffic roar for the quiet ____ of bamboo wind chimes and falling water.",
+      "sentence_cn": "踏入温室花园，车水马龙的喧嚣瞬间被竹风铃与淙淙流水声交织出的宁静天籁所取代。",
       "answer": "euphony",
       "accepted_forms": [
         "euphony"
@@ -12507,6 +12658,7 @@
     "cn_gloss": "嘶嘶作响的；带齿擦音的",
     "olevel_cloze": {
       "sentence": "A ____ rustle swept through the casuarina pines seconds before the first heavy monsoon drops struck the sand.",
+      "sentence_cn": "就在第一滴沉重的季风雨点砸向沙滩前的几秒钟，木麻黄树林间掠过一阵嘶嘶作响的沙沙声。",
       "answer": "sibilant",
       "accepted_forms": [
         "sibilant"
@@ -12588,6 +12740,7 @@
     "cn_gloss": "圆润悦耳的；如蜜般动听的",
     "olevel_cloze": {
       "sentence": "Even nervous parents visibly relaxed as the choir director's ____ voice guided the hall through the final lullaby.",
+      "sentence_cn": "当合唱团指挥圆润动听的嗓音引领全场唱完最后一首摇篮曲时，连原本紧绷的家长们也明显放松了下来。",
       "answer": "mellifluous",
       "accepted_forms": [
         "mellifluous"
@@ -12669,6 +12822,7 @@
     "cn_gloss": "华丽璀璨的；光彩照人的",
     "olevel_cloze": {
       "sentence": "On the eve of Deepavali, Little India stood ____ in garlands of marigolds and arches of shimmering amber bulbs.",
+      "sentence_cn": "屠妖节前夕，小印度张灯结彩，万寿菊花环与闪烁着琥珀色光芒的彩灯拱门交相辉映，绚丽璀璨。",
       "answer": "resplendent",
       "accepted_forms": [
         "resplendent"
@@ -12752,6 +12906,7 @@
     "cn_gloss": "奄奄一息的；濒临消亡的",
     "olevel_cloze": {
       "sentence": "A bold collective of young artisans breathed fresh footfall into a ____ stretch of shuttered second-floor trade workshops.",
+      "sentence_cn": "一群敢闯敢拼的年轻手艺人，为那片冷清衰败、大门紧闭的二楼传统作坊街区重新注入了人潮与生机。",
       "answer": "moribund",
       "accepted_forms": [
         "moribund"
@@ -12833,6 +12988,7 @@
     "cn_gloss": "岁月包浆；温润古泽",
     "olevel_cloze": {
       "sentence": "Generations of customers resting their elbows along the kopi-tiam marble counter had polished its edges to a warm ____.",
+      "sentence_cn": "几代食客常年把手肘倚靠在咖啡店的大理石柜台上，把柜台边缘摩挲出了一层温润的岁月包浆。",
       "answer": "patina",
       "accepted_forms": [
         "patina"
@@ -12916,6 +13072,7 @@
     "cn_gloss": "迷宫般的；错综复杂的",
     "olevel_cloze": {
       "sentence": "Tourists easily lost their bearings inside the ____ alleyways of the wholesale market where spice sacks towered overhead.",
+      "sentence_cn": "在香料麻袋堆积如山的批发市场里，游客极易在迷宫般错综复杂的巷弄中迷失方向。",
       "answer": "labyrinthine",
       "accepted_forms": [
         "labyrinthine"
@@ -12998,6 +13155,7 @@
     "cn_gloss": "过渡边缘的；阈限状态的",
     "olevel_cloze": {
       "sentence": "The weeks after O-Level papers ended felt strangely ____, suspended between secondary-school routine and an uncertain future.",
+      "sentence_cn": "O水准考试结束后的那几周给人一种奇异的过渡悬浮感，仿佛停留在中学日常与未知未来之间的阈限地带。",
       "answer": "liminal",
       "accepted_forms": [
         "liminal"
@@ -13079,6 +13237,7 @@
     "cn_gloss": "定格画面；生动一幕",
     "olevel_cloze": {
       "sentence": "Framed in the doorway, Grandmother kneading dough beside the glowing steamer formed an unforgettable ____ of quiet devotion.",
+      "sentence_cn": "框在门扉间的那一幕——祖母在热气腾腾的蒸笼旁揉着面团——定格成了一幅令人难忘的静谧温情画卷。",
       "answer": "tableau",
       "accepted_forms": [
         "tableau"
@@ -13160,6 +13319,7 @@
     "cn_gloss": "临危不乱；沉着冷静",
     "olevel_cloze": {
       "sentence": "When the auditorium projector died mid-presentation, Priya showed impressive ____ by pivoting effortlessly to an unscripted demonstration.",
+      "sentence_cn": "当礼堂投影仪在演讲中途突然黑屏时，普里娅展现出令人钦佩的沉着冷静，从容不迫地转为即兴现场演示。",
       "answer": "sangfroid",
       "accepted_forms": [
         "sangfroid"
@@ -13243,6 +13403,7 @@
     "cn_gloss": "泰然自若；心平气和",
     "olevel_cloze": {
       "sentence": "Having weathered three decades of erratic monsoon harvests, the elderly orchid grower met the storm damage with quiet ____.",
+      "sentence_cn": "历经三十年阴晴不定的季风收成后，这位年迈的兰花种植者以一份泰然自若的平静心态面对风暴造成的损毁。",
       "answer": "equanimity",
       "accepted_forms": [
         "equanimity"
@@ -13325,6 +13486,7 @@
     "cn_gloss": "镇定自若的；处变不惊的",
     "olevel_cloze": {
       "sentence": "Amid clattering woks and impatient lunch queues, the veteran noodle hawker remained ____, ladling broth with rhythmic grace.",
+      "sentence_cn": "在锅铲翻飞、午餐食客焦急排队的热闹喧嚣中，这位老师傅依然处变不惊，动作行云流水般从容地舀着高汤。",
       "answer": "imperturbable",
       "accepted_forms": [
         "imperturbable"
@@ -13408,6 +13570,7 @@
     "cn_gloss": "苦行清简的；克己禁欲的",
     "olevel_cloze": {
       "sentence": "Despite his international fame, the calligrapher lived an ____ routine in a whitewashed flat furnished only with pine benches.",
+      "sentence_cn": "尽管享誉国际，这位书法家却过着清简克己的生活，只住在一间粉刷雪白、仅摆着几条松木长凳的公寓里。",
       "answer": "ascetic",
       "accepted_forms": [
         "ascetic"
@@ -13488,6 +13651,7 @@
     "cn_gloss": "情绪多变的；敏捷善变的",
     "olevel_cloze": {
       "sentence": "Rehearsals stayed tense because our ____ drama coach could pivot from delighted laughter to icy silence in seconds.",
+      "sentence_cn": "排练室里的气氛始终紧绷，因为我们那位情绪多变的戏剧教练往往在几秒钟内就能从开怀大笑瞬间转为冷若冰霜的沉默。",
       "answer": "mercurial",
       "accepted_forms": [
         "mercurial"
@@ -13568,6 +13732,7 @@
     "cn_gloss": "阴郁冷峻的；深沉寡欢的",
     "olevel_cloze": {
       "sentence": "Beneath heavy eyebrows, the ____ antique watchmaker studied our cracked heirloom silently before nodding once.",
+      "sentence_cn": "那位神情阴郁冷峻的古董修表匠，在浓眉下默默端详着我们那块破裂的传家怀表，良久才轻轻点了一下头。",
       "answer": "saturnine",
       "accepted_forms": [
         "saturnine"
@@ -13649,6 +13814,7 @@
     "cn_gloss": "雕像般端庄挺拔的；仪态大方的",
     "olevel_cloze": {
       "sentence": "Even at eighty, my grandmother carried herself with ____ grace as she greeted wedding guests at the clan hall.",
+      "sentence_cn": "即便年逾八十，祖母在宗乡会馆迎候婚宴宾客时，依然举止端庄挺拔，气度雍容。",
       "answer": "statuesque",
       "accepted_forms": [
         "statuesque"
@@ -13730,6 +13896,7 @@
     "cn_gloss": "朝气蓬勃的；欢快洋溢的",
     "olevel_cloze": {
       "sentence": "Her ____ laughter instantly thawed the awkward silence among first-year prefects waiting outside the hall.",
+      "sentence_cn": "她欢快爽朗的笑声瞬间融化了礼堂外等候的初一学长们之间尴尬的沉默。",
       "answer": "effervescent",
       "accepted_forms": [
         "effervescent"
@@ -13814,6 +13981,7 @@
     "cn_gloss": "欢快融洽的；热情好客的",
     "olevel_cloze": {
       "sentence": "Beneath strings of warm lanterns, the block's Mid-Autumn potluck hummed with ____ chatter and clinking teacups.",
+      "sentence_cn": "在一串串暖色灯笼下，这座组屋区的中秋百家宴洋溢着欢快融洽的笑语声与茶杯轻碰声。",
       "answer": "convivial",
       "accepted_forms": [
         "convivial"
@@ -13896,6 +14064,7 @@
     "cn_gloss": "干瘪起皱的；饱经风霜的",
     "olevel_cloze": {
       "sentence": "With astonishing dexterity, the cobbler's ____ fingers stitched thick waxed thread neatly along the leather sole.",
+      "sentence_cn": "老鞋匠那双干瘪起皱的手却灵活得令人惊叹，沿着皮鞋底工工整整地缝上了粗实的蜡线。",
       "answer": "wizened",
       "accepted_forms": [
         "wizened"
@@ -13978,6 +14147,7 @@
     "cn_gloss": "洪亮浑厚的；声韵悠扬的",
     "olevel_cloze": {
       "sentence": "A ____ bronze bell tolled from the courtyard temple, its low vibration lingering long after dawn prayers ended.",
+      "sentence_cn": "院落古刹的青铜古钟响起浑厚悠扬的钟声，清晨诵经结束后，低沉的余韵仍在空气中久久缭绕。",
       "answer": "sonorous",
       "accepted_forms": [
         "sonorous"
@@ -14060,6 +14230,7 @@
     "cn_gloss": "健谈的；滔滔不绝的",
     "olevel_cloze": {
       "sentence": "Usually shy with strangers, Uncle Beng grew remarkably ____ the moment anyone asked about 1970s football leagues.",
+      "sentence_cn": "平时面对生人颇为腼腆的明叔，只要有人提起上世纪七十年代的足球联赛，立刻就变得兴致勃勃、滔滔不绝。",
       "answer": "loquacious",
       "accepted_forms": [
         "loquacious"
@@ -14142,6 +14313,7 @@
     "cn_gloss": "一丝不苟的；极其讲究的",
     "olevel_cloze": {
       "sentence": "A ____ craftsman, the luthier rejected three spruce planks over microscopic grain flaws invisible to anyone else.",
+      "sentence_cn": "作为一名极其讲究的匠人，这位制琴师因为旁人肉眼根本察觉不到的细微木纹瑕疵，接连退回了三块云杉木板。",
       "answer": "fastidious",
       "accepted_forms": [
         "fastidious"
@@ -14224,6 +14396,7 @@
     "cn_gloss": "谨守礼节的；拘谨周密的",
     "olevel_cloze": {
       "sentence": "With ____ courtesy, the veteran librarian rose from her desk each time an elderly visitor entered the reading room.",
+      "sentence_cn": "这位资深图书管理员待人彬彬有礼、周到严谨，每当有年长访客步入阅览室，她都会起身相迎。",
       "answer": "punctilious",
       "accepted_forms": [
         "punctilious"
@@ -14307,6 +14480,7 @@
     "cn_gloss": "不屈不挠的；百折不挠的",
     "olevel_cloze": {
       "sentence": "Even after losing his sight in midlife, the marathon guide inspired younger runners with his ____ resolve.",
+      "sentence_cn": "即便在中年双目失明之后，这位马拉松领跑员依然凭借百折不挠的坚毅决心鼓舞着年轻一代的跑者。",
       "answer": "indomitable",
       "accepted_forms": [
         "indomitable"
@@ -14390,6 +14564,7 @@
     "cn_gloss": "坚定忠实的；刚毅可靠的",
     "olevel_cloze": {
       "sentence": "During the leanest years of the community theatre, Madam Tan remained its most ____ volunteer, sewing costumes well past midnight.",
+      "sentence_cn": "在社区剧团最艰难拮据的岁月里，陈女士始终是剧团最忠实可靠的志愿者，常常缝制戏服直到午夜过后。",
       "answer": "stalwart",
       "accepted_forms": [
         "stalwart"
@@ -14472,6 +14647,7 @@
     "cn_gloss": "胆怯畏缩的；战战兢兢的",
     "olevel_cloze": {
       "sentence": "A ____ knock sounded at the staffroom door before the new transfer student peered anxiously around the frame.",
+      "sentence_cn": "教员室门外响起一声怯生生的敲门声，随后那名新转来的学生战战兢兢地从门框旁探头张望。",
       "answer": "timorous",
       "accepted_forms": [
         "timorous"
@@ -14553,6 +14729,7 @@
     "cn_gloss": "面如死灰的；瘦骨嶙峋的",
     "olevel_cloze": {
       "sentence": "Under the harsh fluorescent ward lamp, the shipwreck survivor looked painfully ____, his cheekbones sharp beneath grey skin.",
+      "sentence_cn": "在病房刺眼的日光灯照射下，那名海难幸存者瘦骨嶙峋、面如死灰，灰暗皮肤下的颧骨棱角分明，令人揪心。",
       "answer": "cadaverous",
       "accepted_forms": [
         "cadaverous"
@@ -14634,6 +14811,7 @@
     "cn_gloss": "淋得湿透狼狈的；邋遢凌乱的",
     "olevel_cloze": {
       "sentence": "Minutes after the sudden tropical cloudburst, a ____ stream of schoolchildren ducked beneath the coffeeshop awning.",
+      "sentence_cn": "突如其来的热带倾盆暴雨过后没几分钟，一群淋得浑身湿透、狼狈不堪的学生纷纷钻进咖啡店的遮雨棚下躲雨。",
       "answer": "bedraggled",
       "accepted_forms": [
         "bedraggled"
@@ -14714,6 +14892,7 @@
     "cn_gloss": "轻盈柔美的；修长敏捷的",
     "olevel_cloze": {
       "sentence": "With a ____ leap across the sunlit rehearsal studio, the young dancer landed without a sound.",
+      "sentence_cn": "随着一个轻盈优美的跳跃掠过阳光洒满的排练室，年轻的舞者悄无声息地稳稳落地。",
       "answer": "lissome",
       "accepted_forms": [
         "lissome"
@@ -14796,6 +14975,7 @@
     "cn_gloss": "蜿蜒柔美的；曲折流畅的",
     "olevel_cloze": {
       "sentence": "From the hilltop observation deck, the river traced a ____ silver ribbon through the darkened valley below.",
+      "sentence_cn": "从山顶观景台俯瞰，那条河流宛如一条蜿蜒柔美的银色丝带，穿梭于下方昏暗的山谷之间。",
       "answer": "sinuous",
       "accepted_forms": [
         "sinuous"
@@ -14880,6 +15060,7 @@
     "cn_gloss": "睿智敏锐的；富有远见的",
     "olevel_cloze": {
       "sentence": "Rather than lecturing me immediately, my ____ form teacher asked two quiet questions that let me spot my own blind spot.",
+      "sentence_cn": "我那位睿智通透的班主任没有立刻对我一番说教，而是平静地提了两个问题，让我自己看清了思维盲区。",
       "answer": "sagacious",
       "accepted_forms": [
         "sagacious"
@@ -14963,6 +15144,7 @@
     "cn_gloss": "缭绕；环绕笼罩",
     "olevel_cloze": {
       "sentence": "Ribbons of sandalwood smoke began to ____ the carved temple eaves as evening devotees lit their joss sticks.",
+      "sentence_cn": "随着傍晚的信众点燃清香，一缕缕檀香青烟开始缭绕在寺庙精雕细琢的飞檐之间。",
       "answer": "wreathe",
       "accepted_forms": [
         "wreathe"
@@ -15043,6 +15225,7 @@
     "cn_gloss": "猛冲失控；倾斜疾驰",
     "olevel_cloze": {
       "sentence": "Its brakes slick from the downpour, the overloaded delivery trolley began to ____ down the concrete ramp towards the alley.",
+      "sentence_cn": "由于暴雨导致刹车打滑，那辆超载的送货手推车失控倾斜，沿混凝土斜坡向小巷猛冲下去。",
       "answer": "careen",
       "accepted_forms": [
         "careen"
@@ -15123,6 +15306,7 @@
     "cn_gloss": "弹跳反弹；在墙间回荡",
     "olevel_cloze": {
       "sentence": "Laughter and the sharp crack of badminton smashes continued to ____ off the high corrugated roof of the community hall.",
+      "sentence_cn": "欢笑声与羽毛球扣杀的清脆击球声在社区礼堂高耸的波纹铁皮屋顶间不断回荡。",
       "answer": "ricochet",
       "accepted_forms": [
         "ricochet"
@@ -15205,6 +15389,7 @@
     "cn_gloss": "弥漫；渐渐染遍（光色/情感）",
     "olevel_cloze": {
       "sentence": "A soft apricot glow began to ____ the eastern clouds as early joggers gathered beside the reservoir bridge.",
+      "sentence_cn": "当晨跑者们聚集在蓄水池桥畔时，一抹柔和的杏色霞光开始渐渐染遍东方的云层。",
       "answer": "suffuse",
       "accepted_forms": [
         "suffuse"
@@ -15286,6 +15471,7 @@
     "cn_gloss": "闪烁生辉；才思熠熠",
     "olevel_cloze": {
       "sentence": "Across the harbour channel, moonlight made the restless ripples ____ like thousands of scattered silver coins.",
+      "sentence_cn": "在海港水道上，月光映照着微漾不止的水波，宛如万千枚散落水面的银币般闪烁生辉。",
       "answer": "scintillate",
       "accepted_forms": [
         "scintillate"
@@ -15367,6 +15553,7 @@
     "cn_gloss": "假笑；矫揉造作地陪笑",
     "olevel_cloze": {
       "sentence": "Instead of answering the inspector's blunt question honestly, the nervous manager could only ____ and adjust his tie.",
+      "sentence_cn": "面对稽查员直截了当的提问，紧张的经理非但没有如实作答，反而只能陪着干笑、手足无措地整理领带。",
       "answer": "simper",
       "accepted_forms": [
         "simper"
@@ -15448,6 +15635,7 @@
     "cn_gloss": "反复沉思；细细回味",
     "olevel_cloze": {
       "sentence": "Sitting alone at the void-deck table after the argument, Wei Jie began to ____ over how hastily he had judged his brother.",
+      "sentence_cn": "争吵过后独自坐在组屋底层石桌旁，伟杰开始反复回想自己刚才对弟弟下的判断究竟有多么草率。",
       "answer": "ruminate",
       "accepted_forms": [
         "ruminate"
@@ -15529,6 +15717,7 @@
     "cn_gloss": "再三央求；缠着请求",
     "olevel_cloze": {
       "sentence": "Street touts outside the ferry terminal continued to ____ tired travellers with laminated tour brochures.",
+      "sentence_cn": "渡轮码头外的街头拉客人员依然拿着过塑旅游宣传册，死缠烂打地向疲惫的旅客兜售行程。",
       "answer": "importune",
       "accepted_forms": [
         "importune"
@@ -15611,6 +15800,7 @@
     "cn_gloss": "严词抗议；恳切劝阻",
     "olevel_cloze": {
       "sentence": "Seeing the cyclist weaving recklessly through pedestrians, a passer-by stepped forward to ____ with him.",
+      "sentence_cn": "看到那名骑车人在人群中鲁莽穿梭，一位路人挺身而出，严词劝阻他的危险行为。",
       "answer": "remonstrate",
       "accepted_forms": [
         "remonstrate"
@@ -15691,6 +15881,7 @@
     "cn_gloss": "自言自语；独白倾诉",
     "olevel_cloze": {
       "sentence": "Pacing beside the chemistry bench before the practical exam, Marcus began to ____ quietly about titration formulas.",
+      "sentence_cn": "实验考试开始前，马库斯在化学实验台旁来回踱步，轻声地自言自语念叨着滴定公式。",
       "answer": "soliloquise",
       "accepted_forms": [
         "soliloquise"
@@ -15770,6 +15961,7 @@
     "cn_gloss": "骤然失色；吓得脸色惨白",
     "olevel_cloze": {
       "sentence": "Hui Ling felt her cheeks ____ the instant she noticed the sealed envelope bore the discipline master's stamp.",
+      "sentence_cn": "当慧玲一眼看到密封信封上印着训导主任的印章时，她顿时感到脸颊刷地一下失去了血色。",
       "answer": "blanch",
       "accepted_forms": [
         "blanch"
@@ -15851,6 +16043,7 @@
     "cn_gloss": "安顿藏身；舒适地蜷坐",
     "olevel_cloze": {
       "sentence": "Rain drumming on the glass, I hurried to ____ myself in the library's corner armchair with a dog-eared novel.",
+      "sentence_cn": "雨点噼啪敲打着玻璃窗，我捧着一本翻得卷边的小说，连忙把自己舒舒服服地安顿在图书馆角落的扶手椅里。",
       "answer": "ensconce",
       "accepted_forms": [
         "ensconce"
@@ -15931,6 +16124,7 @@
     "cn_gloss": "遐想；出神的白日梦",
     "olevel_cloze": {
       "sentence": "The metallic chime of the approaching MRT train snapped Daniel abruptly out of his ____.",
+      "sentence_cn": "进站地铁列车的金属提示音骤然将丹尼尔从出神的遐想中拉回现实。",
       "answer": "reverie",
       "accepted_forms": [
         "reverie"
@@ -16014,6 +16208,7 @@
     "cn_gloss": "情感宣泄；心灵净化释放",
     "olevel_cloze": {
       "sentence": "Pouring months of unspoken grief into her final violin solo brought Mei a quiet, tearful ____.",
+      "sentence_cn": "将数月来深埋心底的哀痛倾注于最后一段小提琴独奏中，让阿梅在泪水中获得了一场静谧的心灵释放。",
       "answer": "catharsis",
       "accepted_forms": [
         "catharsis"
@@ -16094,6 +16289,7 @@
     "cn_gloss": "结局收尾；真相大白处",
     "olevel_cloze": {
       "sentence": "During the story's understated ____, the estranged sisters folded paper cranes together without needing to revisit old blame.",
+      "sentence_cn": "在故事克制内敛的尾声中，这对曾疏远多年的姐妹默契地一同折起纸鹤，无需再重提旧日怨怼。",
       "answer": "denouement",
       "accepted_forms": [
         "denouement"
@@ -16175,6 +16371,7 @@
     "cn_gloss": "逼真感；栩栩如生的真实感",
     "olevel_cloze": {
       "sentence": "Tiny observations—the hum of ceiling fans and the smell of Pandan cake—lent the historical novel remarkable ____.",
+      "sentence_cn": "细微入神的观察——吊扇的嗡嗡声与班兰蛋糕的香气——赋予了这部历史小说令人惊叹的真实质感。",
       "answer": "verisimilitude",
       "accepted_forms": [
         "verisimilitude"
@@ -16256,6 +16453,7 @@
     "cn_gloss": "明暗对照；光影交错",
     "olevel_cloze": {
       "sentence": "Streetlamps filtering through the shophouse shutters painted the narrow corridor in dramatic ____.",
+      "sentence_cn": "透过店屋百叶窗洒入的路灯光影，将狭窄的走廊勾勒出极具戏剧性的明暗对照。",
       "answer": "chiaroscuro",
       "accepted_forms": [
         "chiaroscuro"
@@ -16336,6 +16534,7 @@
     "cn_gloss": "鬼祟悄悄地；暗中悄然地",
     "olevel_cloze": {
       "sentence": "During the solemn assembly, Arun ____ slid a folded handkerchief across the bench to his tearful classmate.",
+      "sentence_cn": "在庄严肃穆的集会期间，阿伦悄悄把一块叠好的手帕从长凳推向身旁泪眼婆娑的同学。",
       "answer": "surreptitiously",
       "accepted_forms": [
         "surreptitiously"
@@ -16418,6 +16617,7 @@
     "cn_gloss": "怯生生地；拘谨迟疑地",
     "olevel_cloze": {
       "sentence": "Raising her hand only halfway, Nadia ____ suggested a quieter ending that ultimately transformed the class play.",
+      "sentence_cn": "纳迪娅仅把手举到一半，略带羞怯地提议改用更克制沉静的结局，而这个建议最终彻底升华了整场班级戏剧。",
       "answer": "diffidently",
       "accepted_forms": [
         "diffidently"
@@ -16503,6 +16703,7 @@
     "cn_gloss": "尖刻的；辛辣讽刺的",
     "olevel_cloze": {
       "sentence": "The theatre critic wrote an ____ review that dismantled the play's clumsy dialogue line by line.",
+      "sentence_cn": "这位剧评人撰写了一篇辛辣尖刻的剧评，逐字逐句剖析驳斥了该剧生硬笨拙的对白。",
       "answer": "acerbic",
       "accepted_forms": [
         "acerbic"
@@ -16588,6 +16789,7 @@
     "cn_gloss": "激烈的；充满怨恨的",
     "olevel_cloze": {
       "sentence": "What began as a polite consultation over estate parking soon descended into an ____ town-hall dispute.",
+      "sentence_cn": "一场原本针对屋苑停车问题的礼貌协商，很快便演变成了一场充满火药味、彼此怨怼的市政厅争执。",
       "answer": "acrimonious",
       "accepted_forms": [
         "acrimonious"
@@ -16671,6 +16873,7 @@
     "cn_gloss": "强烈反感；厌恶",
     "olevel_cloze": {
       "sentence": "Despite decades of urban renewal, some heritage advocates still feel a deep ____ towards sterile glass malls.",
+      "sentence_cn": "尽管历经数十年的城市更新，部分遗产保护倡导者仍对冷冰冰的玻璃幕墙购物中心怀有深深的反感。",
       "answer": "antipathy",
       "accepted_forms": [
         "antipathy"
@@ -16754,6 +16957,7 @@
     "cn_gloss": "沉着自信；泰然自若",
     "olevel_cloze": {
       "sentence": "Even when the microphone failed mid-speech, the student council president handled the interruption with remarkable ____.",
+      "sentence_cn": "即便麦克风在演讲中途突然失灵，学生会主席依然泰然自若，沉着自信地化解了这场意外中断。",
       "answer": "aplomb",
       "accepted_forms": [
         "aplomb"
@@ -16837,6 +17041,7 @@
     "cn_gloss": "勃然大怒的；气急败坏的",
     "olevel_cloze": {
       "sentence": "The coach grew ____ with rage when he discovered that two senior players had forged their attendance slips.",
+      "sentence_cn": "当教练发现两名高年级主力队员竟伪造了考勤单时，顿时气急败坏、勃然大怒。",
       "answer": "apoplectic",
       "accepted_forms": [
         "apoplectic"
@@ -16921,6 +17126,7 @@
     "cn_gloss": "陷入困境的；四面楚歌的",
     "olevel_cloze": {
       "sentence": "The ____ public transport operator faced fresh commuter complaints after three consecutive morning signal faults.",
+      "sentence_cn": "在连续三个早晨发生信号故障后，这家四面楚歌的公共交通运营商又迎来了新一轮通勤者投诉。",
       "answer": "beleaguered",
       "accepted_forms": [
         "beleaguered"
@@ -17005,6 +17211,7 @@
     "cn_gloss": "好斗的；好战挑衅的",
     "olevel_cloze": {
       "sentence": "Online comment threads often amplify ____ rhetoric while drowning out nuanced, constructive dialogue.",
+      "sentence_cn": "网络评论区常常放大好斗挑衅的言辞，却淹没了细腻理性、富有建设性的对话。",
       "answer": "bellicose",
       "accepted_forms": [
         "bellicose"
@@ -17089,6 +17296,7 @@
     "cn_gloss": "唐突生硬的；冷淡简短的",
     "olevel_cloze": {
       "sentence": "The overworked clinic receptionist gave a ____ nod and gestured towards the queue without looking up.",
+      "sentence_cn": "疲惫不堪的诊所前台接待员头也没抬，只是生硬地点了点头，挥手示意他去排队。",
       "answer": "brusque",
       "accepted_forms": [
         "brusque"
@@ -17174,6 +17382,7 @@
     "cn_gloss": "反复无常的；任性多变的",
     "olevel_cloze": {
       "sentence": "Small independent creators struggle to plan ahead under the ____ algorithms of short-video platforms.",
+      "sentence_cn": "在短视频平台反复无常的算法机制下，小型独立创作者很难做出长远规划。",
       "answer": "capricious",
       "accepted_forms": [
         "capricious"
@@ -17257,6 +17466,7 @@
     "cn_gloss": "懊恼的；羞愧难堪的",
     "olevel_cloze": {
       "sentence": "The veteran debater looked visibly ____ when a junior opponent exposed the flaw in his central statistic.",
+      "sentence_cn": "当一名低年级对手当场揭穿他核心统计数据中的漏洞时，这位资深辩手脸上明显露出了懊恼难堪的神色。",
       "answer": "chagrined",
       "accepted_forms": [
         "chagrined"
@@ -17340,6 +17550,7 @@
     "cn_gloss": "粗鲁无礼的；小气乖戾的",
     "olevel_cloze": {
       "sentence": "After the volunteers spent all weekend repainting the mural, it would have seemed ____ to nitpick minor smudges.",
+      "sentence_cn": "志愿者们花了整整一个周末重绘这幅壁画，若此时再对些许微小污迹吹毛求疵，未免显得小气失礼。",
       "answer": "churlish",
       "accepted_forms": [
         "churlish"
@@ -17425,6 +17636,7 @@
     "cn_gloss": "说教的；教诲式的",
     "olevel_cloze": {
       "sentence": "Young readers disengaged from the novel's final chapter because its tone turned heavy-handedly ____.",
+      "sentence_cn": "年轻读者对这部小说的最后一章失去了兴味，因为行文基调突然变得生硬说教起来。",
       "answer": "didactic",
       "accepted_forms": [
         "didactic"
@@ -17508,6 +17720,7 @@
     "cn_gloss": "怯懦拘谨；缺乏自信",
     "olevel_cloze": {
       "sentence": "Despite her thorough research, Mei Ling's ____ initially kept her from challenging the flawed proposal.",
+      "sentence_cn": "尽管美玲做了扎实详尽的研究，但起初的怯懦拘谨却让她迟迟不敢质疑那份漏洞百出的提案。",
       "answer": "diffidence",
       "accepted_forms": [
         "diffidence"
@@ -17590,6 +17803,7 @@
     "cn_gloss": "悲伤忧郁的；凄凉的",
     "olevel_cloze": {
       "sentence": "A ____ violin melody drifted across the empty courtyard as the last demolition notices were pasted up.",
+      "sentence_cn": "随着最后几张拆除通知贴上墙面，一阵凄凉哀婉的小提琴旋律飘过空荡荡的院落。",
       "answer": "doleful",
       "accepted_forms": [
         "doleful"
@@ -17673,6 +17887,7 @@
     "cn_gloss": "热情洋溢的；溢于言表的",
     "olevel_cloze": {
       "sentence": "Her ____ praise for the sponsor sounded slightly rehearsed compared with her quiet, sincere thanks to the crew.",
+      "sentence_cn": "与她对幕后团队平静而真挚的道谢相比，她对赞助商那番热情洋溢的赞美听起来略显刻意排练。",
       "answer": "effusive",
       "accepted_forms": [
         "effusive"
@@ -17757,6 +17972,7 @@
     "cn_gloss": "挽歌般的；哀婉怀旧的",
     "olevel_cloze": {
       "sentence": "The essayist adopts an ____ tone as she recalls the vanished kampong lanes of her grandmother's childhood.",
+      "sentence_cn": "这位散文家以哀婉怀旧的笔调，追忆祖母童年时期那些早已消逝的甘榜巷弄。",
       "answer": "elegiac",
       "accepted_forms": [
         "elegiac"
@@ -17841,6 +18057,7 @@
     "cn_gloss": "良心不安；愧疚顾忌",
     "olevel_cloze": {
       "sentence": "Predatory scam syndicates show zero ____ in draining lifelong savings from unsuspecting elderly victims.",
+      "sentence_cn": "掠夺性的诈骗团伙榨干毫无防备的老年受害者毕生积蓄时，丝毫没有任何良心愧疚。",
       "answer": "compunction",
       "accepted_forms": [
         "compunction"
@@ -17926,6 +18143,7 @@
     "cn_gloss": "轻浮诙谐的；不合时宜开玩笑的",
     "olevel_cloze": {
       "sentence": "His ____ suggestion that students solve exam stress by outlawing homework drew weary glares from the panel.",
+      "sentence_cn": "他轻佻地提议“立法禁止作业即可解决考试压力”，引来评审团一阵疲惫的冷眼。",
       "answer": "facetious",
       "accepted_forms": [
         "facetious"
@@ -18010,6 +18228,7 @@
     "cn_gloss": "吹毛求疵的；好挑刺的",
     "olevel_cloze": {
       "sentence": "Rather than engaging with the proposal's core evidence, the ____ panellist quibbled over font sizes.",
+      "sentence_cn": "那位吹毛求疵的评审员非但没有探讨提案的核心论据，反而在字体大小上挑三拣四。",
       "answer": "captious",
       "accepted_forms": [
         "captious"
@@ -18094,6 +18313,7 @@
     "cn_gloss": "狂妄自大；傲慢自负",
     "olevel_cloze": {
       "sentence": "Dismissing climate warnings as alarmist reflects human ____—the delusion that technology can outwit every natural limit.",
+      "sentence_cn": "将气候预警斥为危言耸听，正折射出人类的狂妄自大——妄以为科技能够凌驾于一切自然界限之上。",
       "answer": "hubris",
       "accepted_forms": [
         "hubris"
@@ -18178,6 +18398,7 @@
     "cn_gloss": "反传统的；破旧立新的",
     "olevel_cloze": {
       "sentence": "Her ____ documentary challenged the comfortable myth that exam grades alone define a student's worth.",
+      "sentence_cn": "她那部反传统的纪录片打破了“唯考试分数论学生价值”的安逸迷思。",
       "answer": "iconoclastic",
       "accepted_forms": [
         "iconoclastic"
@@ -18261,6 +18482,7 @@
     "cn_gloss": "盛气凌人的；专横傲慢的",
     "olevel_cloze": {
       "sentence": "With an ____ wave of his hand, the senior director cut off the intern's explanation mid-sentence.",
+      "sentence_cn": "这位高级总监盛气凌人地一挥手，话未说完便粗暴打断了实习生的解释。",
       "answer": "imperious",
       "accepted_forms": [
         "imperious"
@@ -18344,6 +18566,7 @@
     "cn_gloss": "高深莫测的；难以捉摸的",
     "olevel_cloze": {
       "sentence": "Throughout the tense disciplinary hearing, the principal's expression remained utterly ____.",
+      "sentence_cn": "在整场气氛紧绷的纪律听证会上，校长的神情始终高深莫测，令人完全看不出喜怒。",
       "answer": "inscrutable",
       "accepted_forms": [
         "inscrutable"
@@ -18426,6 +18649,7 @@
     "cn_gloss": "漫不经心的；无忧无虑的",
     "olevel_cloze": {
       "sentence": "While his classmates nervously revised notes outside the exam hall, Arif strolled in with an ____ grin.",
+      "sentence_cn": "当同学们在考场外紧张地翻看笔记复习时，阿里夫却挂着一脸漫不经心的笑容踱步走了进来。",
       "answer": "insouciant",
       "accepted_forms": [
         "insouciant"
@@ -18508,6 +18732,7 @@
     "cn_gloss": "言简意赅的；惜字如金的",
     "olevel_cloze": {
       "sentence": "Asked whether the gruelling five-hour climb had been worth the view, the veteran guide offered a ____ \"Always.\"",
+      "sentence_cn": "当被问及那场耗时五小时、筋疲力尽的攀登是否值得眼前的风景时，老向导言简意赅地答道：“向来如此。”",
       "answer": "laconic",
       "accepted_forms": [
         "laconic"
@@ -18590,6 +18815,7 @@
     "cn_gloss": "慵懒倦怠的；无精打采的",
     "olevel_cloze": {
       "sentence": "In the humid afternoon heat, ceiling fans turned in ____ circles above the half-empty coffee shop.",
+      "sentence_cn": "在闷热潮湿的午后酷暑里，半空荡的咖啡店上方吊扇正慵懒无力地缓缓旋转。",
       "answer": "languid",
       "accepted_forms": [
         "languid"
@@ -18671,6 +18897,7 @@
     "cn_gloss": "过度悲哀的；阴郁凄凉的",
     "olevel_cloze": {
       "sentence": "His ____ monologue about losing a single house-points match made even the sympathetic captain stifle a smile.",
+      "sentence_cn": "他为输掉一场小小的学院积分赛而发表的哀怨独白，连向来富有同情心的队长都忍不住暗自憋笑。",
       "answer": "lugubrious",
       "accepted_forms": [
         "lugubrious"
@@ -18754,6 +18981,7 @@
     "cn_gloss": "易怒暴躁的；一点就着的",
     "olevel_cloze": {
       "sentence": "Even seasoned stagehands tiptoed around the ____ conductor whenever the brass section missed a cue.",
+      "sentence_cn": "每当铜管乐部漏拍出错时，就连经验老到的舞台工作人员也得在那位暴躁易怒的指挥面前踮脚小心行事。",
       "answer": "irascible",
       "accepted_forms": [
         "irascible"
@@ -18837,6 +19065,7 @@
     "cn_gloss": "厌世的；愤世嫉俗的",
     "olevel_cloze": {
       "sentence": "Years of betrayal hardened the reclusive writer into a ____ observer who dismissed every act of charity as vanity.",
+      "sentence_cn": "多年遭人背叛的经历，使这位隐居作家变得冷酷厌世，将世间一切善举都视作虚荣作秀。",
       "answer": "misanthropic",
       "accepted_forms": [
         "misanthropic"
@@ -18920,6 +19149,7 @@
     "cn_gloss": "辛辣尖锐的；讽刺挖苦的",
     "olevel_cloze": {
       "sentence": "The editorial cartoonist used ____ humour to expose how \"green\" slogans masked rising corporate emissions.",
+      "sentence_cn": "这位时政漫画家用辛辣尖锐的幽默，揭露了企业如何借“绿色”口号掩盖不断攀升的碳排放。",
       "answer": "mordant",
       "accepted_forms": [
         "mordant"
@@ -19002,6 +19232,7 @@
     "cn_gloss": "郁郁寡欢的；阴沉乖戾的",
     "olevel_cloze": {
       "sentence": "After losing his scholarship interview, Darren sat in ____ silence at the back of the bus all the way home.",
+      "sentence_cn": "在奖学金面试落选后，达伦一路郁郁寡欢地坐在巴士后排，沉默不语地回到家。",
       "answer": "morose",
       "accepted_forms": [
         "morose"
@@ -19084,6 +19315,7 @@
     "cn_gloss": "不知所措的；茫然失措的",
     "olevel_cloze": {
       "sentence": "The interviewer was momentarily ____ when the candidate answered a trick question with disarming candour.",
+      "sentence_cn": "当求职者以坦诚直率的态度正面回应一道刁钻提问时，面试官一时间竟有些措手不及。",
       "answer": "nonplussed",
       "accepted_forms": [
         "nonplussed"
@@ -19168,6 +19400,7 @@
     "cn_gloss": "顽固不化的；执迷不悟的",
     "olevel_cloze": {
       "sentence": "Despite overwhelming flood data, the developer remained ____ in refusing to fund drainage upgrades.",
+      "sentence_cn": "面对铁证如山的洪涝监测数据，该开发商依然顽固不化，拒不出资升级排水系统。",
       "answer": "obdurate",
       "accepted_forms": [
         "obdurate"
@@ -19251,6 +19484,7 @@
     "cn_gloss": "谄媚奉承的；卑躬屈膝的",
     "olevel_cloze": {
       "sentence": "The manager grew weary of ____ assistants who applauded every half-baked idea instead of giving honest feedback.",
+      "sentence_cn": "经理早已厌倦了那些只会阿谀奉承、对任何不成熟的构想都拍手叫好的助手，他真正需要的是坦诚的反馈。",
       "answer": "obsequious",
       "accepted_forms": [
         "obsequious"
@@ -19334,6 +19568,7 @@
     "cn_gloss": "公愤谴责；耻辱骂名",
     "olevel_cloze": {
       "sentence": "The firm's quiet data-scraping scheme drew fierce public ____ once whistle-blowers leaked the internal memos.",
+      "sentence_cn": "吹哨人泄露内部备忘录后，该企业暗中抓取数据的行径立刻遭到了公众的严厉谴责。",
       "answer": "opprobrium",
       "accepted_forms": [
         "opprobrium"
@@ -19419,6 +19654,7 @@
     "cn_gloss": "迂腐刻板的；咬文嚼字的",
     "olevel_cloze": {
       "sentence": "Focusing on a single misplaced comma while ignoring the essay's compelling argument struck the pupils as ____.",
+      "sentence_cn": "揪住一个放错位置的逗号不放，却对文章极具说服力的核心论证视而不见，这让学生们觉得太过迂腐咬文嚼字。",
       "answer": "pedantic",
       "accepted_forms": [
         "pedantic"
@@ -19502,6 +19738,7 @@
     "cn_gloss": "任性发脾气的；孩子气愠怒的",
     "olevel_cloze": {
       "sentence": "Rather than accepting the referee's ruling gracefully, the striker threw a ____ tantrum and kicked the water bottle.",
+      "sentence_cn": "这名前锋非但没有大度接受裁判的判罚，反而像个任性的孩子般大发脾气，一脚踢飞了水瓶。",
       "answer": "petulant",
       "accepted_forms": [
         "petulant"
@@ -19584,6 +19821,7 @@
     "cn_gloss": "冷静淡定的；泰然不惊的",
     "olevel_cloze": {
       "sentence": "While panic rippled across the trading floor, the ____ veteran analyst calmly reviewed her risk charts.",
+      "sentence_cn": "当恐慌情绪在交易大厅蔓延开来时，这位沉稳淡定的资深分析师依然冷静地审阅着手中的风险图表。",
       "answer": "phlegmatic",
       "accepted_forms": [
         "phlegmatic"
@@ -19667,6 +19905,7 @@
     "cn_gloss": "爱发牢骚的；怨天尤人的",
     "olevel_cloze": {
       "sentence": "A ____ voice from the back row interrupted the briefing every few minutes with trivial grievances.",
+      "sentence_cn": "后排隔几分钟就响起一个爱发牢骚的声音，总拿些鸡毛蒜皮的琐事打断简报会。",
       "answer": "querulous",
       "accepted_forms": [
         "querulous"
@@ -19749,6 +19988,7 @@
     "cn_gloss": "过度感伤的；自怜矫情的",
     "olevel_cloze": {
       "sentence": "The director trimmed the final violin cue so the farewell scene felt genuinely moving rather than ____.",
+      "sentence_cn": "导演删减了最后一段小提琴配乐，使这场告别戏显得真挚感人，而非流于廉价煽情。",
       "answer": "maudlin",
       "accepted_forms": [
         "maudlin"
@@ -19832,6 +20072,7 @@
     "cn_gloss": "欣喜若狂的；热烈欢呼的",
     "olevel_cloze": {
       "sentence": "The youth symphony orchestra was greeted with ____ applause after its triumphant Esplanade debut.",
+      "sentence_cn": "青年交响乐团在滨海艺术中心圆满完成首演后，赢得了全场如雷般热烈的欢呼与掌声。",
       "answer": "rapturous",
       "accepted_forms": [
         "rapturous"
@@ -19915,6 +20156,7 @@
     "cn_gloss": "桀骜不驯的；顽固抗拒的",
     "olevel_cloze": {
       "sentence": "Stricter penalties were introduced to compel ____ polluters who repeatedly ignored voluntary emission guidelines.",
+      "sentence_cn": "当局出台了更为严厉的处罚措施，以迫使那些屡次无视自愿减排指引的顽固排污企业就范。",
       "answer": "recalcitrant",
       "accepted_forms": [
         "recalcitrant"
@@ -19999,6 +20241,7 @@
     "cn_gloss": "假装虔诚的；道貌岸然的",
     "olevel_cloze": {
       "sentence": "Viewers saw through the influencer's ____ lecture on thrift once footage surfaced of his luxury shopping spree.",
+      "sentence_cn": "一旦他大肆挥霍奢侈品的视频曝光，观众立刻看穿了这位网红此前那番大谈节俭的道貌岸然说教。",
       "answer": "sanctimonious",
       "accepted_forms": [
         "sanctimonious"
@@ -20083,6 +20326,7 @@
     "cn_gloss": "乐观自信的；泰然乐观的",
     "olevel_cloze": {
       "sentence": "Despite supply-chain jitters, local urban farmers remain ____ about the long-term prospects for rooftop agriculture.",
+      "sentence_cn": "尽管供应链存在波动担忧，本地城市农夫对屋顶农业的长期发展前景依然保持乐观。",
       "answer": "sanguine",
       "accepted_forms": [
         "sanguine"
@@ -20165,6 +20409,7 @@
     "cn_gloss": "好说教的；故作高深的",
     "olevel_cloze": {
       "sentence": "His ____ remarks—\"Time heals all wounds, my boy\"—offered cold comfort to a grieving friend.",
+      "sentence_cn": "他那句故作高深的说教——“时间会抚平一切伤痛，孩子”——对一位正沉浸在悲痛中的朋友而言不过是隔靴搔痒。",
       "answer": "sententious",
       "accepted_forms": [
         "sententious"
@@ -20248,6 +20493,7 @@
     "cn_gloss": "目中无人的；高傲轻蔑的",
     "olevel_cloze": {
       "sentence": "The gallery curator cast a ____ glance at the teenager's sketchbook before dismissing it without comment.",
+      "sentence_cn": "画廊策展人居高临下地斜睨了一眼这名少年的速写本，随即一言不发地将其退回。",
       "answer": "supercilious",
       "accepted_forms": [
         "supercilious"
@@ -20332,6 +20578,7 @@
     "cn_gloss": "阿谀奉承的；拍马屁的",
     "olevel_cloze": {
       "sentence": "Surrounded by ____ advisers, the founder never heard an honest warning until the start-up collapsed.",
+      "sentence_cn": "身处阿谀奉承的幕僚包围之中，这位创始人直到初创公司倒闭时，也从未听过一句逆耳忠言。",
       "answer": "sycophantic",
       "accepted_forms": [
         "sycophantic"
@@ -20417,6 +20664,7 @@
     "cn_gloss": "一针见血的；尖锐透彻的",
     "olevel_cloze": {
       "sentence": "The columnist's ____ analysis exposed how headline statistics concealed widening regional inequalities.",
+      "sentence_cn": "这位专栏作家一针见血的分析揭露了表面亮眼的统计数据如何掩盖了不断扩大的区域不平等。",
       "answer": "trenchant",
       "accepted_forms": [
         "trenchant"
@@ -20499,6 +20747,7 @@
     "cn_gloss": "凶悍好斗的；挑衅好争的",
     "olevel_cloze": {
       "sentence": "When asked to lower his music on the late-night train, the commuter responded with a ____ glare.",
+      "sentence_cn": "当有人请他在深夜地铁上调低音乐音量时，那名乘客报以一道充满挑衅意味的凶狠目光。",
       "answer": "truculent",
       "accepted_forms": [
         "truculent"
@@ -20584,6 +20833,7 @@
     "cn_gloss": "恶毒刻薄的；充满毒液般攻击的",
     "olevel_cloze": {
       "sentence": "Anonymous accounts unleashed a ____ campaign of personal insults that forced the volunteer organiser offline.",
+      "sentence_cn": "匿名账号掀起了恶毒刻薄的人身攻击浪潮，迫使那位志愿组织者不得不注销退网。",
       "answer": "vitriolic",
       "accepted_forms": [
         "vitriolic"
@@ -20668,6 +20918,7 @@
     "cn_gloss": "远不如前的缩影；往日的微弱影子",
     "olevel_cloze": {
       "sentence": "After three years of drought and encroachment, the shrunken wetland was merely ____ its former ecological glory.",
+      "sentence_cn": "历经三年干旱与人为蚕食，这片萎缩的湿地已远不如昔日生态繁盛之景，只余当年的一抹微弱残影。",
       "answer": "a pale shadow of",
       "accepted_forms": [
         "a pale shadow of"
@@ -20750,6 +21001,7 @@
     "cn_gloss": "代价惨重的胜利；得不偿失的胜利",
     "olevel_cloze": {
       "sentence": "Winning the price war by laying off seasoned engineers proved ____ when product reliability later collapsed.",
+      "sentence_cn": "通过裁撤资深工程师来打赢价格战，结果后来产品可靠性全面崩盘，事实证明这不过是一场得不偿失的惨胜。",
       "answer": "a Pyrrhic victory",
       "accepted_forms": [
         "a Pyrrhic victory",
@@ -20833,6 +21085,7 @@
     "cn_gloss": "对……的严厉控诉；鲜明罪证",
     "olevel_cloze": {
       "sentence": "Rising youth burnout rates serve as ____ an exam culture that equates self-worth solely with test scores.",
+      "sentence_cn": "不断攀升的青少年倦怠率，正是对那种将自我价值完全等同于考分的应试文化的严厉控诉。",
       "answer": "a stark indictment of",
       "accepted_forms": [
         "a stark indictment of"
@@ -20913,6 +21166,7 @@
     "cn_gloss": "对正义的亵渎；司法闹剧",
     "olevel_cloze": {
       "sentence": "Community advocates called it ____ when the negligent contractor escaped with a token fine after the collapse.",
+      "sentence_cn": "坍塌事故发生后，失职承包商仅凭一笔象征性罚款便脱身，社区倡议者痛斥这简直是对正义的公然亵渎。",
       "answer": "a travesty of justice",
       "accepted_forms": [
         "a travesty of justice"
@@ -20995,6 +21249,7 @@
     "cn_gloss": "零和博弈；你输我赢的竞争",
     "olevel_cloze": {
       "sentence": "Educators warn that treating class rankings as ____ discourages peer mentoring and collaborative learning.",
+      "sentence_cn": "教育工作者警告说，将班级排名视作你输我赢的零和博弈，会打击同学间互助辅导与协作学习的风气。",
       "answer": "a zero-sum game",
       "accepted_forms": [
         "a zero-sum game"
@@ -21076,6 +21331,7 @@
     "cn_gloss": "应……的要求；奉……之命",
     "olevel_cloze": {
       "sentence": "The independent audit was commissioned ____ resident committees alarmed by rising estate maintenance fees.",
+      "sentence_cn": "此次独立审计是应居民委员会的强烈要求而委托开展的，他们对不断上涨的屋苑管理费深感忧虑。",
       "answer": "at the behest of",
       "accepted_forms": [
         "at the behest of"
@@ -21159,6 +21415,7 @@
     "cn_gloss": "经得起审视；经得住推敲",
     "olevel_cloze": {
       "sentence": "Once independent fact-checkers examined the viral health claim, its sensational promises did not ____.",
+      "sentence_cn": "独立事实核查员一经检视那条疯传的养生说法，其耸人听闻的承诺便立刻经不起推敲。",
       "answer": "bear scrutiny",
       "accepted_forms": [
         "bear scrutiny"
@@ -21242,6 +21499,7 @@
     "cn_gloss": "带有……的鲜明特征；打上……烙印",
     "olevel_cloze": {
       "sentence": "The coordinated phishing texts ____ an organised crime syndicate rather than an amateur opportunist.",
+      "sentence_cn": "这批协同一致的钓鱼短信带有有组织犯罪集团的鲜明特征，绝非业余投机分子所为。",
       "answer": "bear the hallmark of",
       "accepted_forms": [
         "bear the hallmark of"
@@ -21325,6 +21583,7 @@
     "cn_gloss": "窃取论点；引出显而易见的问题",
     "olevel_cloze": {
       "sentence": "Banning smartphones in schools while moving every assignment online ____ of how pupils should learn digital restraint.",
+      "sentence_cn": "一边在校园禁用智能手机，一边又将所有作业全部搬到网上，这恰恰引出了一个核心问题：学生究竟该如何学会自律使用数字设备。",
       "answer": "begs the question",
       "accepted_forms": [
         "begs the question"
@@ -21409,6 +21668,7 @@
     "cn_gloss": "对……是不祥之兆；预示不利",
     "olevel_cloze": {
       "sentence": "Three straight quarters of falling apprentice enrolments ____ the survival of traditional hawker dishes.",
+      "sentence_cn": "学徒招募人数连续三个季度下滑，对传统小贩美食的存续而言无疑是不祥之兆。",
       "answer": "bode ill for",
       "accepted_forms": [
         "bode ill for"
@@ -21490,6 +21750,7 @@
     "cn_gloss": "无论怎么想象都不；绝非",
     "olevel_cloze": {
       "sentence": "A glossy recycling poster beside overflowing general-waste bins is, ____, a genuine sustainability strategy.",
+      "sentence_cn": "在满溢的普通垃圾桶旁贴上一张制作精美的环保回收海报，无论从哪个角度来看，都绝非真正的可持续发展战略。",
       "answer": "by no stretch of the imagination",
       "accepted_forms": [
         "by no stretch of the imagination"
@@ -21572,6 +21833,7 @@
     "cn_gloss": "诽谤中伤；恶意质疑（品格）",
     "olevel_cloze": {
       "sentence": "Responsible debaters challenge faulty statistics directly rather than ____ an opponent's personal character.",
+      "sentence_cn": "负责任的辩手会直接质询有误的统计数据，而不是对对手的个人品格恶意中伤。",
       "answer": "casting aspersions on",
       "accepted_forms": [
         "casting aspersions on"
@@ -21656,6 +21918,7 @@
     "cn_gloss": "陷入进退两难的困境",
     "olevel_cloze": {
       "sentence": "Working parents are often ____ between advancing demanding careers and caring for frail ageing relatives.",
+      "sentence_cn": "职场父母常常陷入进退两难的境地：既要兼顾要求严苛的事业发展，又要照料体弱年迈的亲人。",
       "answer": "caught in a quandary",
       "accepted_forms": [
         "caught in a quandary"
@@ -21738,6 +22001,7 @@
     "cn_gloss": "因缺席而格外引人注目",
     "olevel_cloze": {
       "sentence": "Although the sustainability report boasted glossy photos, a concrete carbon-reduction timeline was ____.",
+      "sentence_cn": "尽管这份可持续发展报告里配满了光鲜亮丽的照片，但一份切实具体的减碳时间表却因彻底缺席而显得格外刺眼。",
       "answer": "conspicuous by its absence",
       "accepted_forms": [
         "conspicuous by its absence"
@@ -21821,6 +22085,7 @@
     "cn_gloss": "讨好巴结；阿谀以求宠信",
     "olevel_cloze": {
       "sentence": "The junior executive stayed late only to ____ senior directors, offering hollow praise at every meeting.",
+      "sentence_cn": "这名初级主管加班到深夜只是为了讨好巴结高层董事，每次开会都只会附和空洞的奉承话。",
       "answer": "curry favour with",
       "accepted_forms": [
         "curry favour with"
@@ -21903,6 +22168,7 @@
     "cn_gloss": "有利有弊；起双刃剑作用",
     "olevel_cloze": {
       "sentence": "Constant digital connectivity ____: it keeps overseas families close yet erodes teenagers' uninterrupted rest.",
+      "sentence_cn": "全天候的数字连接是一把双刃剑：它让身处异地的家人保持亲密联系，却也侵蚀了青少年不受打扰的休息时间。",
       "answer": "cuts both ways",
       "accepted_forms": [
         "cuts both ways"
@@ -21984,6 +22250,7 @@
     "cn_gloss": "予以严厉斥责；痛斥",
     "olevel_cloze": {
       "sentence": "The ombudsman ____ to the agency after uncovering months of unanswered safety complaints.",
+      "sentence_cn": "在查明该机构长达数月对安全投诉置之不理后，申诉专员对其作出了严厉斥责。",
       "answer": "delivered a stinging rebuke",
       "accepted_forms": [
         "delivered a stinging rebuke"
@@ -22067,6 +22334,7 @@
     "cn_gloss": "掩盖不谈；避而不提（窘事）",
     "olevel_cloze": {
       "sentence": "Rather than confronting past planning blunders candidly, the commemorative brochure chose to ____ them.",
+      "sentence_cn": "这本纪念册非但没有坦诚直面过去的规划失误，反而选择对这段历史避而不谈、一笔带过。",
       "answer": "draw a veil over",
       "accepted_forms": [
         "draw a veil over"
@@ -22150,6 +22418,7 @@
     "cn_gloss": "触犯（法规）；与……发生冲突",
     "olevel_cloze": {
       "sentence": "Several unlicensed home-based food sellers ____ hygiene regulations after failing to label allergens properly.",
+      "sentence_cn": "多名无证居家食品卖家因未能妥善标注过敏原，触犯了食品卫生条例。",
       "answer": "fell foul of",
       "accepted_forms": [
         "fell foul of"
@@ -22233,6 +22502,7 @@
     "cn_gloss": "远未达到（标准）；严重欠缺",
     "olevel_cloze": {
       "sentence": "Voluntary corporate pledges to cut packaging waste still ____ the targets required to halt marine pollution.",
+      "sentence_cn": "企业自愿作出的减少包装废弃物承诺，距离遏制海洋污染所需的目标仍然相去甚远。",
       "answer": "fall woefully short of",
       "accepted_forms": [
         "fall woefully short of"
@@ -22317,6 +22587,7 @@
     "cn_gloss": "煽风点火；加剧（冲突、不满）",
     "olevel_cloze": {
       "sentence": "Sensationalised headlines and unverified rumours only ____ social division during sensitive public debates.",
+      "sentence_cn": "在敏感的公共议题辩论期间，耸人听闻的标题与未经核实的谣言只会为社会分裂火上浇油。",
       "answer": "fan the flames of",
       "accepted_forms": [
         "fan the flames of"
@@ -22401,6 +22672,7 @@
     "cn_gloss": "公然违背；与……背道而驰",
     "olevel_cloze": {
       "sentence": "Expanding coal subsidies in an era of record heatwaves ____ decades of peer-reviewed climate science.",
+      "sentence_cn": "在创纪录热浪频发的时代仍扩大煤炭补贴，公然违背了数十年来经过同行评审的气候科学共识。",
       "answer": "flies in the face of",
       "accepted_forms": [
         "flies in the face of"
@@ -22482,6 +22754,7 @@
     "cn_gloss": "实际上；就一切实际意义而言",
     "olevel_cloze": {
       "sentence": "Once the neighbourhood bookshop closed its lending corner, the strip mall became, ____, purely commercial.",
+      "sentence_cn": "街区书店关闭了借阅角之后，这座商业排屋区实际上就彻底沦为了纯粹的商业场所。",
       "answer": "for all intents and purposes",
       "accepted_forms": [
         "for all intents and purposes"
@@ -22566,6 +22839,7 @@
     "cn_gloss": "令人难以置信；荒谬绝伦",
     "olevel_cloze": {
       "sentence": "That a luxury resort could clear protected mangrove trees without filing an impact survey truly ____.",
+      "sentence_cn": "一家豪华度假村竟能未经环境影响评估便砍伐受保护的红树林，实在令人难以置信。",
       "answer": "beggars belief",
       "accepted_forms": [
         "beggars belief"
@@ -22649,6 +22923,7 @@
     "cn_gloss": "迎难而上；果断应对棘手问题",
     "olevel_cloze": {
       "sentence": "Policy makers must ____ and overhaul unsustainable healthcare subsidies before demographic pressures peak.",
+      "sentence_cn": "决策者必须迎难而上，在人口老龄化压力达到峰值前，彻底改革难以为继的医疗补贴制度。",
       "answer": "grasp the nettle",
       "accepted_forms": [
         "grasp the nettle"
@@ -22731,6 +23006,7 @@
     "cn_gloss": "暂时搁置；悬而未决",
     "olevel_cloze": {
       "sentence": "Following heritage petitions, plans to redevelop the historic railway corridor were ____ pending an impact study.",
+      "sentence_cn": "在遗产保护请愿提交后，历史铁路走廊的重建计划被暂时搁置，以待影响评估报告出炉。",
       "answer": "held in abeyance",
       "accepted_forms": [
         "held in abeyance"
@@ -22814,6 +23090,7 @@
     "cn_gloss": "支配；对……拥有主导影响力",
     "olevel_cloze": {
       "sentence": "Algorithmic recommendation feeds now ____ teenage consumer tastes far more powerfully than television adverts.",
+      "sentence_cn": "如今，算法推荐信息流对青少年消费品味的主导影响力，已远远超过了传统电视广告。",
       "answer": "hold sway over",
       "accepted_forms": [
         "hold sway over"
@@ -22896,6 +23173,7 @@
     "cn_gloss": "质疑……的正直性；非难诚信",
     "olevel_cloze": {
       "sentence": "Baseless accusations of bias do more than hurt individuals; they ____ public institutions as a whole.",
+      "sentence_cn": "毫无根据的偏见指控伤害的不仅是个人，更动摇并玷污了整个公共机构的公信力与正直形象。",
       "answer": "impugn the integrity of",
       "accepted_forms": [
         "impugn the integrity of"
@@ -22978,6 +23256,7 @@
     "cn_gloss": "与……密不可分；紧密相连",
     "olevel_cloze": {
       "sentence": "Public health outcomes are ____ urban design: shaded walkways and green parks directly lower chronic disease.",
+      "sentence_cn": "公共卫生成效与城市设计密不可分：遮阳步道与绿色公园能直接降低慢性病的发病率。",
       "answer": "inextricably linked to",
       "accepted_forms": [
         "inextricably linked to"
@@ -23062,6 +23341,7 @@
     "cn_gloss": "严格控制；紧握缰绳管束",
     "olevel_cloze": {
       "sentence": "Central banks must ____ inflation without choking off borrowing for small neighbourhood businesses.",
+      "sentence_cn": "各国央行必须在严格遏制通胀的同时，避免掐断街区小微企业的信贷渠道。",
       "answer": "keep a tight rein on",
       "accepted_forms": [
         "keep a tight rein on"
@@ -23145,6 +23425,7 @@
     "cn_gloss": "使……沦为笑柄；公然践踏",
     "olevel_cloze": {
       "sentence": "Allowing wealthy offenders to pay trivial settlements would ____ the principle of equality before the law.",
+      "sentence_cn": "若允许富裕的违法者只需支付微不足道的和解金便可脱罪，无疑会让“法律面前人人平等”的原则沦为笑柄。",
       "answer": "make a mockery of",
       "accepted_forms": [
         "make a mockery of"
@@ -23227,6 +23508,7 @@
     "cn_gloss": "命悬一线；处于胜负难料的危急关头",
     "olevel_cloze": {
       "sentence": "With two minutes remaining and scores level, the inter-school final remained balanced ____.",
+      "sentence_cn": "距离终场仅剩两分钟且双方比分持平，这场校际决赛的胜负悬于一线、扣人心弦。",
       "answer": "on a knife-edge",
       "accepted_forms": [
         "on a knife-edge"
@@ -23310,6 +23592,7 @@
     "cn_gloss": "粉饰太平；表面敷衍掩盖深层漏洞",
     "olevel_cloze": {
       "sentence": "One-off cash vouchers may ease immediate anxiety, yet they merely ____ of rising structural living costs.",
+      "sentence_cn": "一次性现金券或许能暂时缓解燃眉之急的焦虑，却终究只是粉饰太平，掩盖不了结构性生活成本攀升的深层隐患。",
       "answer": "paper over the cracks",
       "accepted_forms": [
         "paper over the cracks"
@@ -23393,6 +23676,7 @@
     "cn_gloss": "经得起检验；达到合格标准",
     "olevel_cloze": {
       "sentence": "Machine-generated essays may look polished at first glance, yet their shallow reasoning rarely ____ with examiners.",
+      "sentence_cn": "机器生成的作文乍看之下或许辞藻光鲜，但其浅薄的论证逻辑在考官眼中往往难以过关。",
       "answer": "passes muster",
       "accepted_forms": [
         "passes muster"
@@ -23476,6 +23760,7 @@
     "cn_gloss": "对……极尽嘲讽；嗤之以鼻",
     "olevel_cloze": {
       "sentence": "Early sceptics ____ the island's rainwater-harvesting blueprint, dismissing it as an impractical fantasy.",
+      "sentence_cn": "早期的怀疑论者对这座岛屿的雨水收集蓝图极尽嘲讽，将其斥为不切实际的幻想。",
       "answer": "poured scorn on",
       "accepted_forms": [
         "poured scorn on"
@@ -23558,6 +23843,7 @@
     "cn_gloss": "彻底终结；粉碎（希望、计划）",
     "olevel_cloze": {
       "sentence": "A torn ankle ligament during the warm-up ____ Daniel's dream of representing his school at the national finals.",
+      "sentence_cn": "热身时的脚踝韧带撕裂，彻底粉碎了丹尼尔代表学校出战全国总决赛的梦想。",
       "answer": "put paid to",
       "accepted_forms": [
         "put paid to"
@@ -23642,6 +23928,7 @@
     "cn_gloss": "占据绝对主导地位；称霸一方",
     "olevel_cloze": {
       "sentence": "In an attention economy where short viral clips ____, long-form investigative journalism struggles to stay funded.",
+      "sentence_cn": "在爆款短视频占据绝对统治地位的注意力经济时代，深度长篇调查新闻举步维艰、难以为继。",
       "answer": "reign supreme",
       "accepted_forms": [
         "reign supreme"
@@ -23725,6 +24012,7 @@
     "cn_gloss": "蛮横践踏；粗暴无视（权益、意见）",
     "olevel_cloze": {
       "sentence": "Unchecked surveillance tools risk ____ citizens' privacy unless transparent legal safeguards are enforced.",
+      "sentence_cn": "若不落实透明的法律保障机制，不受约束的监控工具极易粗暴践踏公民的隐私权。",
       "answer": "riding roughshod over",
       "accepted_forms": [
         "riding roughshod over"
@@ -23807,6 +24095,7 @@
     "cn_gloss": "无意为……辩护；不赞同",
     "olevel_cloze": {
       "sentence": "Even commentators who ____ unregulated tech monopolies agreed that the proposed blanket ban was clumsy.",
+      "sentence_cn": "就连那些向来不赞同放任科技垄断的评论员，也一致认为拟议中的一刀切禁令过于笨拙草率。",
       "answer": "hold no brief for",
       "accepted_forms": [
         "hold no brief for"
@@ -23891,6 +24180,7 @@
     "cn_gloss": "高度重视；十分看重",
     "olevel_cloze": {
       "sentence": "Multi-generational Singaporean families still ____ reunion dinners as an anchor of kinship and gratitude.",
+      "sentence_cn": "如今的新加坡多代同堂家庭依然十分重视团圆饭，视其为维系亲情与感恩之心的精神纽带。",
       "answer": "set great store by",
       "accepted_forms": [
         "set great store by"
@@ -23974,6 +24264,7 @@
     "cn_gloss": "敲响……的丧钟；宣告终结",
     "olevel_cloze": {
       "sentence": "Many feared that e-books would ____ neighbourhood libraries, yet curated community hubs have thrived instead.",
+      "sentence_cn": "许多人曾担忧电子书会敲响社区图书馆的丧钟，然而精心策展的社区文化枢纽反而借此焕发了勃勃生机。",
       "answer": "sound the death knell for",
       "accepted_forms": [
         "sound the death knell for"
@@ -24057,6 +24348,7 @@
     "cn_gloss": "在……中播下不和的种子；挑拨离间",
     "olevel_cloze": {
       "sentence": "Coordinated disinformation bots are specifically engineered to ____ diverse communities ahead of elections.",
+      "sentence_cn": "协同运作的虚假信息机器人账号正是被刻意设计用于在选举前夕于多元族群之间挑拨离间、制造裂痕。",
       "answer": "sow discord among",
       "accepted_forms": [
         "sow discord among"
@@ -24140,6 +24432,7 @@
     "cn_gloss": "令人难以置信；超出可信限度",
     "olevel_cloze": {
       "sentence": "Claiming that four identical essays were produced independently by pure coincidence truly ____.",
+      "sentence_cn": "声称四篇一模一样的论文纯粹是各自独立完成、纯属巧合，这种说法实在令人难以置信。",
       "answer": "strains credulity",
       "accepted_forms": [
         "strains credulity"
@@ -24223,6 +24516,7 @@
     "cn_gloss": "发出不和谐之音；显得格格不入",
     "olevel_cloze": {
       "sentence": "His boastful speech about personal wealth ____ during a modest charity dinner for low-income families.",
+      "sentence_cn": "在这场为低收入家庭举办的简朴慈善晚宴上，他大肆炫耀个人财富的讲话显得格外刺耳、格格不入。",
       "answer": "struck a discordant note",
       "accepted_forms": [
         "struck a discordant note"
@@ -24306,6 +24600,7 @@
     "cn_gloss": "直击……的要害；动摇根本",
     "olevel_cloze": {
       "sentence": "Deepfake voice scams ____ public trust by making ordinary citizens doubt even a loved one's frantic call.",
+      "sentence_cn": "深度伪造语音诈骗直击社会信任的核心，让普通民众甚至连亲人焦急的求助电话都不敢轻易相信。",
       "answer": "strike at the heart of",
       "accepted_forms": [
         "strike at the heart of"
@@ -24388,6 +24683,7 @@
     "cn_gloss": "对……感到恼怒；因……而见怪",
     "olevel_cloze": {
       "sentence": "Several veteran craftsmen ____ the consultant's casual claim that traditional carpentry was \"unscalable\".",
+      "sentence_cn": "这位顾问随口断言传统木工技艺“无法规模化”，令几位资深老匠人大为光火。",
       "answer": "took umbrage at",
       "accepted_forms": [
         "took umbrage at"
@@ -24471,6 +24767,7 @@
     "cn_gloss": "发出挑战；公然叫板",
     "olevel_cloze": {
       "sentence": "By pledging net-zero campus operations by 2030, the polytechnic ____ to neighbouring institutions.",
+      "sentence_cn": "这所理工学院承诺到2030年实现校园净零排放运营，无疑向周边高等学府发出了公开挑战。",
       "answer": "threw down the gauntlet",
       "accepted_forms": [
         "threw down the gauntlet"
@@ -24554,6 +24851,7 @@
     "cn_gloss": "使……显得格外鲜明；鲜明凸显",
     "olevel_cloze": {
       "sentence": "The pandemic lockdowns ____ the digital divide between well-equipped homes and families sharing one phone.",
+      "sentence_cn": "疫情封控措施鲜明凸显了设备齐全的家庭与全家共用一部手机的家庭之间巨大的数字鸿沟。",
       "answer": "threw into sharp relief",
       "accepted_forms": [
         "threw into sharp relief"
@@ -24637,6 +24935,7 @@
     "cn_gloss": "同意；答应（要求、条约）",
     "olevel_cloze": {
       "sentence": "After weeks of community petitions, the town council finally ____ residents' request to preserve the mature rain trees.",
+      "sentence_cn": "在社区居民连续数周请愿之后，市镇理事会终于同意了居民保留这批古雨树的请求。",
       "answer": "acceded to",
       "accepted_forms": [
         "acceded to"
@@ -24720,6 +25019,7 @@
     "cn_gloss": "救助摆脱财务危机；纾困",
     "olevel_cloze": {
       "sentence": "Taxpayers questioned why public funds should ____ reckless lenders that had ignored clear risk warnings.",
+      "sentence_cn": "纳税人质疑，为何要用公共资金去纾困那些无视明确风险警示、鲁莽放贷的金融机构。",
       "answer": "bail out",
       "accepted_forms": [
         "bail out"
@@ -24803,6 +25103,7 @@
     "cn_gloss": "随意流传；轻率地反复提及",
     "olevel_cloze": {
       "sentence": "Buzzwords like \"disruptive\" and \"ethical AI\" are frequently ____ in brochures without concrete proof.",
+      "sentence_cn": "宣传册中常常轻率地反复抛出一连串诸如“颠覆性”和“合乎伦理的人工智能”之类的流行词，却拿不出任何切实证据。",
       "answer": "bandied about",
       "accepted_forms": [
         "bandied about"
@@ -24885,6 +25186,7 @@
     "cn_gloss": "逼近；向……施加沉重压力",
     "olevel_cloze": {
       "sentence": "Dark monsoon squalls began to ____ the exposed headland just as the kayaking group turned for shore.",
+      "sentence_cn": "就在皮划艇队伍掉头返岸之际，乌云密布的季风飑线开始向毫无遮蔽的岬角逼近压来。",
       "answer": "bear down on",
       "accepted_forms": [
         "bear down on"
@@ -24968,6 +25270,7 @@
     "cn_gloss": "陷入泥潭；因繁琐细节受阻停滞",
     "olevel_cloze": {
       "sentence": "Promising community initiatives often become ____ in endless approval forms before reaching a single resident.",
+      "sentence_cn": "原本前景可观的社区倡议，往往在惠及哪怕一位居民之前，便先在没完没了的审批表格中陷入泥潭。",
       "answer": "bogged down",
       "accepted_forms": [
         "bogged down"
@@ -25051,6 +25354,7 @@
     "cn_gloss": "因受束缚而恼火；对……感到烦躁",
     "olevel_cloze": {
       "sentence": "Independent-minded start-up engineers quickly began to ____ rigid approval layers imposed after the merger.",
+      "sentence_cn": "习惯独立自主的初创公司工程师们，很快便对并购后强加的僵化层层审批感到恼火烦躁。",
       "answer": "chafe at",
       "accepted_forms": [
         "chafe at"
@@ -25134,6 +25438,7 @@
     "cn_gloss": "屈服于；向……让步",
     "olevel_cloze": {
       "sentence": "After months of boycotts, the beverage chain finally ____ public pressure and replaced plastic straws.",
+      "sentence_cn": "在经历数月的抵制后，这家饮品连锁店终于向公众压力低头让步，撤换了塑料吸管。",
       "answer": "bowed to",
       "accepted_forms": [
         "bowed to"
@@ -25217,6 +25522,7 @@
     "cn_gloss": "鼓舞振奋；支撑（士气、信心）",
     "olevel_cloze": {
       "sentence": "____ by heartfelt notes from former pupils, the retiring form teacher delivered an unforgettable farewell speech.",
+      "sentence_cn": "受到历届学生发自肺腑的字条鼓舞，即将退休的班主任发表了一场令人难忘的告别演讲。",
       "answer": "Buoyed up",
       "accepted_forms": [
         "Buoyed up",
@@ -25301,6 +25607,7 @@
     "cn_gloss": "将……归因于；把……算作（经验）",
     "olevel_cloze": {
       "sentence": "Rather than brooding over his clumsy first interview, Marcus decided the mistake could simply be ____ inexperience.",
+      "sentence_cn": "马库斯没有为自己首次面试时的笨拙表现耿耿于怀，而是决定将这次失误坦然归因于缺乏经验。",
       "answer": "chalked up to",
       "accepted_forms": [
         "chalked up to"
@@ -25384,6 +25691,7 @@
     "cn_gloss": "激烈抨击；大声抗议谴责",
     "olevel_cloze": {
       "sentence": "Throughout her impassioned column, the essayist ____ the quiet erasure of neighbourhood dialect heritage.",
+      "sentence_cn": "这位散文家在整篇慷慨激昂的专栏文章中，激烈抨击了邻里方言遗产正被悄然抹除的现象。",
       "answer": "railed against",
       "accepted_forms": [
         "railed against"
@@ -25468,6 +25776,7 @@
     "cn_gloss": "艰难夺回；追回（资金、信誉）",
     "olevel_cloze": {
       "sentence": "New consumer-protection rules empower regulators to ____ ill-gotten commissions from fraudulent brokers.",
+      "sentence_cn": "新的消费者保护法规授权监管机构从欺诈性经纪人手中追回非法所得佣金。",
       "answer": "claw back",
       "accepted_forms": [
         "claw back"
@@ -25552,6 +25861,7 @@
     "cn_gloss": "敏锐抓住；迅速利用（漏洞、契机）",
     "olevel_cloze": {
       "sentence": "Opposition debaters immediately ____ the contradiction between the minister's budget chart and her footnote.",
+      "sentence_cn": "反方辩手立刻敏锐抓住了部长预算图表与其脚注之间存在的自相矛盾之处。",
       "answer": "seized upon",
       "accepted_forms": [
         "seized upon"
@@ -25635,6 +25945,7 @@
     "cn_gloss": "拉警戒线封锁；隔离（区域）",
     "olevel_cloze": {
       "sentence": "Civil defence officers swiftly ____ the flooded underpass to keep motorists away from rising waters.",
+      "sentence_cn": "民防人员迅速拉起警戒线封锁了积水的地下通道，以防驾车人士驶入不断上涨的水位。",
       "answer": "cordoned off",
       "accepted_forms": [
         "cordoned off"
@@ -25718,6 +26029,7 @@
     "cn_gloss": "深入探究；仔细钻研",
     "olevel_cloze": {
       "sentence": "Good investigative documentaries ____ the systemic causes of food waste rather than merely blaming consumers.",
+      "sentence_cn": "优秀的调查类纪录片会深入探究食物浪费背后的系统性成因，而非一味指责消费者。",
       "answer": "delve into",
       "accepted_forms": [
         "delve into"
@@ -25801,6 +26113,7 @@
     "cn_gloss": "发放；分派（补助、批评等）",
     "olevel_cloze": {
       "sentence": "Social workers argue that mentoring youth long-term achieves far more than merely ____ temporary vouchers.",
+      "sentence_cn": "社工指出，对青少年开展长期导师辅导所能取得的成效，远胜于仅仅发放临时补助券。",
       "answer": "doling out",
       "accepted_forms": [
         "doling out"
@@ -25884,6 +26197,7 @@
     "cn_gloss": "翻旧账；重新挖出（往事、丑闻）",
     "olevel_cloze": {
       "sentence": "Online mobs routinely ____ decade-old teenage posts to derail a public figure's career.",
+      "sentence_cn": "网络暴民惯常翻出十年前青少年时期的旧帖，以此断送公众人物的职业生涯。",
       "answer": "dredge up",
       "accepted_forms": [
         "dredge up"
@@ -25968,6 +26282,7 @@
     "cn_gloss": "积极招揽；大力鼓动争取（支持）",
     "olevel_cloze": {
       "sentence": "Student volunteers staged an acoustic showcase at the void deck to ____ donations for the neighbourhood hospice.",
+      "sentence_cn": "学生志愿者在组屋底层举办了一场原声音乐展演，积极为邻里慈怀医院筹募善款。",
       "answer": "drum up",
       "accepted_forms": [
         "drum up"
@@ -26052,6 +26367,7 @@
     "cn_gloss": "勉强维持（生计）；省吃俭用度日",
     "olevel_cloze": {
       "sentence": "In the post-war decades, immigrant cobblers worked fourteen-hour shifts just to ____ a modest living.",
+      "sentence_cn": "在战后几十年里，移民鞋匠每天轮班工作长达十四小时，只为勉强维持微薄的生计。",
       "answer": "eke out",
       "accepted_forms": [
         "eke out"
@@ -26135,6 +26451,7 @@
     "cn_gloss": "巧辩搪塞；把（过失）轻描淡写推脱掉",
     "olevel_cloze": {
       "sentence": "No amount of clever marketing could ____ the glaring safety defects revealed in the independent crash test.",
+      "sentence_cn": "再高明的营销话术，也无法掩饰或推脱独立碰撞测试中暴露出的显而易见的安全缺陷。",
       "answer": "explain away",
       "accepted_forms": [
         "explain away"
@@ -26218,6 +26535,7 @@
     "cn_gloss": "筛选剔除；去粗取精",
     "olevel_cloze": {
       "sentence": "Rigorous peer review helps scientific journals ____ flawed methodologies before findings shape public policy.",
+      "sentence_cn": "严谨的同行评审有助于科学期刊在研究成果影响公共政策前，筛选并剔除存在缺陷的研究方法。",
       "answer": "winnow out",
       "accepted_forms": [
         "winnow out"
@@ -26302,6 +26620,7 @@
     "cn_gloss": "仔细搜寻查出；深挖揭露",
     "olevel_cloze": {
       "sentence": "It took forensic auditors six months to ____ the shell accounts concealing the missing charity funds.",
+      "sentence_cn": "法证审计师耗费了整整六个月时间，才彻底追查出掩盖失踪慈善资金的空壳账户。",
       "answer": "ferret out",
       "accepted_forms": [
         "ferret out"
@@ -26386,6 +26705,7 @@
     "cn_gloss": "充实完善；使（框架、方案）丰满具体",
     "olevel_cloze": {
       "sentence": "Your essay outline has a sharp thesis, but you must ____ each body paragraph with concrete Singapore examples.",
+      "sentence_cn": "你的作文提纲立意犀利，但还必须用具体的本地新加坡实例来充实每一个主体段落。",
       "answer": "flesh out",
       "accepted_forms": [
         "flesh out"
@@ -26468,6 +26788,7 @@
     "cn_gloss": "敷衍搪塞；以次充好打发",
     "olevel_cloze": {
       "sentence": "Frustrated commuters refused to be ____ with another vague apology when trains stalled for the third time.",
+      "sentence_cn": "当列车第三次停运时，满腹挫败的通勤者拒绝再被另一套含糊其辞的道歉敷衍打发。",
       "answer": "fobbed off",
       "accepted_forms": [
         "fobbed off"
@@ -26552,6 +26873,7 @@
     "cn_gloss": "虚度；零碎挥霍（时间、金钱、才华）",
     "olevel_cloze": {
       "sentence": "Many candidates ____ precious revision evenings scrolling endlessly through algorithm-curated short clips.",
+      "sentence_cn": "许多考生在宝贵的晚间复习时间里，无休止地刷着算法推送的短视频，白白虚度光阴。",
       "answer": "fritter away",
       "accepted_forms": [
         "fritter away"
@@ -26636,6 +26958,7 @@
     "cn_gloss": "不赞成；对……蹙眉反对",
     "olevel_cloze": {
       "sentence": "In closely knit traditional households, openly questioning an elder's decision was once strongly ____.",
+      "sentence_cn": "在关系紧密的传统家庭中，公开质疑长辈的决定曾一度受到强烈的不赞成与忌讳。",
       "answer": "frowned upon",
       "accepted_forms": [
         "frowned upon"
@@ -26718,6 +27041,7 @@
     "cn_gloss": "回溯到；令人追忆起（往昔风格）",
     "olevel_cloze": {
       "sentence": "The restored shophouse's timber shutters and terrazzo tiles ____ Singapore's mid-century architectural charm.",
+      "sentence_cn": "这座修复后的店屋所保留的木质百叶窗与水磨石地砖，令人追忆起新加坡上世纪中叶的建筑风韵。",
       "answer": "hark back to",
       "accepted_forms": [
         "hark back to"
@@ -26801,6 +27125,7 @@
     "cn_gloss": "喋喋不休地反复提及；老调重弹",
     "olevel_cloze": {
       "sentence": "Instead of offering constructive solutions, the rival captain kept ____ about one contested penalty from months ago.",
+      "sentence_cn": "对手队长非但没有提出建设性的解决方案，反而对几个月前一次有争议的判罚喋喋不休、老调重弹。",
       "answer": "harping on",
       "accepted_forms": [
         "harping on"
@@ -26884,6 +27209,7 @@
     "cn_gloss": "团团围住；四面限制束缚",
     "olevel_cloze": {
       "sentence": "____ by expressways and towering condominiums, the tiny pocket reserve struggles to sustain migratory birds.",
+      "sentence_cn": "这片袖珍自然保护区被高速公路和高耸的私人公寓团团围困，艰难地维系着候鸟的栖息环境。",
       "answer": "Hemmed in",
       "accepted_forms": [
         "Hemmed in",
@@ -26968,6 +27294,7 @@
     "cn_gloss": "精准锁定；直指核心目标",
     "olevel_cloze": {
       "sentence": "Examiners quickly ____ whether a candidate's paraphrase truly reflects understanding or merely swaps isolated words.",
+      "sentence_cn": "考官能够迅速精准锁定考生的转述究竟是真正理解了文意，还是仅仅机械替换了几个孤立词汇。",
       "answer": "home in on",
       "accepted_forms": [
         "home in on"
@@ -27051,6 +27378,7 @@
     "cn_gloss": "被迫屈服；低头认输",
     "olevel_cloze": {
       "sentence": "Despite facing orchestrated online harassment, the young journalist refused to ____ and published her verified report.",
+      "sentence_cn": "尽管遭遇了有组织的网络骚扰，这位年轻记者依然拒绝屈服妥协，毅然发表了经过核实的报道。",
       "answer": "knuckle under",
       "accepted_forms": [
         "knuckle under"
@@ -27134,6 +27462,7 @@
     "cn_gloss": "猛烈抨击；突然发火攻击",
     "olevel_cloze": {
       "sentence": "Cornered by mounting evidence of mismanagement, the spokesman ____ reporters instead of answering their questions.",
+      "sentence_cn": "在管理不善的铁证步步紧逼下，该发言人非但没有正面回应提问，反而向记者猛烈发难。",
       "answer": "lashed out at",
       "accepted_forms": [
         "lashed out at"
@@ -27218,6 +27547,7 @@
     "cn_gloss": "紧紧抓住（热点、观点）；依附",
     "olevel_cloze": {
       "sentence": "Opportunistic marketers swiftly ____ eco-friendly buzzwords even when their supply chains barely change.",
+      "sentence_cn": "投机取巧的营销人员总能迅速攀附环保流行词，即便他们的供应链实质上几乎毫无改变。",
       "answer": "latch onto",
       "accepted_forms": [
         "latch onto"
@@ -27301,6 +27631,7 @@
     "cn_gloss": "施以（惩罚）；依法裁处",
     "olevel_cloze": {
       "sentence": "Courts now ____ heavier custodial sentences to syndicates that target vulnerable elderly citizens.",
+      "sentence_cn": "如今，法院对专门针对弱势老年公民下手的犯罪团伙判处更为严厉的监禁刑罚。",
       "answer": "mete out",
       "accepted_forms": [
         "mete out"
@@ -27385,6 +27716,7 @@
     "cn_gloss": "反复斟酌；仔细考虑",
     "olevel_cloze": {
       "sentence": "After reading the overseas scholarship offer twice, Priya walked along the reservoir to ____ her options.",
+      "sentence_cn": "将海外奖学金录取信读了两遍后，普里娅沿着蓄水池边漫步，反复斟酌自己的选择。",
       "answer": "mull over",
       "accepted_forms": [
         "mull over"
@@ -27469,6 +27801,7 @@
     "cn_gloss": "精简削减；压缩至核心精髓",
     "olevel_cloze": {
       "sentence": "To hit the strict eighty-word Paper 2 summary limit, candidates must ____ flowery modifiers and repetitions.",
+      "sentence_cn": "为严格控制在试卷二概要写作八十字的上限之内，考生必须删繁就简，剔除华丽修饰语与重复表述。",
       "answer": "pare down",
       "accepted_forms": [
         "pare down"
@@ -27552,6 +27885,7 @@
     "cn_gloss": "挑动两方相争以渔利；互相牵制",
     "olevel_cloze": {
       "sentence": "Small independent cafés complained that rival bidders were routinely ____ one another to drive commercial rents skyward.",
+      "sentence_cn": "小型独立咖啡馆抱怨，房东惯常挑动竞标者彼此抬价竞争，将商业租金一路推高。",
       "answer": "played off against",
       "accepted_forms": [
         "played off against"
@@ -27635,6 +27969,7 @@
     "cn_gloss": "勉强支撑；人为维持（摇摇欲坠的体系）",
     "olevel_cloze": {
       "sentence": "Critics contend that endless subsidies merely ____ inefficient industries instead of encouraging genuine innovation.",
+      "sentence_cn": "批评人士认为，无休止的补贴只不过是在勉强撑住低效产业，而非鼓励真正的创新。",
       "answer": "prop up",
       "accepted_forms": [
         "prop up"
@@ -27719,6 +28054,7 @@
     "cn_gloss": "勒紧控制；遏制（开支、冲动、扩张）",
     "olevel_cloze": {
       "sentence": "Regulators worldwide are scrambling to ____ unchecked data harvesting by advertising platforms.",
+      "sentence_cn": "全球监管机构正竞相采取行动，试图遏制广告平台不受约束的数据抓取行为。",
       "answer": "rein in",
       "accepted_forms": [
         "rein in"
@@ -27803,6 +28139,7 @@
     "cn_gloss": "延缓阻止；暂时击退（危机、衰退）",
     "olevel_cloze": {
       "sentence": "Regular brisk walking and strong social ties help older Singaporeans ____ cognitive decline.",
+      "sentence_cn": "规律的快步走与紧密的社交纽带有助于新加坡长者延缓认知能力衰退。",
       "answer": "stave off",
       "accepted_forms": [
         "stave off"
@@ -27887,6 +28224,7 @@
     "cn_gloss": "平息压低；抑制（恐慌、预期）",
     "olevel_cloze": {
       "sentence": "Health officials issued clear, frequent briefings to ____ public anxiety after false rumours went viral.",
+      "sentence_cn": "在虚假谣言疯传之后，卫生官员高频次发布清晰简报，以及时平息公众的焦虑情绪。",
       "answer": "tamp down",
       "accepted_forms": [
         "tamp down"
@@ -27971,6 +28309,7 @@
     "cn_gloss": "突然偏离；急转回避（原则、话题）",
     "olevel_cloze": {
       "sentence": "Whenever interviewers raised funding transparency, the spokesperson smoothly ____ the topic towards future awards.",
+      "sentence_cn": "每当采访者提及资金透明度问题时，该发言人便圆滑地岔开话题，把话头转向未来的奖项计划。",
       "answer": "veered away from",
       "accepted_forms": [
         "veered away from"
@@ -28054,6 +28393,7 @@
     "cn_gloss": "逐步削减；精挑细选缩减（名单、差距）",
     "olevel_cloze": {
       "sentence": "The scholarship panel spent three days ____ two hundred strong applications into a final shortlist of twelve.",
+      "sentence_cn": "奖学金评审委员会耗时三天，从两百份优秀申请材料中层层筛选，最终缩减至十二人的入围名单。",
       "answer": "whittling down",
       "accepted_forms": [
         "whittling down"
@@ -28138,6 +28478,7 @@
     "cn_gloss": "正式放弃；郑重宣誓摒弃",
     "olevel_cloze": {
       "sentence": "Upon signing the integrity charter, the former lobbyist publicly agreed to ____ all undisclosed consulting ties.",
+      "sentence_cn": "在签署诚信宪章时，这位前游说人士公开同意郑重摒弃一切未予披露的顾问关联。",
       "answer": "abjure",
       "accepted_forms": [
         "abjure"
@@ -28222,6 +28563,7 @@
     "cn_gloss": "郑重恳求；严正嘱咐",
     "olevel_cloze": {
       "sentence": "In her closing address, the magistrate ____ jurors to weigh only verified testimony and ignore online rumours.",
+      "sentence_cn": "在结案陈词中，法官严正嘱咐陪审员仅应采信经核实的证词，切勿轻信网络谣言。",
       "answer": "adjured",
       "accepted_forms": [
         "adjured"
@@ -28306,6 +28648,7 @@
     "cn_gloss": "高潮的；达到顶点的",
     "olevel_cloze": {
       "sentence": "The orchestra swelled to a thunderous crescendo during the opera's ____ final confrontation.",
+      "sentence_cn": "在歌剧扣人心弦的最终高潮对峙一幕中，交响乐团的演奏骤然推向雷鸣般的强音。",
       "answer": "climactic",
       "accepted_forms": [
         "climactic"
@@ -28389,6 +28732,7 @@
     "cn_gloss": "气候的；与气候相关的",
     "olevel_cloze": {
       "sentence": "Coastal engineers must factor shifting ____ patterns into Singapore's century-long sea-wall designs.",
+      "sentence_cn": "沿海工程师在设计新加坡百年防海堤工程时，必须将不断变化的气候模式纳入考量。",
       "answer": "climatic",
       "accepted_forms": [
         "climatic"
@@ -28471,6 +28815,7 @@
     "cn_gloss": "顺从讨好的；迁就迎合的",
     "olevel_cloze": {
       "sentence": "Board reforms failed because a ____ committee rubber-stamped every risky loan without asking tough questions.",
+      "sentence_cn": "董事会改革之所以流产，正是因为一个一味顺从迎合的委员会对每笔高风险贷款都照章盖印放行，从未提出尖锐质疑。",
       "answer": "complaisant",
       "accepted_forms": [
         "complaisant"
@@ -28557,6 +28902,7 @@
     "cn_gloss": "可信的；有说服力的",
     "olevel_cloze": {
       "sentence": "Without primary data or verified witnesses, the viral post failed to present a ____ account of the incident.",
+      "sentence_cn": "由于既缺乏一手数据又没有经过核实的目击证人，这篇疯传网帖未能对事件作出可信的陈述。",
       "answer": "credible",
       "accepted_forms": [
         "credible"
@@ -28640,6 +28986,7 @@
     "cn_gloss": "值得称赞的；可圈可点的",
     "olevel_cloze": {
       "sentence": "Despite losing two senior debaters to illness, the novice squad delivered a highly ____ semi-final performance.",
+      "sentence_cn": "尽管有两名高年级辩手因病缺阵，这支新手队伍仍在半决赛中交出了一份相当可圈可点的答卷。",
       "answer": "creditable",
       "accepted_forms": [
         "creditable"
@@ -28725,6 +29072,7 @@
     "cn_gloss": "强烈反对；抨击；贬抑",
     "olevel_cloze": {
       "sentence": "Professional journalism councils strongly ____ the publishing of unverified accident footage for clicks.",
+      "sentence_cn": "专业新闻理事会强烈谴责为博取点击量而擅自发布未经核实的事故现场影像。",
       "answer": "deprecate",
       "accepted_forms": [
         "deprecate"
@@ -28810,6 +29158,7 @@
     "cn_gloss": "贬值；掉价",
     "olevel_cloze": {
       "sentence": "Financial advisers remind young buyers that newly registered vehicles ____ rapidly within the first three years.",
+      "sentence_cn": "理财顾问提醒年轻购车者，新注册的车辆在头三年内贬值速度极快。",
       "answer": "depreciate",
       "accepted_forms": [
         "depreciate"
@@ -28894,6 +29243,7 @@
     "cn_gloss": "使窘迫不安；挫败打乱",
     "olevel_cloze": {
       "sentence": "The sharp follow-up question from a secondary student visibly ____ the unprepared keynote speaker.",
+      "sentence_cn": "一名中学生抛出的犀利追问，显然让毫无准备的主旨演讲者窘迫不已。",
       "answer": "discomfited",
       "accepted_forms": [
         "discomfited"
@@ -28980,6 +29330,7 @@
     "cn_gloss": "难以捉摸的；难以企及的",
     "olevel_cloze": {
       "sentence": "A durable balance between rapid urban growth and untouched rainforest remains an ____ goal across Asia.",
+      "sentence_cn": "在快速城市扩张与保留原始热带雨林之间达成持久平衡，在整个亚洲依然是一个难以企及的目标。",
       "answer": "elusive",
       "accepted_forms": [
         "elusive"
@@ -29066,6 +29417,7 @@
     "cn_gloss": "使衰弱无力；耗尽精力",
     "olevel_cloze": {
       "sentence": "Hours of stagnant tropical humidity can ____ even seasoned marathon runners before the final stretch.",
+      "sentence_cn": "连续数小时滞重闷热的热带湿气，足以在最后冲刺路段前令经验丰富的马拉松跑者也精力耗竭。",
       "answer": "enervate",
       "accepted_forms": [
         "enervate"
@@ -29150,6 +29502,7 @@
     "cn_gloss": "高度赞扬；推崇；提升地位",
     "olevel_cloze": {
       "sentence": "Biographies that merely ____ national heroes without examining their flaws fail to teach real history.",
+      "sentence_cn": "只知一味吹捧民族英雄、却不审视其局限与缺陷的传记，无法向读者传授真实的历史。",
       "answer": "exalt",
       "accepted_forms": [
         "exalt"
@@ -29234,6 +29587,7 @@
     "cn_gloss": "欢欣鼓舞；狂喜雀跃",
     "olevel_cloze": {
       "sentence": "Supporters ____ in the stands as the underdog rowing crew surged past the finish line by half a boat length.",
+      "sentence_cn": "当这支不被看好的赛艇队以半个船身的优势率先冲过终点线时，看台上的支持者们欢呼雀跃、欣喜若狂。",
       "answer": "exulted",
       "accepted_forms": [
         "exulted"
@@ -29318,6 +29672,7 @@
     "cn_gloss": "公然违背的；明目张胆的",
     "olevel_cloze": {
       "sentence": "Dumping chemical solvent into a storm drain constituted a ____ violation of Singapore's water-protection laws.",
+      "sentence_cn": "将化学溶剂倾倒进雨水排水沟，构成了对新加坡水资源保护法律的公然违背。",
       "answer": "flagrant",
       "accepted_forms": [
         "flagrant"
@@ -29402,6 +29757,7 @@
     "cn_gloss": "偶然发生的；巧合的",
     "olevel_cloze": {
       "sentence": "A ____ encounter with a retired botanist at the MacRitchie boardwalk sparked Mei's award-winning science project.",
+      "sentence_cn": "在麦里芝栈道上与一位退休植物学家的巧遇，激发了阿梅那个斩获大奖的科学课题灵感。",
       "answer": "fortuitous",
       "accepted_forms": [
         "fortuitous"
@@ -29487,6 +29843,7 @@
     "cn_gloss": "虚幻的；错觉欺骗性的",
     "olevel_cloze": {
       "sentence": "The sense of privacy promised by disappearing chat messages often proves ____ once screenshots circulate.",
+      "sentence_cn": "阅后即焚聊天消息所承诺的隐私感，一旦截屏四处流传，往往便被证明只是一种虚幻错觉。",
       "answer": "illusive",
       "accepted_forms": [
         "illusive"
@@ -29572,6 +29929,7 @@
     "cn_gloss": "强力阻碍；产生不利影响",
     "olevel_cloze": {
       "sentence": "Skyrocketing commercial rents often ____ against young chefs hoping to open independent heritage stalls.",
+      "sentence_cn": "飞涨的商业租金常常成为强大阻力，令立志开设独立传统风味档口的年轻厨师举步维艰。",
       "answer": "militate",
       "accepted_forms": [
         "militate"
@@ -29655,6 +30013,7 @@
     "cn_gloss": "恶臭难闻的；令人作呕的（非“嘈杂”）",
     "olevel_cloze": {
       "sentence": "Residents along the stagnant canal lodged urgent reports after ____ fumes began seeping through open windows.",
+      "sentence_cn": "当恶臭熏天的气味开始顺着敞开的窗户渗入室内时，滞水河道沿岸的居民紧急提交了投诉报告。",
       "answer": "noisome",
       "accepted_forms": [
         "noisome"
@@ -29738,6 +30097,7 @@
     "cn_gloss": "爱管闲事的；颐指气使的",
     "olevel_cloze": {
       "sentence": "An ____ usher insisted on measuring every spectator's umbrella even after the hall supervisor waved them inside.",
+      "sentence_cn": "尽管礼堂主管早已挥手放行，一位爱多管闲事、颐指气使的引座员仍执意逐一测量每位观众的雨伞尺寸。",
       "answer": "officious",
       "accepted_forms": [
         "officious"
@@ -29822,6 +30182,7 @@
     "cn_gloss": "洞察力敏锐的；目光如炬的",
     "olevel_cloze": {
       "sentence": "Only a ____ historian could spot how an obscure trade ledger foreshadowed the port's economic shift.",
+      "sentence_cn": "唯有洞察力敏锐的历史学家，才能从一本不起眼的贸易账簿中敏锐察觉到这座港口经济转型的先兆。",
       "answer": "perspicacious",
       "accepted_forms": [
         "perspicacious"
@@ -29905,6 +30266,7 @@
     "cn_gloss": "表达清晰明了的；浅显透彻的",
     "olevel_cloze": {
       "sentence": "Good legal reforms require ____ drafting so ordinary citizens can understand their rights without hiring lawyers.",
+      "sentence_cn": "优秀的法律改革需要清晰透彻的条文起草，使普通公民无需聘请律师也能明晰自身权利。",
       "answer": "perspicuous",
       "accepted_forms": [
         "perspicuous"
@@ -29988,6 +30350,7 @@
     "cn_gloss": "繁茂葱郁的；茂盛生长的",
     "olevel_cloze": {
       "sentence": "Sunbeams filtered through the ____ rainforest canopy along the Bukit Timah summit trail after the dawn shower.",
+      "sentence_cn": "黎明阵雨过后，阳光穿透武吉知马登顶步道上方繁茂葱郁的热带雨林树冠洒落下来。",
       "answer": "luxuriant",
       "accepted_forms": [
         "luxuriant"
@@ -30072,6 +30435,7 @@
     "cn_gloss": "挥霍无度的；铺张浪费的",
     "olevel_cloze": {
       "sentence": "Our ____ consumption of disposable packaging cannot continue on a densely populated island with one landfill.",
+      "sentence_cn": "在我们这座人口稠密、且仅有一座垃圾填埋场的岛屿上，如此挥霍无度地消耗一次性包装绝不能再继续下去。",
       "answer": "prodigal",
       "accepted_forms": [
         "prodigal"
@@ -30156,6 +30520,7 @@
     "cn_gloss": "惊人庞大的；非凡卓越的",
     "olevel_cloze": {
       "sentence": "Mastering four languages while managing a bustling family clinic required a ____ capacity for focus.",
+      "sentence_cn": "在打理繁忙家庭诊所的同时精通四门语言，需要惊人非凡的专注力。",
       "answer": "prodigious",
       "accepted_forms": [
         "prodigious"
@@ -30240,6 +30605,7 @@
     "cn_gloss": "躁动不安的；不耐烦抗拒管束的",
     "olevel_cloze": {
       "sentence": "Passengers stranded at the terminal for four hours without updates grew visibly ____.",
+      "sentence_cn": "在航站楼滞留长达四个小时却始终等不到任何最新消息的旅客们，明显变得躁动不安起来。",
       "answer": "restive",
       "accepted_forms": [
         "restive"
@@ -30323,6 +30689,7 @@
     "cn_gloss": "冒昧放肆的；自以为是的",
     "olevel_cloze": {
       "sentence": "It seemed rather ____ of the new trainee to rewrite the veteran editor's lead story without asking.",
+      "sentence_cn": "这名新来的实习生未经请示便擅自改写资深编辑的头条稿件，未免显得有些冒昧放肆。",
       "answer": "presumptuous",
       "accepted_forms": [
         "presumptuous"
@@ -30408,6 +30775,7 @@
     "cn_gloss": "曲折蜿蜒的；错综复杂的",
     "olevel_cloze": {
       "sentence": "Applicants abandoned the grant after navigating a ____ twelve-page portal filled with contradictory clauses.",
+      "sentence_cn": "在浏览了一个长达十二页、条文错综复杂且自相矛盾的申报系统后，申请者们纷纷放弃了这笔资助。",
       "answer": "tortuous",
       "accepted_forms": [
         "tortuous"
@@ -30492,6 +30860,7 @@
     "cn_gloss": "折磨人的；痛苦不堪的",
     "olevel_cloze": {
       "sentence": "Recovering from reconstructive knee surgery involved months of ____ physiotherapy before he could walk unaided.",
+      "sentence_cn": "膝关节重建手术后的康复过程伴随着数月痛苦不堪的物理治疗，他历经艰辛才得以重新独立行走。",
       "answer": "torturous",
       "accepted_forms": [
         "torturous"
@@ -30574,6 +30943,7 @@
     "cn_gloss": "无可非议的；无懈可击的",
     "olevel_cloze": {
       "sentence": "Even his fiercest political rivals conceded that the retired judge's personal integrity was ____.",
+      "sentence_cn": "就连他最激烈的政敌也不得不承认，这位退休法官的个人操守无可挑剔。",
       "answer": "unexceptionable",
       "accepted_forms": [
         "unexceptionable"
@@ -30657,6 +31027,7 @@
     "cn_gloss": "平淡无奇的；普通的",
     "olevel_cloze": {
       "sentence": "Despite an expensive marketing blitz, reviewers agreed the sequel's plot was thoroughly ____.",
+      "sentence_cn": "尽管斥巨资展开了声势浩大的营销攻势，影评人一致认为这部续集的剧情平淡无奇。",
       "answer": "unexceptional",
       "accepted_forms": [
         "unexceptional"
@@ -30740,6 +31111,7 @@
     "cn_gloss": "唯利是图的；贪污受贿的",
     "olevel_cloze": {
       "sentence": "Strict audit trails and transparent tenders are essential to deter ____ officials from rigging contracts.",
+      "sentence_cn": "严格的审计追踪与公开透明的招标制度，对于震慑贪得无厌的官员暗箱操作合同至关重要。",
       "answer": "venal",
       "accepted_forms": [
         "venal"
@@ -30824,6 +31196,7 @@
     "cn_gloss": "轻微可宽恕的；无伤大雅的",
     "olevel_cloze": {
       "sentence": "While forgetting a citation format is a ____ error, fabricating interview quotes is a grave academic offence.",
+      "sentence_cn": "遗漏引文格式固然只是无伤大雅的轻微疏失，但捏造访谈引语却属严重的学术不端行为。",
       "answer": "venial",
       "accepted_forms": [
         "venial"
@@ -30907,6 +31280,7 @@
     "cn_gloss": "诚实可靠的；真实准确的",
     "olevel_cloze": {
       "sentence": "Independent fact-checkers rely on ____ eyewitness logs rather than anonymous social-media reposts.",
+      "sentence_cn": "独立事实核查员信赖真实可靠的目击者日志，而非匿名社交媒体转发的传言。",
       "answer": "veracious",
       "accepted_forms": [
         "veracious"
@@ -30992,6 +31366,7 @@
     "cn_gloss": "贪婪的；如饥似渴的（尤指阅读、消耗）",
     "olevel_cloze": {
       "sentence": "Even as a primary pupil, Aisha was a ____ reader who emptied the regional library's history shelf every holiday.",
+      "sentence_cn": "早在小学时代，艾莎便是个如饥似渴的读者，每逢假期总要把区域图书馆的历史书架借阅一空。",
       "answer": "voracious",
       "accepted_forms": [
         "voracious"
@@ -31078,6 +31453,7 @@
     "cn_gloss": "审美的；美学的（英式拼写）",
     "olevel_cloze": {
       "sentence": "Biophilic public housing proves that functional estates need not sacrifice ____ appeal for affordability.",
+      "sentence_cn": "亲自然设计的公共组屋证明，注重实用功能与可负担性的住宅区同样可以兼顾审美格调。",
       "answer": "aesthetic",
       "accepted_forms": [
         "aesthetic"
@@ -31162,6 +31538,7 @@
     "cn_gloss": "麻醉剂；麻醉药（英式拼写）",
     "olevel_cloze": {
       "sentence": "Modern minimally invasive clinics allow many cataract procedures to be performed under local ____.",
+      "sentence_cn": "现代微创眼科诊所使许多白内障手术仅在局部麻醉下即可安全完成。",
       "answer": "anaesthetic",
       "accepted_forms": [
         "anaesthetic"
@@ -31243,6 +31620,7 @@
     "cn_gloss": "考古学（英式拼写）",
     "olevel_cloze": {
       "sentence": "Urban ____ at Fort Canning has unearthed fourteenth-century ceramics linking Temasek to regional trade.",
+      "sentence_cn": "福康宁山开展的城市考古发掘出十四世纪的陶瓷器物，印证了淡马锡当年与区域贸易的密切往来。",
       "answer": "archaeology",
       "accepted_forms": [
         "archaeology"
@@ -31326,6 +31704,7 @@
     "cn_gloss": "坦率；直言不讳（英式拼写）",
     "olevel_cloze": {
       "sentence": "Voters respected the minister's disarming ____ in admitting that the pilot scheme had underperformed.",
+      "sentence_cn": "这位部长坦率直言地承认试点计划未能达到预期成效，赢得了选民的尊重。",
       "answer": "candour",
       "accepted_forms": [
         "candour"
@@ -31412,6 +31791,7 @@
     "cn_gloss": "催化；促成加速（英式拼写）",
     "olevel_cloze": {
       "sentence": "Targeted green-finance grants can ____ private investment in solar micro-grids across Southeast Asia.",
+      "sentence_cn": "有针对性的绿色金融拨款能够有效催化私人资本投入东南亚各地的太阳能微电网建设。",
       "answer": "catalyse",
       "accepted_forms": [
         "catalyse"
@@ -31496,6 +31876,7 @@
     "cn_gloss": "引导；疏导调配（英式双 L 拼写）",
     "olevel_cloze": {
       "sentence": "Effective youth mentoring relies on the constructive ____ of teenage restlessness into community leadership.",
+      "sentence_cn": "行之有效的青年导师计划，关键在于将青少年旺盛躁动的精力建设性地引导至社区领导力培养之中。",
       "answer": "channelling",
       "accepted_forms": [
         "channelling"
@@ -31578,6 +31959,7 @@
     "cn_gloss": "腹泻（英式拼写）",
     "olevel_cloze": {
       "sentence": "Clean municipal water systems drastically curtailed outbreaks of cholera and severe ____ after independence.",
+      "sentence_cn": "独立后建成的洁净市政供水系统大幅遏制了霍乱和严重腹泻的爆发。",
       "answer": "diarrhoea",
       "accepted_forms": [
         "diarrhoea"
@@ -31660,6 +32042,7 @@
     "cn_gloss": "百科全书（英式拼写）",
     "olevel_cloze": {
       "sentence": "While online search engines replaced the heavy printed ____, curated reference scholarship still guards accuracy.",
+      "sentence_cn": "尽管网络搜索引擎取代了厚重的纸质百科全书，但经过严格编审的权威工具书依然守护着知识的准确性。",
       "answer": "encyclopaedia",
       "accepted_forms": [
         "encyclopaedia"
@@ -31744,6 +32127,7 @@
     "cn_gloss": "强烈呼吁；喧闹抗议（英式拼写）",
     "olevel_cloze": {
       "sentence": "Growing public ____ for shaded pedestrian bridges prompted planners to accelerate the estate's walkway upgrades.",
+      "sentence_cn": "公众对加建有盖人行天桥日益高涨的呼声，促使规划人员加快了该组屋区的步道升级工程。",
       "answer": "clamour",
       "accepted_forms": [
         "clamour"
@@ -31826,6 +32210,7 @@
     "cn_gloss": "胎儿（英式拼写）",
     "olevel_cloze": {
       "sentence": "Prenatal clinics advise expectant mothers on balanced nutrition essential for the healthy growth of the ____.",
+      "sentence_cn": "产前诊所为准妈妈提供均衡营养指导，这对胎儿的健康发育至关重要。",
       "answer": "foetus",
       "accepted_forms": [
         "foetus"
@@ -31907,6 +32292,7 @@
     "cn_gloss": "助长加剧；加注燃料（英式双 L）",
     "olevel_cloze": {
       "sentence": "Algorithmic outrage thrives on the deliberate ____ of public fear to maximise user screen time.",
+      "sentence_cn": "算法驱动的舆论愤慨正是靠蓄意助长公众恐慌来牟利，以最大限度延长用户的屏幕停留时间。",
       "answer": "fuelling",
       "accepted_forms": [
         "fuelling"
@@ -31993,6 +32379,7 @@
     "cn_gloss": "评估；准确衡量（易错拼写）",
     "olevel_cloze": {
       "sentence": "Town halls launched pilot feedback kiosks to ____ residents' readiness for cashless hawker payments.",
+      "sentence_cn": "市政厅设立了试点反馈服务亭，以准确评估居民对小贩中心无现金支付的接受度。",
       "answer": "gauge",
       "accepted_forms": [
         "gauge"
@@ -32078,6 +32465,7 @@
     "cn_gloss": "大量流失；大出血（英式拼写）",
     "olevel_cloze": {
       "sentence": "Legacy print newspapers continued to ____ advertising revenue as readers migrated to mobile feeds.",
+      "sentence_cn": "随着读者纷纷转向移动端新闻信息流，传统纸媒的广告收入持续大幅流失。",
       "answer": "haemorrhage",
       "accepted_forms": [
         "haemorrhage"
@@ -32161,6 +32549,7 @@
     "cn_gloss": "独特癖好；特有习性（-sy 拼写）",
     "olevel_cloze": {
       "sentence": "Every seasoned proofreader must recognise each subtle ____ of local idiom alongside formal grammar rules.",
+      "sentence_cn": "每位经验丰富的校对员在掌握正式语法规则的同时，还必须能辨识本地习惯用语中每一种细微的独特表达。",
       "answer": "idiosyncrasy",
       "accepted_forms": [
         "idiosyncrasy"
@@ -32246,6 +32635,7 @@
     "cn_gloss": "贴标签；标签化归类（英式双 L）",
     "olevel_cloze": {
       "sentence": "Mandatory Nutri-Grade ____ on bottled drinks nudged local manufacturers to slash added sugar.",
+      "sentence_cn": "瓶装饮品强制实施营养等级标签制度后，促使本地制造商大幅削减了添加糖含量。",
       "answer": "labelling",
       "accepted_forms": [
         "labelling"
@@ -32330,6 +32720,7 @@
     "cn_gloss": "联络协调；对接沟通（英式拼写）",
     "olevel_cloze": {
       "sentence": "As student coordinator, you will ____ closely with town-council officers to schedule the beach clean-up.",
+      "sentence_cn": "作为学生协调员，你将与市镇理事会官员密切对接协调，敲定海滩清理活动的日程安排。",
       "answer": "liaise",
       "accepted_forms": [
         "liaise"
@@ -32413,6 +32804,7 @@
     "cn_gloss": "绝妙的；了不起的（英式双 L）",
     "olevel_cloze": {
       "sentence": "The community garden's transformation from a bare concrete lot into a butterfly haven was a ____ triumph.",
+      "sentence_cn": "这座社区花园从一片光秃秃的水泥空地蜕变为蝴蝶栖息的乐园，堪称一次了不起的成功。",
       "answer": "marvellous",
       "accepted_forms": [
         "marvellous"
@@ -32499,6 +32891,7 @@
     "cn_gloss": "排斥孤立；放逐（英式拼写）",
     "olevel_cloze": {
       "sentence": "Cyberbullying often escalates when classmates silently ____ a targeted peer out of fear of becoming next.",
+      "sentence_cn": "当同学们因害怕成为下一个受害者而默默孤立排斥受欺凌的同龄人时，网络霸凌往往会愈演愈烈。",
       "answer": "ostracise",
       "accepted_forms": [
         "ostracise"
@@ -32585,6 +32978,7 @@
     "cn_gloss": "瘫痪的；吓呆停滞的（英式拼写）",
     "olevel_cloze": {
       "sentence": "A coordinated ransomware breach left regional logistics hubs ____ for nearly forty-eight hours.",
+      "sentence_cn": "一场协同发动的勒索软件攻击导致区域物流枢纽陷入瘫痪近四十八小时。",
       "answer": "paralysed",
       "accepted_forms": [
         "paralysed"
@@ -32669,6 +33063,7 @@
     "cn_gloss": "深仇积怨；刻骨怨恨（英式拼写）",
     "olevel_cloze": {
       "sentence": "Despite an intense election contest, both candidates shook hands without ____ once the tally closed.",
+      "sentence_cn": "尽管选战激烈焦灼，但在计票结束后，两位候选人仍不计前嫌地握手致意。",
       "answer": "rancour",
       "accepted_forms": [
         "rancour"
@@ -32755,6 +33150,7 @@
     "cn_gloss": "严谨精密；严苛考验（英式拼写）",
     "olevel_cloze": {
       "sentence": "Generative tools can draft rapid summaries, yet human scholars must supply analytical ____ and fact-checking.",
+      "sentence_cn": "生成式工具固然能快速起草摘要，但分析的严谨性与事实核查仍须由人类学者亲自把关。",
       "answer": "rigour",
       "accepted_forms": [
         "rigour"
@@ -32840,6 +33236,7 @@
     "cn_gloss": "细细品味；尽情享受（英式拼写）",
     "olevel_cloze": {
       "sentence": "Standing atop Bukit Timah after months of rehabilitation, he paused to ____ the cool morning breeze.",
+      "sentence_cn": "经历数月康复训练后终于登上武吉知马山顶，他驻足片刻，细细品味着清晨凉爽的微风。",
       "answer": "savour",
       "accepted_forms": [
         "savour"
@@ -32926,6 +33323,7 @@
     "cn_gloss": "补贴资助（英式拼写）",
     "olevel_cloze": {
       "sentence": "Many economists urge governments to ____ preventive healthcare rather than bear far costlier hospital bills later.",
+      "sentence_cn": "许多经济学家敦促政府补贴预防性医疗保健，而不是日后承担高昂得多的住院治疗费用。",
       "answer": "subsidise",
       "accepted_forms": [
         "subsidise"
@@ -33010,6 +33408,7 @@
     "cn_gloss": "宁静安谧（英式双 L 拼写）",
     "olevel_cloze": {
       "sentence": "Dawn hikers cherish the mist-wrapped ____ of Sungei Buloh before city traffic roars to life.",
+      "sentence_cn": "黎明时分的徒步者尤为珍视城市车流尚未喧嚣之前，双溪布洛那片薄雾缭绕的宁静安谧。",
       "answer": "tranquillity",
       "accepted_forms": [
         "tranquillity"
@@ -33095,6 +33494,7 @@
     "cn_gloss": "闷烧；暗中酝酿（怒火、矛盾，英式）",
     "olevel_cloze": {
       "sentence": "Unresolved grievances over noisy construction continued to ____ beneath the surface of the quiet estate.",
+      "sentence_cn": "对施工噪音未获解决的不满情绪，在这片表面平静的屋苑之下持续暗自酝酿积聚。",
       "answer": "smoulder",
       "accepted_forms": [
         "smoulder"

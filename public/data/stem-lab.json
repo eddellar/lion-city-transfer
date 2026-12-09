@@ -25,6 +25,7 @@
     "cn_gloss": "写出；陈述（无需解释）",
     "olevel_cloze": {
       "sentence": "____ the SI unit of electrical resistance used in Singapore O-Level Physics.",
+      "sentence_cn": "写出新加坡 O-Level 物理中使用的电阻的国际单位制（SI）单位。",
       "answer": "State",
       "accepted_forms": [
         "State",
@@ -107,6 +108,7 @@
     "cn_gloss": "下定义；界定概念",
     "olevel_cloze": {
       "sentence": "____ the term specific heat capacity in terms of thermal energy, mass, and temperature rise.",
+      "sentence_cn": "用热能、质量和温度升高来界定比热容这一术语。",
       "answer": "Define",
       "accepted_forms": [
         "Define",
@@ -188,6 +190,7 @@
     "cn_gloss": "推断；逻辑推导",
     "olevel_cloze": {
       "sentence": "From the white precipitate soluble in excess aqueous ammonia, ____ the cation present in salt X.",
+      "sentence_cn": "根据能溶于过量氨水的白色沉淀，推断盐 X 中存在的阳离子。",
       "answer": "deduce",
       "accepted_forms": [
         "deduce",
@@ -268,6 +271,7 @@
     "cn_gloss": "由此；因此（承接上问）",
     "olevel_cloze": {
       "sentence": "Show that x^2 - 6x + 5 = (x - 3)^2 - 4. ____, find the minimum value of the curve.",
+      "sentence_cn": "证明 x^2 - 6x + 5 = (x - 3)^2 - 4。由此求出该曲线的最小值。",
       "answer": "Hence",
       "accepted_forms": [
         "Hence",
@@ -350,6 +354,7 @@
     "cn_gloss": "画草图；绘示意曲线",
     "olevel_cloze": {
       "sentence": "____ the graph of y = 2 sin(x) for 0 <= x <= 360 degrees, clearly marking all intercepts and turning points.",
+      "sentence_cn": "画出 0 <= x <= 360° 范围内 y = 2 sin(x) 的图像草图，并清晰标出所有截距和转折点。",
       "answer": "Sketch",
       "accepted_forms": [
         "Sketch",
@@ -430,6 +435,7 @@
     "cn_gloss": "描点作图；绘制坐标图",
     "olevel_cloze": {
       "sentence": "Using a scale of 2 cm to 1 unit on both axes, ____ the points from Table 1.1 on the grid provided.",
+      "sentence_cn": "在两坐标轴上均以 2 cm 代表 1 个单位的比例尺，在所提供的方格纸上描出表 1.1 中的各点。",
       "answer": "plot",
       "accepted_forms": [
         "plot",
@@ -511,6 +517,7 @@
     "cn_gloss": "用……表示（代数表达）",
     "olevel_cloze": {
       "sentence": "When a question asks you to ____ r, your final formula for the cylinder's area must use only r and constants.",
+      "sentence_cn": "当题目要求用 r 表示时，你最终写出的圆柱体面积公式必须只包含 r 和常数。",
       "answer": "express in terms of",
       "accepted_forms": [
         "express in terms of"
@@ -589,6 +596,7 @@
     "cn_gloss": "证明；推导出指定结论",
     "olevel_cloze": {
       "sentence": "By taking moments about pivot P, ____ the tension in the supporting cable is 45 N.",
+      "sentence_cn": "通过对支点 P 取力矩，证明支撑缆绳中的拉力为 45 N。",
       "answer": "show that",
       "accepted_forms": [
         "show that",
@@ -670,6 +678,7 @@
     "cn_gloss": "提出合理推测；建议",
     "olevel_cloze": {
       "sentence": "____ one precaution the student should take to reduce heat loss to the surroundings during the experiment.",
+      "sentence_cn": "提出一项该学生在实验过程中应采取的预防措施，以减少热量散失到周围环境中。",
       "answer": "Suggest",
       "accepted_forms": [
         "Suggest",
@@ -751,6 +760,7 @@
     "cn_gloss": "给出理由；论证合理性",
     "olevel_cloze": {
       "sentence": "State whether the student's claim about the battery lifespan is valid and ____ your answer with calculations.",
+      "sentence_cn": "说明该学生关于电池寿命的说法是否成立，并通过计算论证你的答案。",
       "answer": "justify",
       "accepted_forms": [
         "justify",
@@ -834,6 +844,7 @@
     "cn_gloss": "预测；推断预期结果",
     "olevel_cloze": {
       "sentence": "Using the reactivity series, ____ what will be observed when zinc granules are added to aqueous copper(II) sulfate.",
+      "sentence_cn": "利用金属活动性顺序表，预测将锌粒加入硫酸铜(II)水溶液中时会观察到的现象。",
       "answer": "predict",
       "accepted_forms": [
         "predict",
@@ -916,6 +927,7 @@
     "cn_gloss": "估算；估计近似值",
     "olevel_cloze": {
       "sentence": "From the cumulative frequency curve, ____ the median mass of the 120 apples harvested.",
+      "sentence_cn": "根据累积频率曲线，估算收获的 120 个苹果的中位质量。",
       "answer": "estimate",
       "accepted_forms": [
         "estimate",
@@ -996,6 +1008,7 @@
     "cn_gloss": "测定；通过计算求得",
     "olevel_cloze": {
       "sentence": "Use your line of best fit to ____ the focal length f of the converging lens.",
+      "sentence_cn": "利用你画出的最佳拟合直线，测定该会聚透镜的焦距 f。",
       "answer": "determine",
       "accepted_forms": [
         "determine",
@@ -1078,6 +1091,7 @@
     "cn_gloss": "验证；核实（成立）",
     "olevel_cloze": {
       "sentence": "Substitute x = -2 into the polynomial to ____ that (x + 2) is a factor of f(x).",
+      "sentence_cn": "将 x = -2 代入该多项式，以验证 (x + 2) 是 f(x) 的一个因式。",
       "answer": "verify",
       "accepted_forms": [
         "verify",
@@ -1159,6 +1173,7 @@
     "cn_gloss": "求值；评估优劣",
     "olevel_cloze": {
       "sentence": "Without using a calculator, ____ the definite integral of (3x^2 - 4x) from x = 1 to x = 3.",
+      "sentence_cn": "在不使用计算器的情况下，求 (3x^2 - 4x) 从 x = 1 到 x = 3 的定积分值。",
       "answer": "evaluate",
       "accepted_forms": [
         "evaluate",
@@ -1240,6 +1255,7 @@
     "cn_gloss": "简述；概述主要步骤",
     "olevel_cloze": {
       "sentence": "____ a laboratory procedure to prepare a pure, dry sample of insoluble barium sulfate from two aqueous solutions.",
+      "sentence_cn": "简述一种由两种水溶液制备纯净、干燥的不溶性硫酸钡样品的实验步骤。",
       "answer": "Outline",
       "accepted_forms": [
         "Outline",
@@ -1320,6 +1336,7 @@
     "cn_gloss": "区分；鉴别差异",
     "olevel_cloze": {
       "sentence": "Describe one chemical test to ____ between a saturated alkane and an unsaturated alkene.",
+      "sentence_cn": "描述一种化学检验方法，以区分饱和烷烃和不饱和烯烃。",
       "answer": "distinguish",
       "accepted_forms": [
         "distinguish",
@@ -1400,6 +1417,7 @@
     "cn_gloss": "解释……的原因；说明成因",
     "olevel_cloze": {
       "sentence": "____ the slight decrease in measured mass when calcium carbonate reacts with dilute acid in an open flask.",
+      "sentence_cn": "解释碳酸钙在敞口烧瓶中与稀酸反应时，测得质量略微下降的原因。",
       "answer": "Account for",
       "accepted_forms": [
         "Account for",
@@ -1480,6 +1498,7 @@
     "cn_gloss": "用……原理解释",
     "olevel_cloze": {
       "sentence": "____ kinetic particle theory why heating a sealed gas syringe increases the pressure inside.",
+      "sentence_cn": "用粒子动理论解释为什么加热密封的气体注射器会使其内部压强增大。",
       "answer": "Explain in terms of",
       "accepted_forms": [
         "Explain in terms of",
@@ -1560,6 +1579,7 @@
     "cn_gloss": "比较（异同点）",
     "olevel_cloze": {
       "sentence": "____ the spread and median test scores of Class 4A and Class 4B using their box-and-whisker plots.",
+      "sentence_cn": "利用 4A 班和 4B 班的箱线图，比较两班测验成绩的离散程度和中位数。",
       "answer": "Compare",
       "accepted_forms": [
         "Compare",
@@ -1640,6 +1660,7 @@
     "cn_gloss": "对比（突出不同点）",
     "olevel_cloze": {
       "sentence": "____ the arrangement and movement of particles in solid iodine with those in gaseous iodine.",
+      "sentence_cn": "对比固态碘与气态碘中粒子的排列方式和运动情况的差异。",
       "answer": "Contrast",
       "accepted_forms": [
         "Contrast",
@@ -1721,6 +1742,7 @@
     "cn_gloss": "化简（代数式或分数）",
     "olevel_cloze": {
       "sentence": "____ the algebraic fraction (x^2 - 9) / (x^2 - 5x + 6) completely.",
+      "sentence_cn": "将代数分式 (x^2 - 9) / (x^2 - 5x + 6) 彻底化简。",
       "answer": "Simplify",
       "accepted_forms": [
         "Simplify",
@@ -1802,6 +1824,7 @@
     "cn_gloss": "解（方程或不等式）",
     "olevel_cloze": {
       "sentence": "____ the inequality 3x - 7 <= 5x + 1 and represent the range of x on a number line.",
+      "sentence_cn": "解不等式 3x - 7 <= 5x + 1，并在数轴上表示出 x 的取值范围。",
       "answer": "Solve",
       "accepted_forms": [
         "Solve",
@@ -1882,6 +1905,7 @@
     "cn_gloss": "严格证明（定理或恒等式）",
     "olevel_cloze": {
       "sentence": "____ the trigonometric identity (1 - cos^2 x) / sin x = sin x for all angles where sin x != 0.",
+      "sentence_cn": "证明对于所有满足 sin x != 0 的角，三角恒等式 (1 - cos^2 x) / sin x = sin x 成立。",
       "answer": "Prove",
       "accepted_forms": [
         "Prove",
@@ -1962,6 +1986,7 @@
     "cn_gloss": "四舍五入；取近似值",
     "olevel_cloze": {
       "sentence": "Unless stated otherwise, ____ non-exact numerical answers to 3 significant figures and angles in degrees to 1 decimal place.",
+      "sentence_cn": "除非另有说明，请将非精确数值答案四舍五入至 3 位有效数字，并以度为单位的角度四舍五入至 1 位小数。",
       "answer": "round off",
       "accepted_forms": [
         "round off",
@@ -2042,6 +2067,7 @@
     "cn_gloss": "有效数字",
     "olevel_cloze": {
       "sentence": "Give your final answer for the radius correct to three ____.",
+      "sentence_cn": "将半径的最终答案精确到三位有效数字。",
       "answer": "significant figures",
       "accepted_forms": [
         "significant figures",
@@ -2121,6 +2147,7 @@
     "cn_gloss": "小数位数",
     "olevel_cloze": {
       "sentence": "All angles measured in degrees must be given correct to one ____ unless specified otherwise.",
+      "sentence_cn": "除非另有规定，所有以度为单位测得的角度都必须保留一位小数。",
       "answer": "decimal places",
       "accepted_forms": [
         "decimal places",
@@ -2200,6 +2227,7 @@
     "cn_gloss": "精确值（非近似小数）",
     "olevel_cloze": {
       "sentence": "Without using a calculator, find the ____ of cos 150 degrees in surd form.",
+      "sentence_cn": "在不使用计算器的情况下，以根式形式求出 cos 150° 的精确值。",
       "answer": "exact value",
       "accepted_forms": [
         "exact value",
@@ -2280,6 +2308,7 @@
     "cn_gloss": "按升序排列；从小到大",
     "olevel_cloze": {
       "sentence": "Expand (2 - x)^5 ____ of x up to and including the term in x^3.",
+      "sentence_cn": "将 (2 - x)^5 按 x 的升幂展开，直至并包括含 x^3 的项。",
       "answer": "in ascending order",
       "accepted_forms": [
         "in ascending order",
@@ -2359,6 +2388,7 @@
     "cn_gloss": "成正比的",
     "olevel_cloze": {
       "sentence": "For an ohmic conductor at constant temperature, the current flowing through it is ____ to the potential difference across it.",
+      "sentence_cn": "对于恒温下的欧姆导体，流过它的电流与其两端的电势差成正比。",
       "answer": "directly proportional",
       "accepted_forms": [
         "directly proportional"
@@ -2437,6 +2467,7 @@
     "cn_gloss": "成反比的",
     "olevel_cloze": {
       "sentence": "At constant temperature, the pressure of a fixed mass of gas is ____ to its volume.",
+      "sentence_cn": "在恒温下，一定质量气体的压强与其体积成反比。",
       "answer": "inversely proportional",
       "accepted_forms": [
         "inversely proportional"
@@ -2515,6 +2546,7 @@
     "cn_gloss": "可忽略不计的；微小的",
     "olevel_cloze": {
       "sentence": "Assuming air resistance is ____, calculate the speed of the steel ball just before it hits the ground.",
+      "sentence_cn": "假设空气阻力可忽略不计，计算钢球在触地瞬间的速率。",
       "answer": "negligible",
       "accepted_forms": [
         "negligible"
@@ -2596,6 +2628,7 @@
     "cn_gloss": "恒定速率；匀速变化率",
     "olevel_cloze": {
       "sentence": "Water is poured into an empty conical container at a ____ of 12 cm^3 per second.",
+      "sentence_cn": "水以每秒 12 cm^3 的恒定速率注入一个空的圆锥形容器中。",
       "answer": "constant rate",
       "accepted_forms": [
         "constant rate"
@@ -2676,6 +2709,7 @@
     "cn_gloss": "均匀的；恒定的",
     "olevel_cloze": {
       "sentence": "A ____ metre rule of mass 120 g balances horizontally on a knife edge placed at the 50.0 cm mark.",
+      "sentence_cn": "一把质量为 120 g 的均匀米尺在置于 50.0 cm 刻度处的刀口上水平平衡。",
       "answer": "uniform",
       "accepted_forms": [
         "uniform"
@@ -2757,6 +2791,7 @@
     "cn_gloss": "静止的；处于静止状态",
     "olevel_cloze": {
       "sentence": "Calculate the time t when the particle is momentarily ____, meaning its velocity v equals zero.",
+      "sentence_cn": "计算质点瞬时处于静止状态（即其速度 v 等于零）的时刻 t。",
       "answer": "at rest",
       "accepted_forms": [
         "at rest"
@@ -2836,6 +2871,7 @@
     "cn_gloss": "滴定管",
     "olevel_cloze": {
       "sentence": "Record the initial and final ____ readings to two decimal places during the acid-alkali titration.",
+      "sentence_cn": "在酸碱滴定过程中，将滴定管的初始读数和终了读数记录至两位小数。",
       "answer": "burette",
       "accepted_forms": [
         "burette",
@@ -2912,6 +2948,7 @@
     "cn_gloss": "移液管",
     "olevel_cloze": {
       "sentence": "Use a ____ and safety filler to transfer exactly 25.0 cm^3 of aqueous sodium hydroxide into the conical flask.",
+      "sentence_cn": "使用移液管和洗耳球，准确量取 25.0 cm^3 的氢氧化钠水溶液移入锥形瓶中。",
       "answer": "pipette",
       "accepted_forms": [
         "pipette",
@@ -2989,6 +3026,7 @@
     "cn_gloss": "锥形瓶",
     "olevel_cloze": {
       "sentence": "Swirl the ____ continuously while adding dilute hydrochloric acid drop by drop from the burette.",
+      "sentence_cn": "从滴定管中逐滴滴加稀盐酸的同时，持续摇动锥形瓶。",
       "answer": "conical flask",
       "accepted_forms": [
         "conical flask"
@@ -3065,6 +3103,7 @@
     "cn_gloss": "容量瓶",
     "olevel_cloze": {
       "sentence": "Transfer the dissolved salt quantitatively into a 250 cm^3 ____ and top up to the mark with distilled water.",
+      "sentence_cn": "将溶解后的盐定量转移至 250 cm^3 的容量瓶中，并用蒸馏水定容至刻度线。",
       "answer": "volumetric flask",
       "accepted_forms": [
         "volumetric flask"
@@ -3141,6 +3180,7 @@
     "cn_gloss": "量筒",
     "olevel_cloze": {
       "sentence": "Use a 50 cm^3 ____ to add an excess volume of 30 cm^3 of dilute sulfuric acid to the marble chips.",
+      "sentence_cn": "使用 50 cm^3 的量筒向大理石碎块中加入过量的 30 cm^3 稀硫酸。",
       "answer": "measuring cylinder",
       "accepted_forms": [
         "measuring cylinder"
@@ -3215,6 +3255,7 @@
     "cn_gloss": "烧杯",
     "olevel_cloze": {
       "sentence": "Dissolve the solid copper(II) oxide in warm dilute sulfuric acid inside a 250 cm^3 ____ while stirring with a glass rod.",
+      "sentence_cn": "在 250 cm^3 的烧杯中用玻璃棒搅拌，使固体氧化铜(II)溶解在温热的稀硫酸中。",
       "answer": "beaker",
       "accepted_forms": [
         "beaker"
@@ -3289,6 +3330,7 @@
     "cn_gloss": "试管",
     "olevel_cloze": {
       "sentence": "Pour 2 cm^3 of solution Y into a clean ____ and add aqueous sodium hydroxide dropwise to test for cations.",
+      "sentence_cn": "将 2 cm^3 溶液 Y 倒入洁净的试管中，并逐滴加入氢氧化钠水溶液以检验阳离子。",
       "answer": "test tube",
       "accepted_forms": [
         "test tube"
@@ -3365,6 +3407,7 @@
     "cn_gloss": "大试管；耐热沸腾管",
     "olevel_cloze": {
       "sentence": "Heat two spatulas of green copper(II) carbonate strongly in a dry ____ and bubble any gas evolved into limewater.",
+      "sentence_cn": "在干燥的大试管中强热两药匙绿色的碳酸铜(II)，并将逸出的气体通入澄清石灰水中。",
       "answer": "boiling tube",
       "accepted_forms": [
         "boiling tube"
@@ -3439,6 +3482,7 @@
     "cn_gloss": "铁架台",
     "olevel_cloze": {
       "sentence": "Clamp the burette vertically onto the ____ so that its scale is completely upright before taking readings.",
+      "sentence_cn": "将滴定管垂直夹在铁架台上，使刻度完全竖直后再进行读数。",
       "answer": "retort stand",
       "accepted_forms": [
         "retort stand"
@@ -3514,6 +3558,7 @@
     "cn_gloss": "三脚架",
     "olevel_cloze": {
       "sentence": "Place the wire gauze flat across the ____ before resting the beaker of solution above the Bunsen flame.",
+      "sentence_cn": "先将石棉网平放在三脚架上，再将盛有溶液的烧杯放在本生灯火焰上方。",
       "answer": "tripod",
       "accepted_forms": [
         "tripod",
@@ -3589,6 +3634,7 @@
     "cn_gloss": "石棉网；铁丝网",
     "olevel_cloze": {
       "sentence": "Always rest a glass beaker on a ____ rather than directly in a bare flame so the base heats evenly without cracking.",
+      "sentence_cn": "务必将玻璃烧杯放在石棉网上，而不要直接置于裸露的火焰中，这样底部才能受热均匀而不致破裂。",
       "answer": "wire gauze",
       "accepted_forms": [
         "wire gauze"
@@ -3665,6 +3711,7 @@
     "cn_gloss": "本生灯",
     "olevel_cloze": {
       "sentence": "Open the air hole on the ____ halfway to obtain a steady, non-luminous blue flame for strong heating.",
+      "sentence_cn": "将本生灯的进气孔打开一半，以获得稳定、不发光的蓝色火焰进行强热。",
       "answer": "Bunsen burner",
       "accepted_forms": [
         "Bunsen burner"
@@ -3740,6 +3787,7 @@
     "cn_gloss": "坩埚",
     "olevel_cloze": {
       "sentence": "Weigh the magnesium ribbon inside a covered ____ before and after heating to determine its empirical formula.",
+      "sentence_cn": "在加热前后分别称量带盖坩埚中的镁条质量，以测定其实验式。",
       "answer": "crucible",
       "accepted_forms": [
         "crucible"
@@ -3815,6 +3863,7 @@
     "cn_gloss": "蒸发皿",
     "olevel_cloze": {
       "sentence": "Heat the filtrate gently in an ____ until it becomes saturated, then leave it to cool and crystallise.",
+      "sentence_cn": "在蒸发皿中温和加热滤液直至饱和，然后静置冷却结晶。",
       "answer": "evaporating dish",
       "accepted_forms": [
         "evaporating dish"
@@ -3891,6 +3940,7 @@
     "cn_gloss": "过滤漏斗",
     "olevel_cloze": {
       "sentence": "Pour the mixture of sand and salt water slowly through a ____ lined with folded filter paper.",
+      "sentence_cn": "将沙子和盐水的混合物缓慢倒入垫有折叠滤纸的过滤漏斗中。",
       "answer": "filter funnel",
       "accepted_forms": [
         "filter funnel"
@@ -3966,6 +4016,7 @@
     "cn_gloss": "分液漏斗",
     "olevel_cloze": {
       "sentence": "Open the tap of the ____ carefully to run off the denser lower aqueous layer from the floating organic oil.",
+      "sentence_cn": "小心打开分液漏斗的活塞，将密度较大的下层水相从上层漂浮的有机油层下方放出。",
       "answer": "separating funnel",
       "accepted_forms": [
         "separating funnel"
@@ -4041,6 +4092,7 @@
     "cn_gloss": "气体注射器；集气针筒",
     "olevel_cloze": {
       "sentence": "Connect the delivery tube to a 100 cm^3 ____ to measure the volume of hydrogen evolved every 30 seconds.",
+      "sentence_cn": "将导气管连接到 100 cm^3 的气体注射器上，每 30 秒测量一次逸出氢气的体积。",
       "answer": "gas syringe",
       "accepted_forms": [
         "gas syringe"
@@ -4117,6 +4169,7 @@
     "cn_gloss": "温度计",
     "olevel_cloze": {
       "sentence": "Stir the mixture gently with a glass rod—never with the fragile ____—before recording the highest temperature reached.",
+      "sentence_cn": "记录所达到的最高温度前，应用玻璃棒轻轻搅拌混合物——切勿用易碎的温度计搅拌。",
       "answer": "thermometer",
       "accepted_forms": [
         "thermometer"
@@ -4191,6 +4244,7 @@
     "cn_gloss": "秒表",
     "olevel_cloze": {
       "sentence": "Start the ____ the instant the marble chips drop into the acid and time 20 complete oscillations in Physics.",
+      "sentence_cn": "大理石碎块落入酸中的瞬间按下秒表计时；在物理实验中则用秒表测量 20 次全振动的时间。",
       "answer": "stopwatch",
       "accepted_forms": [
         "stopwatch"
@@ -4268,6 +4322,7 @@
     "cn_gloss": "电流表；安培计",
     "olevel_cloze": {
       "sentence": "Connect the ____ in series with the nichrome wire so that the full circuit current flows through it.",
+      "sentence_cn": "将电流表与镍铬合金丝串联连接，使电路中的全部电流都流经该电流表。",
       "answer": "ammeter",
       "accepted_forms": [
         "ammeter"
@@ -4344,6 +4399,7 @@
     "cn_gloss": "电压表；伏特计",
     "olevel_cloze": {
       "sentence": "Connect the ____ in parallel across resistor R to measure the potential difference between its two terminals.",
+      "sentence_cn": "将电压表并联在电阻 R 两端，以测量其两个接线端之间的电势差。",
       "answer": "voltmeter",
       "accepted_forms": [
         "voltmeter"
@@ -4419,6 +4475,7 @@
     "cn_gloss": "游标卡尺",
     "olevel_cloze": {
       "sentence": "Use the inside jaws of the ____ to measure the internal diameter of the hollow metal pipe to 0.01 cm.",
+      "sentence_cn": "使用游标卡尺的内测量爪测量空心金属管的内径，精确到 0.01 cm。",
       "answer": "vernier calipers",
       "accepted_forms": [
         "vernier calipers",
@@ -4497,6 +4554,7 @@
     "cn_gloss": "螺旋测微器；千分尺",
     "olevel_cloze": {
       "sentence": "Turn the ratchet of the ____ gently until it clicks to measure the diameter of the thin copper wire to 0.01 mm.",
+      "sentence_cn": "轻轻转动螺旋测微器的棘轮直至听到咔哒声，以测量细铜丝的直径，精确到 0.01 mm。",
       "answer": "micrometer screw gauge",
       "accepted_forms": [
         "micrometer screw gauge",
@@ -4573,6 +4631,7 @@
     "cn_gloss": "弯液面",
     "olevel_cloze": {
       "sentence": "Position your eyes level with the bottom of the ____ when reading the volume of aqueous acid in the burette.",
+      "sentence_cn": "读取滴定管中酸溶液的体积时，视线应与弯液面最低处保持水平。",
       "answer": "meniscus",
       "accepted_forms": [
         "meniscus"
@@ -4647,6 +4706,7 @@
     "cn_gloss": "视差误差",
     "olevel_cloze": {
       "sentence": "Place your eye directly perpendicular to the metre rule markings to eliminate ____.",
+      "sentence_cn": "将视线正对并垂直于米尺刻度，以消除视差误差。",
       "answer": "parallax error",
       "accepted_forms": [
         "parallax error"
@@ -4722,6 +4782,7 @@
     "cn_gloss": "零点误差",
     "olevel_cloze": {
       "sentence": "Because the micrometer reads +0.03 mm with its jaws closed, subtract this ____ from every measured thickness.",
+      "sentence_cn": "由于螺旋测微器在测砧闭合时的读数为 +0.03 mm，因此每次测得的厚度都需减去这一零点误差。",
       "answer": "zero error",
       "accepted_forms": [
         "zero error"
@@ -4798,6 +4859,7 @@
     "cn_gloss": "系统误差",
     "olevel_cloze": {
       "sentence": "A faulty balance that always reads 0.5 g too heavy introduces a ____ that shifts the entire graph vertically.",
+      "sentence_cn": "一台读数总是偏重 0.5 g 的故障天平会引入系统误差，从而使整条图像沿竖直方向发生平移。",
       "answer": "systematic error",
       "accepted_forms": [
         "systematic error"
@@ -4875,6 +4937,7 @@
     "cn_gloss": "随机误差",
     "olevel_cloze": {
       "sentence": "Take three timing trials for 20 pendulum swings and calculate the mean to minimise ____ from human reaction time.",
+      "sentence_cn": "对单摆的 20 次摆动进行三次计时并计算平均值，以尽量减小人为反应时间带来的随机误差。",
       "answer": "random error",
       "accepted_forms": [
         "random error"
@@ -4952,6 +5015,7 @@
     "cn_gloss": "异常数据；离群结果",
     "olevel_cloze": {
       "sentence": "Circle the ____ at t = 40 s on your graph and exclude it when drawing the line of best fit.",
+      "sentence_cn": "在图上圈出 t = 40 s 处的异常数据，并在绘制最佳拟合直线时将其排除。",
       "answer": "anomalous result",
       "accepted_forms": [
         "anomalous result",
@@ -5032,6 +5096,7 @@
     "cn_gloss": "控制变量；不变量",
     "olevel_cloze": {
       "sentence": "Keeping the volume of dilute acid fixed at 50 cm^3 makes it a ____ for a fair comparison of temperature.",
+      "sentence_cn": "将稀酸的体积固定为 50 cm^3，使其成为一个控制变量，从而对温度的影响进行公平比较。",
       "answer": "control variable",
       "accepted_forms": [
         "control variable"
@@ -5111,6 +5176,7 @@
     "cn_gloss": "自变量",
     "olevel_cloze": {
       "sentence": "In an investigation of how wire length affects resistance, the length of the wire is the ____.",
+      "sentence_cn": "在探究导线长度如何影响电阻的实验中，导线的长度是自变量。",
       "answer": "independent variable",
       "accepted_forms": [
         "independent variable"
@@ -5189,6 +5255,7 @@
     "cn_gloss": "因变量",
     "olevel_cloze": {
       "sentence": "Measure the volume of oxygen collected in 60 seconds as the ____ when varying catalyst mass.",
+      "sentence_cn": "在改变催化剂质量的同时，测量 60 秒内收集到的氧气体积作为因变量。",
       "answer": "dependent variable",
       "accepted_forms": [
         "dependent variable"
@@ -5268,6 +5335,7 @@
     "cn_gloss": "精密度；读数精细度",
     "olevel_cloze": {
       "sentence": "A micrometer screw gauge has higher ____ (0.01 mm) than a metre rule (1 mm), giving tightly clustered readings.",
+      "sentence_cn": "螺旋测微器的精密度（0.01 mm）高于米尺（1 mm），能够给出高度集中的读数。",
       "answer": "precision",
       "accepted_forms": [
         "precision"
@@ -5348,6 +5416,7 @@
     "cn_gloss": "准确度；接近真实值程度",
     "olevel_cloze": {
       "sentence": "Correcting the balance's zero error improved the ____ of the measured mass so it matched the true value.",
+      "sentence_cn": "修正天平的零点误差提高了所测质量的准确度，使其与真实值相符。",
       "answer": "accuracy",
       "accepted_forms": [
         "accuracy"
@@ -5428,6 +5497,7 @@
     "cn_gloss": "可靠性；结果可信度",
     "olevel_cloze": {
       "sentence": "Repeat the titration until two concordant results within 0.20 cm^3 are obtained to improve ____.",
+      "sentence_cn": "重复滴定直到获得两次相差在 0.20 cm^3 以内的一致结果，以提高实验结果的可靠性。",
       "answer": "reliability",
       "accepted_forms": [
         "reliability"
@@ -5507,6 +5577,7 @@
     "cn_gloss": "可重复性",
     "olevel_cloze": {
       "sentence": "Obtaining three oscillation periods of 1.42 s, 1.43 s, and 1.42 s with the same pendulum demonstrates high ____.",
+      "sentence_cn": "用同一个单摆测得三次振动周期分别为 1.42 s、1.43 s 和 1.42 s，这表明实验具有很高的可重复性。",
       "answer": "repeatability",
       "accepted_forms": [
         "repeatability"
@@ -5585,6 +5656,7 @@
     "cn_gloss": "对照实验；公平测试",
     "olevel_cloze": {
       "sentence": "Use equal masses and identical surface areas of zinc in both beakers to ensure a ____.",
+      "sentence_cn": "在两个烧杯中使用质量相等且表面积相同的锌，以确保这是一次公平的对照实验。",
       "answer": "fair test",
       "accepted_forms": [
         "fair test"
@@ -5665,6 +5737,7 @@
     "cn_gloss": "假设；科学猜想",
     "olevel_cloze": {
       "sentence": "Design an experiment to test the student's ____ that the period of a pendulum increases with the mass of the bob.",
+      "sentence_cn": "设计一个实验来检验该学生的假设：单摆的周期随摆球质量的增加而增大。",
       "answer": "hypothesis",
       "accepted_forms": [
         "hypothesis"
@@ -5743,6 +5816,7 @@
     "cn_gloss": "实验仪器；装置",
     "olevel_cloze": {
       "sentence": "Draw a clearly labelled diagram of the ____ required to collect and dry ammonia gas in the laboratory.",
+      "sentence_cn": "绘制一张标注清晰的装置图，展示在实验室中收集并干燥氨气所需的实验仪器。",
       "answer": "apparatus",
       "accepted_forms": [
         "apparatus"
@@ -5819,6 +5893,7 @@
     "cn_gloss": "标本；试样",
     "olevel_cloze": {
       "sentence": "Mount the thin onion epidermis ____ carefully on a glass slide and stain it with iodine solution.",
+      "sentence_cn": "小心地将洋葱表皮薄片标本封片在载玻片上，并用碘液染色。",
       "answer": "specimen",
       "accepted_forms": [
         "specimen"
@@ -5895,6 +5970,7 @@
     "cn_gloss": "滤液",
     "olevel_cloze": {
       "sentence": "After filtering off the excess copper(II) oxide, collect the blue copper(II) sulfate ____ in a clean beaker.",
+      "sentence_cn": "滤除过量的氧化铜(II)后，用洁净的烧杯收集蓝色的硫酸铜(II)滤液。",
       "answer": "filtrate",
       "accepted_forms": [
         "filtrate"
@@ -5971,6 +6047,7 @@
     "cn_gloss": "滤渣；残留物",
     "olevel_cloze": {
       "sentence": "Wash the white lead(II) sulfate ____ with cold distilled water to remove soluble impurities, then dry it.",
+      "sentence_cn": "用冷蒸馏水洗涤白色的硫酸铅(II)滤渣以除去可溶性杂质，然后将其干燥。",
       "answer": "residue",
       "accepted_forms": [
         "residue"
@@ -6049,6 +6126,7 @@
     "cn_gloss": "馏出液；蒸馏液",
     "olevel_cloze": {
       "sentence": "During fractional distillation of fermented glucose, ethanol is collected as the first ____ at 78 degrees Celsius.",
+      "sentence_cn": "在发酵葡萄糖溶液的分馏过程中，在 78 摄氏度时首先收集到的馏出液是乙醇。",
       "answer": "distillate",
       "accepted_forms": [
         "distillate"
@@ -6128,6 +6206,7 @@
     "cn_gloss": "化学试剂",
     "olevel_cloze": {
       "sentence": "Aqueous silver nitrate is the key ____ used after dilute nitric acid to detect chloride ions.",
+      "sentence_cn": "硝酸银水溶液是在加入稀硝酸之后用来检验氯离子的关键化学试剂。",
       "answer": "reagent",
       "accepted_forms": [
         "reagent"
@@ -6204,6 +6283,7 @@
     "cn_gloss": "指示剂",
     "olevel_cloze": {
       "sentence": "Add two drops of methyl orange ____ to the alkali in the conical flask before titrating with dilute acid.",
+      "sentence_cn": "在用稀酸滴定之前，向锥形瓶中的碱液里滴加两滴甲基橙指示剂。",
       "answer": "indicator",
       "accepted_forms": [
         "indicator"

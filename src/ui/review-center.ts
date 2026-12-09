@@ -8,6 +8,16 @@ import {
 } from '../engine/spelling-diff';
 import type { ReviewController } from '../game/review-controller';
 import { CHARACTERS } from '../story/characters';
+import {
+  buildRemediationBoxHtml,
+  buildRemediationExampleBoxHtml,
+  buildRemediationSentenceCnHtml,
+  clearRemediationBodyMask,
+  maskWordOccurrencesHtml,
+  resolvePromptRemediationTarget,
+  stemHasFullEnglishSentence,
+  wireRemediationBox,
+} from './remediation';
 import type {
   CharacterId,
   FlashcardRating,
@@ -82,10 +92,15 @@ function formatTierLabel(tier: PriorityTier): string {
   }
 }
 
-function formatSentenceWithBlank(sentence: string, revealedAnswer?: string): string {
+function formatSentenceWithBlank(
+  sentence: string,
+  revealedAnswer?: string,
+  maskWord = false,
+): string {
   const escaped = escapeHtml(sentence);
+  const maskAttr = maskWord ? ' data-remediation-mask="word"' : '';
   const replacement = revealedAnswer
-    ? `<span class="review-blank-filled">${escapeHtml(revealedAnswer)}</span>`
+    ? `<span class="review-blank-filled"${maskAttr}>${escapeHtml(revealedAnswer)}</span>`
     : `<span class="review-blank-gap">______</span>`;
   return escaped.replace(/_{3,}/g, replacement);
 }
@@ -147,6 +162,7 @@ export class ReviewCenterView {
   private spellSummary: ReviewSessionSummary | null = null;
   private spellUsedHintOnLast = false;
   private spellAllowKeyAdvanceAfter = 0;
+  private spellRemediationPassed = false;
   private spotlightSpell: SpotlightSpellingState | null = null;
 
   // Tab 3: Focused No-Story Quiz
@@ -154,6 +170,8 @@ export class ReviewCenterView {
   private quizPrompt: GamePrompt | null = null;
   private quizLastResult: ReviewQuizResult | null = null;
   private quizPickedChoiceId: string | undefined = undefined;
+  private quizLastTypedRaw = '';
+  private quizRemediationPassed = false;
   private quizUsedHint = false;
   private quizHintText = '';
   private quizSummary: ReviewSessionSummary | null = null;
@@ -309,6 +327,7 @@ export class ReviewCenterView {
 
   private initTabData(allowWarmup: boolean): void {
     this.stopAudioLoop();
+    clearRemediationBodyMask();
     this.reviewController.cancelActiveSession();
     this.warmupActive = allowWarmup;
 
@@ -319,11 +338,14 @@ export class ReviewCenterView {
     this.spellCard = null;
     this.spellSummary = null;
     this.spellUsedHintOnLast = false;
+    this.spellRemediationPassed = false;
     this.spotlightSpell = null;
 
     this.quizPrompt = null;
     this.quizLastResult = null;
     this.quizPickedChoiceId = undefined;
+    this.quizLastTypedRaw = '';
+    this.quizRemediationPassed = false;
     this.quizUsedHint = false;
     this.quizHintText = '';
     this.quizSummary = null;
@@ -928,7 +950,7 @@ export class ReviewCenterView {
   // Tab 2: Full Manual Spelling Dictation (KEY FEATURE)
   // =========================================================================
 
-  private buildSpellingDiffHtml(grade: ManualSpellingGrade): string {
+  private buildSpellingDiffHtml(grade: ManualSpellingGrade, maskExpected = false): string {
     const segsHtml = grade.diffSegments
       .map((seg) => {
         const cls = `diff-seg diff-${seg.status}`;
@@ -954,10 +976,10 @@ export class ReviewCenterView {
             <span class="diff-legend-dot is-missing">金底=漏字</span>
           </span>
         </div>
-        <div class="spelling-diff-strip" aria-label="逐字母拼写对比">${segsHtml}</div>
+        <div class="spelling-diff-strip"${maskExpected ? ' data-remediation-mask="word"' : ''} aria-label="逐字母拼写对比">${segsHtml}</div>
         <div class="spelling-diff-compare">
           <span>你的输入：<code>${escapeHtml(grade.entered || '（空）')}</code></span>
-          <span>新加坡英式标准：<strong>${escapeHtml(grade.expected)}</strong></span>
+          <span>新加坡英式标准：<strong${maskExpected ? ' data-remediation-mask="word"' : ''}>${escapeHtml(grade.expected)}</strong></span>
         </div>
       </div>
     `;
@@ -981,6 +1003,7 @@ export class ReviewCenterView {
       : card!.hintMask;
     const awaitingContinue = activeSpotlight ? activeSpotlight.awaitingContinue : card!.awaitingContinue;
     const lastGrade = activeSpotlight ? activeSpotlight.lastGrade : card!.lastGrade;
+    const isMiss = awaitingContinue && Boolean(lastGrade && !lastGrade.correct);
 
     const pct = card ? Math.round((card.completedCount / Math.max(1, card.totalUnique)) * 100) : 0;
 
@@ -1035,11 +1058,21 @@ export class ReviewCenterView {
                   <span class="spelling-cn-gloss">${escapeHtml(it.cn_gloss)}</span>
                   <span class="pill pill-sky">${escapeHtml(it.pos)}</span>
                 </div>
-                <p class="spelling-en-def">${escapeHtml(it.en_definition)}</p>
+                <p class="spelling-en-def">${
+                  isMiss
+                    ? maskWordOccurrencesHtml(it.en_definition, [
+                        it.headword,
+                        it.olevel_cloze.answer,
+                        ...(it.olevel_cloze.accepted_forms ?? []),
+                      ])
+                    : escapeHtml(it.en_definition)
+                }</p>
                 <p class="spelling-cloze-line">${formatSentenceWithBlank(
                   it.olevel_cloze.sentence,
-                  awaitingContinue ? (it.olevel_cloze.answer || it.headword) : undefined
+                  awaitingContinue ? (it.olevel_cloze.answer || it.headword) : undefined,
+                  isMiss,
                 )}</p>
+                ${isMiss ? buildRemediationSentenceCnHtml(it) : ''}
               `
           }
 
@@ -1066,7 +1099,7 @@ export class ReviewCenterView {
               ? `
                 <div class="spelling-hint-mask" data-spell="hint-mask">
                   <span class="spelling-hint-mask-lbl">渐进字母提示：</span>
-                  <code>${escapeHtml(hintMask)}</code>
+                  <code${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(hintMask)}</code>
                 </div>
               `
               : ''
@@ -1112,8 +1145,9 @@ export class ReviewCenterView {
     grade: ManualSpellingGrade,
     isSpotlight: boolean
   ): string {
+    const isMiss = !grade.correct;
     const hasAme = Boolean(grade.softUsWarning);
-    const toneCls = !grade.correct ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
+    const toneCls = isMiss ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
 
     let headline = '';
     if (grade.correct && !hasAme) {
@@ -1124,26 +1158,40 @@ export class ReviewCenterView {
       headline = `⚠ ${escapeHtml(grade.softUsWarning)}`;
     } else {
       headline = isSpotlight
-        ? `✗ 拼写有偏差，对照下方红绿字母看清后再继续！`
-        : `✗ 拼写有偏差 · 已排入稍后重练队列，先看清逐字母差异！`;
+        ? `✗ 拼写有偏差，对照下方红绿字母看清后手写巩固一次！`
+        : `✗ 拼写有偏差 · 已排入稍后重练队列，先完成下方手写巩固解锁下一题！`;
     }
+
+    const remediationBoxHtml = isMiss
+      ? buildRemediationBoxHtml(it.headword, this.spellRemediationPassed)
+      : '';
 
     return `
       <div class="spelling-result-card ${toneCls}" data-spell="result-card">
         <div class="spelling-result-headline">${headline}</div>
-        ${this.buildSpellingDiffHtml(grade)}
+        ${this.buildSpellingDiffHtml(grade, isMiss)}
 
         <div class="spelling-word-summary">
           <div class="feedback-word-line">
-            <strong class="feedback-headword">${escapeHtml(it.headword)}</strong>
+            <strong class="feedback-headword"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(it.headword)}</strong>
             <span class="duel-ipa">${escapeHtml(it.uk_ipa)}</span>
             <span class="feedback-cn">${escapeHtml(it.cn_gloss)}</span>
           </div>
-          <div class="feedback-detail">${escapeHtml(it.en_definition)}</div>
-          <div class="feedback-detail">${formatSentenceWithBlank(it.olevel_cloze.sentence, it.olevel_cloze.answer || it.headword)}</div>
-          ${it.uk_spelling_note ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${escapeHtml(it.uk_spelling_note)}</div>` : ''}
-          ${it.synonym_register_notes.paraphrase_bridge ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</div>` : ''}
+          <div class="feedback-detail">${
+            isMiss
+              ? maskWordOccurrencesHtml(it.en_definition, [
+                  it.headword,
+                  it.olevel_cloze.answer,
+                  ...(it.olevel_cloze.accepted_forms ?? []),
+                ])
+              : escapeHtml(it.en_definition)
+          }</div>
+          <div class="feedback-detail">${formatSentenceWithBlank(it.olevel_cloze.sentence, it.olevel_cloze.answer || it.headword, isMiss)}</div>
+          ${it.uk_spelling_note ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${isMiss ? `<span data-remediation-mask="word">${escapeHtml(it.uk_spelling_note)}</span>` : escapeHtml(it.uk_spelling_note)}</div>` : ''}
+          ${it.synonym_register_notes.paraphrase_bridge ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${isMiss ? `<span data-remediation-mask="word">${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</span>` : escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</div>` : ''}
         </div>
+
+        ${remediationBoxHtml}
 
         <div class="feedback-actions">
           <button type="button" class="btn btn-dark feedback-audio-btn" data-spell="review-audio">
@@ -1152,7 +1200,7 @@ export class ReviewCenterView {
           <button type="button" class="btn btn-dark feedback-audio-btn" data-spell="review-slow">
             🐢 0.85x
           </button>
-          <button type="button" class="btn btn-hero duel-next-btn" data-spell="next-btn">
+          <button type="button" class="btn btn-hero duel-next-btn" data-spell="next-btn"${isMiss && !this.spellRemediationPassed ? ' disabled' : ''}>
             ${isSpotlight ? '回到词表 / 队列 &rarr;' : '下一题 · 继续 &rarr;'} <span class="kbd desktop-only-kbd">Enter</span>
           </button>
         </div>
@@ -1197,7 +1245,9 @@ export class ReviewCenterView {
 
     const pct = Math.round((progress.completedCount / Math.max(1, progress.totalUnique)) * 100);
     const locked = Boolean(this.quizLastResult);
+    const isMiss = Boolean(locked && this.quizLastResult && !this.quizLastResult.correct);
     const it = p.item;
+    const remediationTarget = resolvePromptRemediationTarget(p, this.quizLastResult?.correctDisplay);
 
     let stemHtml = '';
     if (p.format === '1B_audio' || p.audioOnly) {
@@ -1210,15 +1260,17 @@ export class ReviewCenterView {
           <button type="button" class="btn btn-sm btn-ghost-dark" data-rquiz="play-slow">🐢 0.85x 慢速</button>
           ${this.audio.isMuted() ? `<span class="duel-cn-cue" style="color:var(--gold-bright)">已静音提示：${escapeHtml(it.cn_gloss)} (${escapeHtml(it.uk_ipa)})</span>` : ''}
         </div>
+        ${isMiss ? buildRemediationExampleBoxHtml(it) : ''}
       `;
     } else if (p.format === '1A_recog') {
       stemHtml = `
         <p class="duel-instruction">${escapeHtml(p.instruction)}</p>
         <div class="duel-headword-row">
-          <h2 class="duel-headword">${escapeHtml(p.stemPrimary)}</h2>
+          <h2 class="duel-headword"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(p.stemPrimary)}</h2>
           <span class="duel-ipa">${escapeHtml(it.uk_ipa)}</span>
           <span class="pill pill-dark-cyan">${escapeHtml(it.pos)}</span>
         </div>
+        ${isMiss ? buildRemediationExampleBoxHtml(it) : ''}
       `;
     } else if (p.format === '2B_iyow' || p.format === '3C_summary') {
       const clean = p.stemPrimary.replace(/^["“]+|["”]+$/g, '');
@@ -1229,16 +1281,21 @@ export class ReviewCenterView {
           ${p.stemSecondary ? `<br /><span style="font-size:0.86em;color:#BAE6FD">${escapeHtml(p.stemSecondary)}</span>` : ''}
         </p>
         ${p.cnCue && !p.stemSecondary?.includes(p.cnCue) ? `<p class="duel-cn-cue">${escapeHtml(p.cnCue)}</p>` : ''}
+        ${isMiss ? buildRemediationExampleBoxHtml(it) : ''}
       `;
     } else {
+      const hasFullSentence = stemHasFullEnglishSentence(p.format);
       stemHtml = `
         <p class="duel-instruction">${escapeHtml(p.instruction)}</p>
         <p class="duel-sentence">${formatSentenceWithBlank(
           p.stemPrimary,
-          locked && this.quizLastResult ? this.quizLastResult.correctDisplay : undefined
+          locked && this.quizLastResult ? this.quizLastResult.correctDisplay : undefined,
+          isMiss,
         )}</p>
+        ${isMiss && hasFullSentence ? buildRemediationSentenceCnHtml(it) : ''}
         ${p.stemSecondary ? `<p class="duel-cn-cue">${escapeHtml(p.stemSecondary)}</p>` : ''}
         ${p.cnCue && !p.stemSecondary?.includes(p.cnCue) ? `<p class="duel-cn-cue">${escapeHtml(p.cnCue)}</p>` : ''}
+        ${isMiss && !hasFullSentence ? buildRemediationExampleBoxHtml(it) : ''}
       `;
     }
 
@@ -1265,7 +1322,16 @@ export class ReviewCenterView {
                 >
                   <span class="choice-key">${idx + 1}</span>
                   <span class="choice-content">
-                    <span class="choice-primary">${escapeHtml(c.label)}</span>
+                    <span class="choice-primary"${isMiss && c.isCorrect && p.format !== '1A_recog' ? ' data-remediation-mask="word"' : ''}>${
+                      isMiss && c.isCorrect && p.format === '1A_recog'
+                        ? maskWordOccurrencesHtml(c.label, [
+                            it.headword,
+                            it.olevel_cloze.answer,
+                            remediationTarget.expectedWord,
+                            ...remediationTarget.acceptedForms,
+                          ])
+                        : escapeHtml(c.label)
+                    }</span>
                     ${c.subLabel ? `<span class="choice-secondary">${escapeHtml(c.subLabel)}</span>` : ''}
                   </span>
                 </button>
@@ -1279,7 +1345,7 @@ export class ReviewCenterView {
       inputHtml = `
         <div class="production-wrap">
           <div class="production-mode-bar">
-            ${!this.quizManualFullSpell && p.prefixMask ? `<div class="prefix-mask">${escapeHtml(p.prefixMask)}</div>` : `<div class="prefix-mask is-manual">⌨️ 全手动盲拼模式</div>`}
+            ${!this.quizManualFullSpell && p.prefixMask ? `<div class="prefix-mask"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(p.prefixMask)}</div>` : `<div class="prefix-mask is-manual">⌨️ 全手动盲拼模式</div>`}
             ${
               tiles.length > 0
                 ? `
@@ -1300,6 +1366,7 @@ export class ReviewCenterView {
               type="text"
               class="typing-input ${locked && this.quizLastResult ? (this.quizLastResult.correct ? 'is-correct' : 'is-wrong') : ''}"
               data-rquiz="typing-input"
+              value="${locked ? escapeHtml(this.quizLastTypedRaw) : ''}"
               placeholder="${this.quizManualFullSpell ? '键盘全拼：输入完整英式拼写 (BrE)...' : '输入英式标准拼写 (BrE)...'}"
               autocomplete="off"
               autocorrect="off"
@@ -1314,7 +1381,7 @@ export class ReviewCenterView {
             !this.quizManualFullSpell && tiles.length > 0
               ? `
                 <div class="tile-dock-row">
-                  <div class="tile-grid">
+                  <div class="tile-grid"${isMiss ? ' data-remediation-mask="word"' : ''}>
                     ${tiles
                       .map(
                         (t, idx) =>
@@ -1338,30 +1405,56 @@ export class ReviewCenterView {
     if (locked && this.quizLastResult) {
       const ev = this.quizLastResult;
       const hasAme = Boolean(ev.softUsSpellingWarning);
-      const toneCls = !ev.correct ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
-      const headline = !ev.correct
-        ? `✗ 正确答案：<strong>${escapeHtml(ev.correctDisplay)}</strong> · 已加入本轮稍后重测`
+      const toneCls = isMiss ? 'is-miss' : hasAme ? 'is-ame' : 'is-hit';
+      const maskWords = Array.from(
+        new Set(
+          [
+            it.headword,
+            ev.correctDisplay,
+            it.olevel_cloze.answer,
+            remediationTarget.expectedWord,
+            ...remediationTarget.acceptedForms,
+          ].filter(Boolean),
+        ),
+      );
+      const answerHtml =
+        p.format === '1A_recog'
+          ? `<strong><span data-remediation-mask="word">${escapeHtml(it.headword)}</span> — ${maskWordOccurrencesHtml(it.en_definition, maskWords)} (${escapeHtml(it.cn_gloss)})</strong>`
+          : `<strong data-remediation-mask="word">${escapeHtml(ev.correctDisplay)}</strong>`;
+      const headline = isMiss
+        ? `✗ 正确答案：${answerHtml} · 已加入本轮稍后重测`
         : hasAme && ev.softUsSpellingWarning
           ? `⚠ 英式拼写提醒：<strong>${escapeHtml(ev.softUsSpellingWarning.expectedUk)}</strong>（已记为过关）`
           : `✓ 回答正确！`;
+
+      const enDefHtml = isMiss ? maskWordOccurrencesHtml(it.en_definition, maskWords) : escapeHtml(it.en_definition);
+      const explanationHtml = ev.explanation
+        ? isMiss
+          ? maskWordOccurrencesHtml(ev.explanation, maskWords)
+          : escapeHtml(ev.explanation)
+        : '';
+      const remediationBoxHtml = isMiss
+        ? buildRemediationBoxHtml(remediationTarget.expectedWord, this.quizRemediationPassed)
+        : '';
 
       feedbackHtml = `
         <div class="feedback-card ${toneCls}" data-rquiz="feedback-card">
           <div class="feedback-headline">${headline}</div>
           <div class="feedback-word-line">
-            <strong class="feedback-headword">${escapeHtml(it.headword)}</strong>
+            <strong class="feedback-headword"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(it.headword)}</strong>
             <span class="duel-ipa">${escapeHtml(it.uk_ipa)}</span>
             <span class="feedback-cn">${escapeHtml(it.cn_gloss)}</span>
           </div>
-          <div class="feedback-detail">${escapeHtml(it.en_definition)}</div>
-          ${ev.explanation ? `<div class="feedback-detail">${escapeHtml(ev.explanation)}</div>` : ''}
-          ${it.synonym_register_notes.paraphrase_bridge ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</div>` : ''}
-          ${it.uk_spelling_note ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${escapeHtml(it.uk_spelling_note)}</div>` : ''}
+          <div class="feedback-detail">${enDefHtml}</div>
+          ${explanationHtml ? `<div class="feedback-detail">${explanationHtml}</div>` : ''}
+          ${it.synonym_register_notes.paraphrase_bridge ? `<div class="feedback-extra"><strong>Paper 2 改写：</strong>${isMiss ? `<span data-remediation-mask="word">${escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</span>` : escapeHtml(it.synonym_register_notes.paraphrase_bridge)}</div>` : ''}
+          ${it.uk_spelling_note ? `<div class="feedback-extra" style="color:#FDE68A"><strong>英式拼写：</strong>${isMiss ? `<span data-remediation-mask="word">${escapeHtml(it.uk_spelling_note)}</span>` : escapeHtml(it.uk_spelling_note)}</div>` : ''}
+          ${remediationBoxHtml}
           <div class="feedback-actions">
             <button type="button" class="btn btn-dark feedback-audio-btn" data-rquiz="review-audio">
               ${speakerSvg(16)} 重听英音 (R)
             </button>
-            <button type="button" class="btn btn-hero duel-next-btn" data-rquiz="next-btn">
+            <button type="button" class="btn btn-hero duel-next-btn" data-rquiz="next-btn"${isMiss && !this.quizRemediationPassed ? ' disabled' : ''}>
               下一题 · 继续 &rarr; <span class="kbd desktop-only-kbd">Enter</span>
             </button>
           </div>
@@ -1394,7 +1487,7 @@ export class ReviewCenterView {
 
           <div class="duel-stem-box">
             ${stemHtml}
-            ${this.quizHintText ? `<div class="duel-hint-strip">${escapeHtml(this.quizHintText)}</div>` : ''}
+            ${this.quizHintText ? `<div class="duel-hint-strip"${isMiss ? ' data-remediation-mask="word"' : ''}>${escapeHtml(this.quizHintText)}</div>` : ''}
           </div>
 
           ${inputHtml}
@@ -1885,7 +1978,36 @@ export class ReviewCenterView {
 
     const nextBtn = this.element.querySelector<HTMLButtonElement>('[data-spell="next-btn"]');
     nextBtn?.addEventListener('click', () => this.advanceCurrentSpelling());
-    if (awaiting && nextBtn) {
+    const lastGrade = this.spotlightSpell ? this.spotlightSpell.lastGrade : this.spellCard?.lastGrade;
+    const isMiss = awaiting && Boolean(lastGrade && !lastGrade.correct);
+    if (isMiss) {
+      const containerEl = this.element.querySelector<HTMLElement>('.spelling-prompt-card');
+      const resultEl = this.element.querySelector<HTMLElement>('[data-spell="result-card"]');
+      const it = this.spotlightSpell ? this.spotlightSpell.item : this.spellCard?.item;
+      if (containerEl && resultEl && it) {
+        wireRemediationBox({
+          containerEl,
+          rootEl: resultEl,
+          nextBtn,
+          item: it,
+          expectedWord: it.headword,
+          acceptedForms: Array.from(
+            new Set(
+              [it.headword, it.olevel_cloze.answer, ...(it.olevel_cloze.accepted_forms ?? [])].filter(
+                Boolean,
+              ),
+            ),
+          ),
+          ukUsVariants: this.reviewController.getUkUsVariants(),
+          initiallyPassed: this.spellRemediationPassed,
+          onPass: () => {
+            this.spellRemediationPassed = true;
+            this.spellAllowKeyAdvanceAfter = performance.now() + 220;
+            void this.audio.playWord(it.id, it.headword);
+          },
+        });
+      }
+    } else if (awaiting && nextBtn) {
       window.requestAnimationFrame(() => {
         nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
@@ -1915,6 +2037,7 @@ export class ReviewCenterView {
     }
     input?.blur();
     this.spellAllowKeyAdvanceAfter = performance.now() + 200;
+    this.spellRemediationPassed = false;
 
     if (this.spotlightSpell) {
       if (this.spotlightSpell.awaitingContinue) return;
@@ -1935,14 +2058,18 @@ export class ReviewCenterView {
   }
 
   private advanceCurrentSpelling(): void {
+    const lastGrade = this.spotlightSpell ? this.spotlightSpell.lastGrade : this.spellCard?.lastGrade;
+    if (lastGrade && !lastGrade.correct && !this.spellRemediationPassed) return;
     if (this.spotlightSpell) {
       if (!this.spotlightSpell.awaitingContinue) return;
       this.spotlightSpell = null;
+      this.spellRemediationPassed = false;
       this.activeTab = 'notebook';
       this.render();
       return;
     }
     if (!this.spellCard || !this.spellCard.awaitingContinue) return;
+    this.spellRemediationPassed = false;
     const out = this.reviewController.advanceSpellingCard();
     if (out.summary) {
       this.spellCard = null;
@@ -2051,7 +2178,28 @@ export class ReviewCenterView {
 
     const nextBtn = this.element.querySelector<HTMLButtonElement>('[data-rquiz="next-btn"]');
     nextBtn?.addEventListener('click', () => this.advanceQuizPrompt());
-    if (this.quizLastResult && nextBtn) {
+    if (this.quizLastResult && !this.quizLastResult.correct) {
+      const containerEl = this.element.querySelector<HTMLElement>('.rquiz-deck-card');
+      const fbEl = this.element.querySelector<HTMLElement>('[data-rquiz="feedback-card"]');
+      if (containerEl && fbEl) {
+        const target = resolvePromptRemediationTarget(p, this.quizLastResult.correctDisplay);
+        wireRemediationBox({
+          containerEl,
+          rootEl: fbEl,
+          nextBtn,
+          item: p.item,
+          expectedWord: target.expectedWord,
+          acceptedForms: target.acceptedForms,
+          ukUsVariants: this.reviewController.getUkUsVariants(),
+          initiallyPassed: this.quizRemediationPassed,
+          onPass: () => {
+            this.quizRemediationPassed = true;
+            this.quizAllowKeyAdvanceAfter = performance.now() + 220;
+            void this.audio.playWord(p.item.id, p.item.headword);
+          },
+        });
+      }
+    } else if (this.quizLastResult && nextBtn) {
       window.requestAnimationFrame(() => {
         nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
@@ -2073,6 +2221,8 @@ export class ReviewCenterView {
   private submitQuizChoice(choiceId: string): void {
     if (!this.quizPrompt || this.quizLastResult) return;
     this.quizPickedChoiceId = choiceId;
+    this.quizLastTypedRaw = '';
+    this.quizRemediationPassed = false;
     this.quizAllowKeyAdvanceAfter = performance.now() + 200;
     this.quizLastResult = this.reviewController.submitQuizChoice(choiceId, {
       usedHint: this.quizUsedHint,
@@ -2085,6 +2235,8 @@ export class ReviewCenterView {
     const raw = input?.value.trim() ?? '';
     if (!raw || !this.quizPrompt || this.quizLastResult) return;
     input?.blur();
+    this.quizLastTypedRaw = raw;
+    this.quizRemediationPassed = false;
     this.quizAllowKeyAdvanceAfter = performance.now() + 200;
     this.quizLastResult = this.reviewController.submitQuizProduction(raw, {
       usedHint: this.quizUsedHint,
@@ -2094,9 +2246,12 @@ export class ReviewCenterView {
 
   private advanceQuizPrompt(): void {
     if (!this.quizLastResult) return;
+    if (!this.quizLastResult.correct && !this.quizRemediationPassed) return;
     const out = this.reviewController.advanceQuizPrompt();
     this.quizLastResult = null;
     this.quizPickedChoiceId = undefined;
+    this.quizLastTypedRaw = '';
+    this.quizRemediationPassed = false;
     this.quizUsedHint = false;
     this.quizHintText = '';
     this.quizUsedTileStack = [];
@@ -2363,6 +2518,7 @@ export class ReviewCenterView {
     this.activeTab = 'spelling';
     this.spellSummary = null;
     this.spellCard = null;
+    this.spellRemediationPassed = false;
     this.spotlightSpell = {
       item,
       blindAudioOnly: this.spellBlindAudio,
@@ -2453,13 +2609,20 @@ export class ReviewCenterView {
         : Boolean(this.spellCard?.awaitingContinue);
 
       if (awaiting) {
+        if (inInput) return false;
         if (e.key === 'r' || e.key === 'R') {
           e.preventDefault();
           const it = this.spotlightSpell ? this.spotlightSpell.item : this.spellCard?.item;
           if (it) void this.audio.playWord(it.id, it.headword);
           return true;
         }
-        if ((e.key === 'Enter' || e.key === ' ') && performance.now() >= this.spellAllowKeyAdvanceAfter) {
+        const lastGrade = this.spotlightSpell ? this.spotlightSpell.lastGrade : this.spellCard?.lastGrade;
+        const isMiss = Boolean(lastGrade && !lastGrade.correct);
+        if (
+          (!isMiss || this.spellRemediationPassed) &&
+          (e.key === 'Enter' || e.key === ' ') &&
+          performance.now() >= this.spellAllowKeyAdvanceAfter
+        ) {
           e.preventDefault();
           this.advanceCurrentSpelling();
           return true;
@@ -2486,12 +2649,18 @@ export class ReviewCenterView {
     if (this.activeTab === 'quiz') {
       if (this.quizSummary || !this.quizPrompt) return false;
       if (this.quizLastResult) {
+        if (inInput) return false;
         if (e.key === 'r' || e.key === 'R') {
           e.preventDefault();
           void this.audio.playWord(this.quizPrompt.item.id, this.quizPrompt.item.headword);
           return true;
         }
-        if ((e.key === 'Enter' || e.key === ' ') && performance.now() >= this.quizAllowKeyAdvanceAfter) {
+        const isMiss = !this.quizLastResult.correct;
+        if (
+          (!isMiss || this.quizRemediationPassed) &&
+          (e.key === 'Enter' || e.key === ' ') &&
+          performance.now() >= this.quizAllowKeyAdvanceAfter
+        ) {
           e.preventDefault();
           this.advanceQuizPrompt();
           return true;
@@ -2545,6 +2714,7 @@ export class ReviewCenterView {
 
   destroy(): void {
     this.stopAudioLoop();
+    clearRemediationBodyMask();
     this.reviewController.cancelActiveSession();
     this.element.remove();
   }

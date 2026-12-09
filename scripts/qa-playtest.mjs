@@ -11,11 +11,11 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const CF_WEB_DIR = path.join(ROOT_DIR, 'release', 'cf-web');
 const PORTABLE_STAGE_DIR = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable');
-const PORTABLE_ZIP_PATH = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable-v2.3.zip');
+const PORTABLE_ZIP_PATH = path.join(ROOT_DIR, 'release', 'Lion-City-Transfer-Portable-v2.4.zip');
 
-const EXPECTED_VERSION = '2.3.0';
+const EXPECTED_VERSION = '2.4.0';
 const EXPECTED_BADGE_COUNT = 16;
-const EXPECTED_SELFTEST_COUNT = 14;
+const EXPECTED_SELFTEST_COUNT = 15;
 const EXPECTED_BANK_ITEMS = 2750;
 const EXPECTED_ENGLISH_TOTAL = 2150;
 const EXPECTED_STEM_TOTAL = 600;
@@ -666,6 +666,282 @@ function makeMisspelling(headword) {
   return out.toLowerCase() === headword.toLowerCase() ? `${headword.slice(0, -1)}x` : out;
 }
 
+async function verifyAndCompleteRemediation(cdp, sessionId, opts) {
+  const {
+    nextSelector,
+    containerSelector,
+    expectedWord,
+    expectedSentenceCn,
+    expectExampleBox = false,
+    checkHotkeysAndPaste = false,
+    screenshotPath = null,
+    label = 'remediation',
+  } = opts;
+
+  await cdp.waitFor(
+    'Boolean(document.querySelector("[data-remediation=\\"box\\"]")) && Boolean(document.querySelector("[data-remediation=\\"input\\"]")) && Boolean(document.querySelector("[data-remediation=\\"sentence-cn\\"]"))',
+    { sessionId, label: `${label}: remediation UI & sentence_cn visible` },
+  );
+
+  const initialDiag = await cdp.eval(
+    `(() => {
+      const nextBtn = document.querySelector(${JSON.stringify(nextSelector)});
+      const inp = document.querySelector('[data-remediation="input"]');
+      const container = document.querySelector(${JSON.stringify(containerSelector)});
+      const sentenceCnEl = document.querySelector('[data-remediation="sentence-cn"]');
+      const exampleBox = document.querySelector('[data-remediation="example-box"]');
+      const peekBtn = document.querySelector('[data-remediation="peek-btn"]');
+      const submitBtn = document.querySelector('[data-remediation="submit-btn"]');
+      return {
+        nextDisabled: Boolean(nextBtn?.disabled),
+        maskedBeforeTyping: Boolean(container?.classList.contains('is-remediation-masked')),
+        hasExampleBox: Boolean(exampleBox),
+        sentenceCnText: sentenceCnEl?.textContent?.trim() || '',
+        autocomplete: inp?.getAttribute('autocomplete'),
+        autocorrect: inp?.getAttribute('autocorrect'),
+        autocapitalize: inp?.getAttribute('autocapitalize'),
+        spellcheck: inp?.getAttribute('spellcheck'),
+        peekH: Math.round(peekBtn?.getBoundingClientRect().height || 0),
+        submitH: Math.round(submitBtn?.getBoundingClientRect().height || 0),
+        nextH: Math.round(nextBtn?.getBoundingClientRect().height || 0),
+      };
+    })()`,
+    { sessionId },
+  );
+
+  if (!initialDiag.nextDisabled) {
+    throw new Error(`${label}: Next button must be disabled before remediation passes: ${JSON.stringify(initialDiag)}`);
+  }
+  if (initialDiag.maskedBeforeTyping) {
+    throw new Error(`${label}: Container must NOT be masked before typing starts`);
+  }
+  if (expectExampleBox && !initialDiag.hasExampleBox) {
+    throw new Error(`${label}: Expected [data-remediation="example-box"] for non-sentence stem`);
+  }
+  if (!initialDiag.sentenceCnText) {
+    throw new Error(`${label}: Expected non-empty [data-remediation="sentence-cn"]`);
+  }
+  if (expectedSentenceCn && !initialDiag.sentenceCnText.includes(expectedSentenceCn)) {
+    throw new Error(`${label}: sentence-cn mismatch: expected "${expectedSentenceCn}", got "${initialDiag.sentenceCnText}"`);
+  }
+  if (
+    initialDiag.autocomplete !== 'off' ||
+    initialDiag.autocorrect !== 'off' ||
+    initialDiag.autocapitalize !== 'none' ||
+    initialDiag.spellcheck !== 'false'
+  ) {
+    throw new Error(`${label}: Anti-cheat input attributes missing: ${JSON.stringify(initialDiag)}`);
+  }
+
+  if (checkHotkeysAndPaste) {
+    const pasteBlocked = await cdp.eval(
+      `(() => {
+        const inp = document.querySelector('[data-remediation="input"]');
+        if (!inp) return false;
+        const ev = new Event('paste', { bubbles: true, cancelable: true });
+        inp.dispatchEvent(ev);
+        return ev.defaultPrevented && inp.value === '';
+      })()`,
+      { sessionId },
+    );
+    if (!pasteBlocked) {
+      throw new Error(`${label}: Paste event was not blocked on [data-remediation="input"]`);
+    }
+
+    // Focus input and type 'r' via real CDP key event -> must type 'r' normally (not hijacked by R audio shortcut) AND activate .is-remediation-masked!
+    await cdp.eval('document.querySelector("[data-remediation=\\"input\\"]").focus()', { sessionId });
+    await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'r', code: 'KeyR', windowsVirtualKeyCode: 82 }, sessionId);
+    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: 'r', unmodifiedText: 'r' }, sessionId);
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'r', code: 'KeyR', windowsVirtualKeyCode: 82 }, sessionId);
+    await sleep(60);
+    const afterChar1 = await cdp.eval(
+      `({
+        val: document.querySelector('[data-remediation="input"]')?.value || '',
+        masked: Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked')),
+      })`,
+      { sessionId },
+    );
+    if (afterChar1.val !== 'r' || !afterChar1.masked) {
+      throw new Error(`${label}: Char #1 failed hotkey isolation or auto-masking: ${JSON.stringify(afterChar1)}`);
+    }
+
+    // Airtight anti-peek leak check: while .is-remediation-masked is active, unmasked visible text
+    // inside containerSelector must NOT contain whole-word occurrences of expectedWord!
+    const leakCheck = await cdp.eval(
+      `(() => {
+        const container = document.querySelector(${JSON.stringify(containerSelector)});
+        if (!container) return { ok: false, reason: 'no-container' };
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        const visibleParts = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          const el = node.parentElement;
+          if (!el) continue;
+          if (el.closest('[data-remediation-mask="word"]')) continue;
+          if (el.closest('[data-remediation="input"]')) continue;
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) < 0.2) continue;
+          const t = node.textContent?.trim();
+          if (t) visibleParts.push(t);
+        }
+        const unmaskedText = visibleParts.join(' ');
+        const target = ${JSON.stringify(expectedWord)}.trim();
+        const esc = target.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&');
+        const re = new RegExp('\\\\b' + esc + '\\\\b', 'i');
+        return { ok: !re.test(unmaskedText), target, leakedMatch: unmaskedText.match(re)?.[0] || null };
+      })()`,
+      { sessionId },
+    );
+    if (!leakCheck.ok) {
+      throw new Error(`${label}: Anti-peek leak detected while masked! ${JSON.stringify(leakCheck)}`);
+    }
+
+    // Assert Story Duel HUD mist chips are ALSO masked while .is-remediation-masked is active
+    if (containerSelector === '.vn-deck-inner') {
+      const hudMaskCheck = await cdp.eval(
+        `(() => {
+          const chips = [...document.querySelectorAll('.clue-chip [data-remediation-mask="word"]')];
+          const bad = chips.filter((el) => {
+            const st = window.getComputedStyle(el);
+            return parseFloat(st.opacity) >= 0.2 || !String(st.filter || '').includes('blur');
+          });
+          return {
+            bodyMasked: document.body.classList.contains('is-remediation-masked'),
+            chipCount: chips.length,
+            unmaskedCount: bad.length,
+          };
+        })()`,
+        { sessionId },
+      );
+      if (!hudMaskCheck.bodyMasked || hudMaskCheck.chipCount < 1 || hudMaskCheck.unmaskedCount > 0) {
+        throw new Error(`${label}: Story Duel HUD mist chip not properly masked: ${JSON.stringify(hudMaskCheck)}`);
+      }
+    }
+
+    if (screenshotPath) {
+      await cdp.eval('(() => { const el = document.querySelector(".toast-slot"); if (el) el.innerHTML = ""; })()', { sessionId });
+      await capturePng(cdp, sessionId, screenshotPath);
+    }
+
+    // Click 👀 看一眼 peek button -> removes .is-remediation-masked
+    await cdp.eval('document.querySelector("[data-remediation=\\"peek-btn\\"]").click()', { sessionId });
+    await sleep(60);
+    const afterPeek = await cdp.eval(
+      `Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked'))`,
+      { sessionId },
+    );
+    if (afterPeek) {
+      throw new Error(`${label}: Clicking [data-remediation="peek-btn"] did not remove .is-remediation-masked`);
+    }
+
+    // Typing next char re-enables .is-remediation-masked
+    await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 }, sessionId);
+    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: ' ', unmodifiedText: ' ' }, sessionId);
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 }, sessionId);
+    await sleep(60);
+    const afterChar2 = await cdp.eval(
+      `({
+        val: document.querySelector('[data-remediation="input"]')?.value || '',
+        masked: Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked')),
+      })`,
+      { sessionId },
+    );
+    if (!afterChar2.val.includes(' ') || !afterChar2.masked) {
+      throw new Error(`${label}: Space hotkey isolation or re-masking after peek failed: ${JSON.stringify(afterChar2)}`);
+    }
+
+    // Wrong remediation submit -> keeps Next disabled, reveals diff-card & removes mask temporarily
+    const wrongRem = makeMisspelling(expectedWord);
+    await cdp.eval(
+      `(() => {
+        const inp = document.querySelector('[data-remediation="input"]');
+        inp.value = ${JSON.stringify(wrongRem)};
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        document.querySelector('[data-remediation="submit-btn"]').click();
+      })()`,
+      { sessionId },
+    );
+    await cdp.waitFor('Boolean(document.querySelector("[data-remediation=\\"diff-card\\"]"))', {
+      sessionId,
+      label: `${label}: wrong remediation shows LCS diff-card`,
+    });
+    const wrongRemDiag = await cdp.eval(
+      `({
+        nextDisabled: Boolean(document.querySelector(${JSON.stringify(nextSelector)})?.disabled),
+        masked: Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked')),
+        diffSegs: document.querySelectorAll('[data-remediation="diff-card"] .diff-seg').length,
+      })`,
+      { sessionId },
+    );
+    if (!wrongRemDiag.nextDisabled || wrongRemDiag.masked || wrongRemDiag.diffSegs < 1) {
+      throw new Error(`${label}: Wrong remediation submit failed invariants: ${JSON.stringify(wrongRemDiag)}`);
+    }
+  } else {
+    // Mobile flow: type char #1 so .is-remediation-masked is active, verify HUD clue-chip masking,
+    // scroll remediation box cleanly into view & clear any toast before capturing mobile screenshot.
+    await cdp.eval(
+      `(() => {
+        const inp = document.querySelector('[data-remediation="input"]');
+        if (inp) {
+          inp.value = 'r';
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const ts = document.querySelector('.toast-slot');
+        if (ts) ts.innerHTML = '';
+        const box = document.querySelector('[data-remediation="box"]');
+        if (box) box.scrollIntoView({ behavior: 'instant', block: 'center' });
+      })()`,
+      { sessionId },
+    );
+    await sleep(100);
+    const mobileMaskCheck = await cdp.eval(
+      `(() => {
+        const chips = [...document.querySelectorAll('.clue-chip [data-remediation-mask="word"]')];
+        const badChips = chips.filter((el) => {
+          const st = window.getComputedStyle(el);
+          return parseFloat(st.opacity) >= 0.2 || !String(st.filter || '').includes('blur');
+        });
+        return {
+          containerMasked: Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked')),
+          bodyMasked: document.body.classList.contains('is-remediation-masked'),
+          unmaskedChips: badChips.length,
+        };
+      })()`,
+      { sessionId },
+    );
+    if (!mobileMaskCheck.containerMasked || !mobileMaskCheck.bodyMasked || mobileMaskCheck.unmaskedChips > 0) {
+      throw new Error(`${label}: Mobile remediation mask check failed: ${JSON.stringify(mobileMaskCheck)}`);
+    }
+    if (screenshotPath) {
+      await capturePng(cdp, sessionId, screenshotPath);
+    }
+  }
+
+  // Pass remediation with exact BrE target word -> unlocks Next & removes mask
+  await cdp.eval(
+    `(() => {
+      const inp = document.querySelector('[data-remediation="input"]');
+      inp.value = ${JSON.stringify(expectedWord)};
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('[data-remediation="submit-btn"]').click();
+    })()`,
+    { sessionId },
+  );
+  await cdp.waitFor(
+    `Boolean(document.querySelector("[data-remediation=\\"box\\"].is-passed")) && !document.querySelector(${JSON.stringify(nextSelector)})?.disabled`,
+    { sessionId, label: `${label}: exact BrE passes remediation & unlocks Next` },
+  );
+  const passMasked = await cdp.eval(
+    `Boolean(document.querySelector(${JSON.stringify(containerSelector)})?.classList.contains('is-remediation-masked'))`,
+    { sessionId },
+  );
+  if (passMasked) {
+    throw new Error(`${label}: Container should not remain masked after passing remediation`);
+  }
+  await sleep(260);
+  return initialDiag;
+}
+
 async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
   const wordBankById = loadWordBankById();
   const tab = await openTabSession(cdp, { width: 1280, height: 720, mobile: false, deviceScaleFactor: 1 });
@@ -1083,12 +1359,13 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
       { sessionId, label: 'Manual Continue advances after Hit' },
     );
 
-    // 3. MISS via real DOM click -> wait 1200ms -> assert SAME prompt + .feedback-card.is-miss + Suspicion tray (1) -> Enter key advances cleanly!
+    // 3. MISS via real DOM click -> wait 1200ms -> assert SAME prompt + .feedback-card.is-miss + Suspicion tray (1) + v2.4.0 remediation gate -> Enter key advances cleanly!
     state = await cdp.eval('window.__omGame.getState()', { sessionId });
     recordStemPrompt(state);
     const p1Uid = state.currentPrompt?.uid;
+    const p1Format = state.currentPrompt?.format;
     const p1Item = wordBankById.get(state.currentPrompt?.wordId);
-    await clickChoiceMatchingItem(cdp, sessionId, p1Item, state.currentPrompt.format, false);
+    await clickChoiceMatchingItem(cdp, sessionId, p1Item, p1Format, false);
     await cdp.waitFor('Boolean(document.querySelector(".feedback-card.is-miss"))', {
       sessionId,
       label: 'Miss .feedback-card.is-miss visible',
@@ -1111,12 +1388,36 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
     ) {
       throw new Error(`Miss feedback card auto-flipped or missed suspicion tray after 1200ms: ${JSON.stringify(missCheck)}`);
     }
-    // Dispatch real Enter key (past 200ms bounce guard) to advance!
+    // Verify Enter cannot bypass remediation before typing
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }, sessionId);
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }, sessionId);
+    await sleep(150);
+    const blockedBeforeRemUid = await cdp.eval('window.__omGame.getState().currentPrompt?.uid', { sessionId });
+    if (blockedBeforeRemUid !== p1Uid) {
+      throw new Error(`Enter bypassed remediation lock before spelling was completed (${p1Uid} -> ${blockedBeforeRemUid})`);
+    }
+    const expectExample = p1Format === '1A_recog' || p1Format === '1B_audio' || p1Format === '2B_iyow' || p1Format === '2C_collocation' || p1Format === '3C_summary';
+    await verifyAndCompleteRemediation(cdp, sessionId, {
+      nextSelector: '[data-duel="next-btn"]',
+      containerSelector: '.vn-deck-inner',
+      expectedWord: p1Item.headword,
+      expectedSentenceCn: p1Item.olevel_cloze.sentence_cn,
+      expectExampleBox: expectExample,
+      checkHotkeysAndPaste: true,
+      screenshotPath: screenshotsDir ? path.join(screenshotsDir, 'lct-v24-duel-remediation-1280x720.png') : null,
+      label: 'Desktop Case 09 Duel Miss',
+    });
+    // Ensure passing remediation did NOT erase Suspicion/Mist
+    const postRemSuspicion = await cdp.eval('window.__omGame.getState().suspicionCount', { sessionId });
+    if (postRemSuspicion < 1) {
+      throw new Error(`Expected Suspicion entry to remain recorded after passing remediation, got ${postRemSuspicion}`);
+    }
+    // Dispatch real Enter key (past 220ms bounce guard) to advance!
     await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }, sessionId);
     await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }, sessionId);
     await cdp.waitFor(
       `window.__omGame.getState().currentPrompt?.uid !== ${JSON.stringify(p1Uid)} && !document.querySelector("[data-duel=\\"feedback-card\\"]")`,
-      { sessionId, label: 'Keyboard Enter advances after Miss' },
+      { sessionId, label: 'Keyboard Enter advances after Miss Remediation' },
     );
 
     state = await cdp.eval('window.__omGame.getState()', { sessionId });
@@ -1473,11 +1774,18 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
     if (!stillOnResult) {
       throw new Error('Clicking [data-spell="review-audio"] unexpectedly advanced spelling card');
     }
-    await checkOverflow(cdp, sessionId, 'desktop-v22-review-spelling-1280x720');
-    if (screenshotsDir) {
-      await capturePng(cdp, sessionId, path.join(screenshotsDir, 'lct-v22-review-spelling-1280x720.png'));
-    }
-    // Manual Continue -> advances cleanly to next spelling word
+    await verifyAndCompleteRemediation(cdp, sessionId, {
+      nextSelector: '[data-spell="next-btn"]',
+      containerSelector: '.spelling-prompt-card',
+      expectedWord: spItem1.headword,
+      expectedSentenceCn: spItem1.olevel_cloze.sentence_cn,
+      expectExampleBox: false,
+      checkHotkeysAndPaste: true,
+      screenshotPath: screenshotsDir ? path.join(screenshotsDir, 'lct-v24-review-spelling-1280x720.png') : null,
+      label: 'Desktop Tab 2 Spelling Miss',
+    });
+    await checkOverflow(cdp, sessionId, 'desktop-v24-review-spelling-1280x720');
+    // Manual Continue -> advances cleanly to next spelling word after remediation unlocks Next
     await cdp.eval('document.querySelector("[data-spell=\\"next-btn\\"]").click()', { sessionId });
     await cdp.waitFor('!document.querySelector("[data-spell=\\"result-card\\"]") && Boolean(document.querySelector("[data-spell=\\"input\\"]"))', {
       sessionId,
@@ -1515,44 +1823,67 @@ async function runDesktopFlow(cdp, baseUrl, screenshotsDir) {
     }
     await cdp.eval('document.querySelector("[data-spell=\\"next-btn\\"]").click()', { sessionId });
 
-    // Tab 3: No-Story Focused Quiz (untimed learned-word quiz + manual Continue)
+    // Tab 3: No-Story Focused Quiz (untimed learned-word quiz + v2.4.0 wrong-answer remediation + manual Continue)
     await cdp.eval('document.querySelector("[data-review-tab=\\"quiz\\"]").click()', { sessionId });
     await cdp.waitFor('Boolean(document.querySelector("[data-rquiz=\\"stage\\"]"))', {
       sessionId,
       label: 'Tab 3 Focused Quiz loaded',
     });
-    const quizCheck = await cdp.eval(
-      `({
-        hasTimerBar: Boolean(document.querySelector('.duel-timer-bar')),
-        hasChoice: Boolean(document.querySelector('[data-rquiz-choice]')),
-        hasTyping: Boolean(document.querySelector('[data-rquiz="typing-input"]')),
-      })`,
-      { sessionId },
-    );
-    if (quizCheck.hasTimerBar || (!quizCheck.hasChoice && !quizCheck.hasTyping)) {
-      throw new Error(`Tab 3 Quiz unexpected state: ${JSON.stringify(quizCheck)}`);
-    }
-    if (quizCheck.hasChoice) {
-      await cdp.eval('document.querySelector("[data-rquiz-choice]").click()', { sessionId });
-    } else {
-      await cdp.eval(
-        `(() => {
-          const inp = document.querySelector('[data-rquiz="typing-input"]');
-          inp.value = 'testanswer';
-          document.querySelector('[data-rquiz="typing-form"] button[type="submit"]').click();
-        })()`,
+    let rquizMissTested = false;
+    for (let rqTry = 0; rqTry < 8 && !rquizMissTested; rqTry++) {
+      const quizCheck = await cdp.eval(
+        `({
+          hasTimerBar: Boolean(document.querySelector('.duel-timer-bar')),
+          hasChoice: Boolean(document.querySelector('[data-rquiz-choice]')),
+          hasTyping: Boolean(document.querySelector('[data-rquiz="typing-input"]')),
+        })`,
         { sessionId },
       );
+      if (quizCheck.hasTimerBar || (!quizCheck.hasChoice && !quizCheck.hasTyping)) {
+        throw new Error(`Tab 3 Quiz unexpected state: ${JSON.stringify(quizCheck)}`);
+      }
+      if (quizCheck.hasChoice) {
+        await cdp.eval('document.querySelector("[data-rquiz-choice]").click()', { sessionId });
+      } else {
+        await cdp.eval(
+          `(() => {
+            const inp = document.querySelector('[data-rquiz="typing-input"]');
+            inp.value = 'zzzzwrong';
+            document.querySelector('[data-rquiz="typing-form"] button[type="submit"]').click();
+          })()`,
+          { sessionId },
+        );
+      }
+      await cdp.waitFor('Boolean(document.querySelector("[data-rquiz=\\"feedback-card\\"]")) && Boolean(document.querySelector("[data-rquiz=\\"next-btn\\"]"))', {
+        sessionId,
+        label: 'Tab 3 Quiz manual Continue feedback card',
+      });
+      const isMissQuiz = await cdp.eval('Boolean(document.querySelector("[data-rquiz=\\"feedback-card\\"].is-miss"))', { sessionId });
+      if (isMissQuiz) {
+        const rqHead = await cdp.eval('document.querySelector("[data-rquiz=\\"feedback-card\\"] .feedback-headword")?.textContent?.trim() || ""', { sessionId });
+        const rqCn = await cdp.eval('document.querySelector("[data-rquiz=\\"feedback-card\\"] .feedback-cn")?.textContent?.trim() || ""', { sessionId });
+        const rqEn = await cdp.eval('document.querySelector("[data-rquiz=\\"feedback-card\\"] .feedback-detail")?.textContent?.trim() || ""', { sessionId });
+        const rqItem = findItemByClue(wordBankById, rqCn, rqEn) || [...wordBankById.values()].find((x) => x.headword === rqHead);
+        await verifyAndCompleteRemediation(cdp, sessionId, {
+          nextSelector: '[data-rquiz="next-btn"]',
+          containerSelector: '.rquiz-deck-card',
+          expectedWord: rqItem ? rqItem.headword : rqHead,
+          expectedSentenceCn: rqItem?.olevel_cloze?.sentence_cn,
+          expectExampleBox: false,
+          checkHotkeysAndPaste: true,
+          label: 'Desktop Tab 3 Quiz Miss',
+        });
+        rquizMissTested = true;
+      }
+      await cdp.eval('document.querySelector("[data-rquiz=\\"next-btn\\"]").click()', { sessionId });
+      await cdp.waitFor('!document.querySelector("[data-rquiz=\\"feedback-card\\"]")', {
+        sessionId,
+        label: 'Tab 3 Quiz manual Continue advances',
+      });
     }
-    await cdp.waitFor('Boolean(document.querySelector("[data-rquiz=\\"feedback-card\\"]")) && Boolean(document.querySelector("[data-rquiz=\\"next-btn\\"]"))', {
-      sessionId,
-      label: 'Tab 3 Quiz manual Continue feedback card',
-    });
-    await cdp.eval('document.querySelector("[data-rquiz=\\"next-btn\\"]").click()', { sessionId });
-    await cdp.waitFor('!document.querySelector("[data-rquiz=\\"feedback-card\\"]")', {
-      sessionId,
-      label: 'Tab 3 Quiz manual Continue advances',
-    });
+    if (!rquizMissTested) {
+      throw new Error('Failed to exercise wrong-answer remediation in Tab 3 Focused Quiz');
+    }
 
     // Tab 4: UK Audio Immersion Player (0.85x & 1.0x, Play/Pause, Next, Shuffle, clean stop on exit!)
     await cdp.eval('document.querySelector("[data-review-tab=\\"audio\\"]").click()', { sessionId });
@@ -1795,12 +2126,41 @@ async function runMobileFlow(cdp, baseUrl, screenshotsDir) {
     }
     await checkOverflow(cdp, sessionId, 'mobile-v21-feedback-390x844');
 
-    // Click Continue -> verify prompt advances cleanly!
+    // Click Continue -> verify prompt advances cleanly, then test Mobile Duel Miss Remediation!
     await cdp.eval('document.querySelector("[data-duel=\\"next-btn\\"]").click()', { sessionId });
     await cdp.waitFor(
       `window.__omGame.getState().currentPrompt?.uid !== ${JSON.stringify(mUid)} && !document.querySelector("[data-duel=\\"feedback-card\\"]")`,
       { sessionId, label: 'Mobile manual Continue advances' },
     );
+
+    const mMissState = await cdp.eval('window.__omGame.getState()', { sessionId });
+    const mMissItem = wordBankById.get(mMissState.currentPrompt?.wordId);
+    if (mMissItem && mMissState.currentPrompt?.inputMode === 'choice') {
+      await clickChoiceMatchingItem(cdp, sessionId, mMissItem, mMissState.currentPrompt.format, false);
+      await cdp.waitFor('Boolean(document.querySelector(".feedback-card.is-miss"))', {
+        sessionId,
+        label: 'Mobile Miss .feedback-card.is-miss visible',
+      });
+      const mRemDiag = await verifyAndCompleteRemediation(cdp, sessionId, {
+        nextSelector: '[data-duel="next-btn"]',
+        containerSelector: '.vn-deck-inner',
+        expectedWord: mMissItem.headword,
+        expectedSentenceCn: mMissItem.olevel_cloze.sentence_cn,
+        expectExampleBox: mMissState.currentPrompt.format === '1A_recog' || mMissState.currentPrompt.format === '1B_audio',
+        checkHotkeysAndPaste: false,
+        screenshotPath: screenshotsDir ? path.join(screenshotsDir, 'lct-v24-duel-remediation-mobile-390x844.png') : null,
+        label: 'Mobile Case 09 Duel Miss',
+      });
+      if (mRemDiag.submitH < 52 || mRemDiag.peekH < 52 || mRemDiag.nextH < 52) {
+        throw new Error(`Mobile Duel remediation button height < 52px: ${JSON.stringify(mRemDiag)}`);
+      }
+      await checkOverflow(cdp, sessionId, 'mobile-v24-duel-remediation-390x844');
+      await cdp.eval('document.querySelector("[data-duel=\\"next-btn\\"]").click()', { sessionId });
+      await cdp.waitFor('!document.querySelector("[data-duel=\\"feedback-card\\"]")', {
+        sessionId,
+        label: 'Mobile Duel advances after remediation',
+      });
+    }
 
     // Step through to Act 4 Stage 3 production prompt to verify [data-duel="toggle-spell-mode"] (⌨️ 键盘全拼 <-> 🧩 字母块) on Mobile 390x844!
     let mSt = await cdp.eval('window.__omGame.getState()', { sessionId });
@@ -1896,18 +2256,37 @@ async function runMobileFlow(cdp, baseUrl, screenshotsDir) {
     const mSpellDiag = await cdp.eval(
       `({
         hasDiff: Boolean(document.querySelector('[data-spell="diff-box"]')),
+        hasSentenceCn: Boolean(document.querySelector('[data-remediation="sentence-cn"]')),
+        nextDisabled: Boolean(document.querySelector('[data-spell="next-btn"]')?.disabled),
         nextH: Math.round(document.querySelector('[data-spell="next-btn"]')?.getBoundingClientRect().height || 0),
         audioH: Math.round(document.querySelector('[data-spell="review-audio"]')?.getBoundingClientRect().height || 0),
+        remSubmitH: Math.round(document.querySelector('[data-remediation="submit-btn"]')?.getBoundingClientRect().height || 0),
+        remPeekH: Math.round(document.querySelector('[data-remediation="peek-btn"]')?.getBoundingClientRect().height || 0),
       })`,
       { sessionId },
     );
-    if (!mSpellDiag.hasDiff || mSpellDiag.nextH < 52 || mSpellDiag.audioH < 52) {
-      throw new Error(`Mobile Review Spelling LCS diff / touch targets failed: ${JSON.stringify(mSpellDiag)}`);
+    if (
+      !mSpellDiag.hasDiff ||
+      !mSpellDiag.hasSentenceCn ||
+      !mSpellDiag.nextDisabled ||
+      mSpellDiag.nextH < 52 ||
+      mSpellDiag.audioH < 52 ||
+      mSpellDiag.remSubmitH < 52 ||
+      mSpellDiag.remPeekH < 52
+    ) {
+      throw new Error(`Mobile Review Spelling LCS diff / remediation / touch targets failed: ${JSON.stringify(mSpellDiag)}`);
     }
-    await checkOverflow(cdp, sessionId, 'mobile-v22-review-spelling-390x844');
-    if (screenshotsDir) {
-      await capturePng(cdp, sessionId, path.join(screenshotsDir, 'lct-v22-review-mobile-390x844.png'));
-    }
+    await checkOverflow(cdp, sessionId, 'mobile-v24-review-spelling-390x844');
+    await verifyAndCompleteRemediation(cdp, sessionId, {
+      nextSelector: '[data-spell="next-btn"]',
+      containerSelector: '.spelling-prompt-card',
+      expectedWord: mSpItem.headword,
+      expectedSentenceCn: mSpItem.olevel_cloze.sentence_cn,
+      expectExampleBox: false,
+      checkHotkeysAndPaste: false,
+      screenshotPath: screenshotsDir ? path.join(screenshotsDir, 'lct-v24-review-mobile-390x844.png') : null,
+      label: 'Mobile Tab 2 Spelling Miss',
+    });
 
     // Verify Mobile 390x844 BGM Preset Switcher modal opens with 0 horizontal overflow and >=52px rows
     await cdp.eval('document.querySelector("[data-review=\\"bgm\\"]").click()', { sessionId });
@@ -2564,7 +2943,7 @@ async function runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort) {
 async function main() {
   const { screenshotsDir, port, portablePort, skipPortable } = parseArgs(process.argv.slice(2));
 
-  console.log('[QA] 1. Auditing dist/, release/cf-web/, and Portable stage assets (v2.3 Daily Stats + 6 New BGM Tracks)...');
+  console.log('[QA] 1. Auditing dist/, release/cf-web/, and Portable stage assets (v2.4 Remediation + Daily Stats + 6 BGM Tracks)...');
   const audit = auditBundles();
   console.log(
     `[PASS] Static audit: dist=${audit.fileCount} files (${(audit.totalBytes / 1024 / 1024).toFixed(2)} MiB), cf-web=${audit.cfFileCount} files (${(audit.cfBytes / 1024 / 1024).toFixed(2)} MiB + _headers), ${audit.packCount}/8 packs (2750 words), ${audit.spriteCount}/28 MP3 sprites, ${audit.bgmCount}/6 BGM MP3s, ${audit.artCount}/8 WebP art, 0 external URLs`,
@@ -2577,7 +2956,7 @@ async function main() {
   try {
     await cdp.connect();
 
-    console.log(`[QA] 2. Running 1280x720 desktop v2.3 Case 09 + Daily Stats + 6-Track BGM + All 5 Review Center Tabs E2E flow against ${server.url}...`);
+    console.log(`[QA] 2. Running 1280x720 desktop v2.4 Case 09 + Remediation + Daily Stats + 6-Track BGM + All 5 Review Center Tabs E2E flow against ${server.url}...`);
     const desktop = await runDesktopFlow(cdp, server.url, screenshotsDir);
     console.log(
       `[PASS] Desktop 1280x720: v${EXPECTED_VERSION} (${desktop.totalBankItems} words), selfTests=${desktop.selfTestsCount}/${desktop.selfTestsCount}, getState=${desktop.stateBytes}B (<4 KiB), Day-1 warmup PASS, Case 09 untimed PASS (stem_pioneer), Review Center 5/5 tabs PASS (Flashcards requeue + review_keeper, Full Manual Spelling LCS diff + 1200ms zero auto-flip + exact BrE + AmE factorize->factorise nudge, Focused Quiz, Audio Immersion 0.85x/1.0x/shuffle/pause/clean-exit, Searchable Notebook), reviewSessions=${desktop.reviewSessionsCompleted}, spellingCorrect=${desktop.spellingCorrectTotal}, badges=${desktop.badgesUnlocked}/${EXPECTED_BADGE_COUNT}, coins=${desktop.campusCoins}, 0 errors, 0 overflow`,
@@ -2596,17 +2975,17 @@ async function main() {
     );
 
     if (!skipPortable) {
-      console.log('[QA] 5. Running Portable ZIP v2.3 Cross-PC Persistence + v2.1->v2.3 Save Migration test...');
+      console.log('[QA] 5. Running Portable ZIP v2.4 Cross-PC Persistence + v2.1->v2.4 Save Migration test...');
       const portable = await runPortableZipPersistenceAndLegacyImportTest(cdp, portablePort);
       console.log(
-        `[PASS] Portable ZIP v2.3: ZIP=${(portable.zipBytes / 1024 / 1024).toFixed(2)} MiB, app-server.ps1 webp200=${portable.webp200} stemMp3200=${portable.stemMp3200}, userdata/save.json=${portable.saveBytes}B (${portable.savedCards} cards), cleared browser -> auto-restored reviewSessions=${portable.restoredReviewSessions} spellingCorrect=${portable.restoredSpellingCorrect} stemEp=${portable.restoredStemEp} stem_pioneer+review_keeper badges=${portable.restoredBadges}/${EXPECTED_BADGE_COUNT} coins=${portable.restoredCoins}, v2.1->v2.3 save migration PASS, 0 errors`,
+        `[PASS] Portable ZIP v2.4: ZIP=${(portable.zipBytes / 1024 / 1024).toFixed(2)} MiB, app-server.ps1 webp200=${portable.webp200} stemMp3200=${portable.stemMp3200}, userdata/save.json=${portable.saveBytes}B (${portable.savedCards} cards), cleared browser -> auto-restored reviewSessions=${portable.restoredReviewSessions} spellingCorrect=${portable.restoredSpellingCorrect} stemEp=${portable.restoredStemEp} stem_pioneer+review_keeper badges=${portable.restoredBadges}/${EXPECTED_BADGE_COUNT} coins=${portable.restoredCoins}, v2.1->v2.4 save migration PASS, 0 errors`,
       );
     }
 
     if (screenshotsDir) {
       console.log(`[QA] Screenshots saved under: ${screenshotsDir}`);
     }
-    console.log('\n[PASS] ALL LION CITY TRANSFER STUDENT v2.3 DAILY STATS + 6-TRACK BGM QA GATES PASSED.');
+    console.log('\n[PASS] ALL LION CITY TRANSFER STUDENT v2.4 REMEDIATION + DAILY STATS + 6-TRACK BGM QA GATES PASSED.');
   } finally {
     cdp.close();
     await browser.close();

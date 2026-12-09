@@ -5,8 +5,8 @@ import type { MasteryStage, PriorityTier, PromptFormat, SprintMode, SprintTrack 
 
 export const GAME_CONFIG = {
   appId: 'lion-city-transfer',
-  version: '2.3.0',
-  appVersion: '2.3.0',
+  version: '2.4.0',
+  appVersion: '2.4.0',
   fixedPort: 4176,
 
   // v2.1 Calm Untimed & Manual-Advance Pacing (no forced countdown timers or auto-flip!)

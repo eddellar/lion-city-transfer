@@ -24,6 +24,7 @@
     "cn_gloss": "二次的（方程或函数）",
     "olevel_cloze": {
       "sentence": "Use the ____ formula to solve 2x^2 - 5x - 1 = 0, giving your answers correct to 2 decimal places.",
+      "sentence_cn": "用求根公式解方程 2x^2 - 5x - 1 = 0，答案精确到小数点后 2 位。",
       "answer": "quadratic",
       "accepted_forms": [
         "quadratic"
@@ -103,6 +104,7 @@
     "cn_gloss": "联立方程组",
     "olevel_cloze": {
       "sentence": "Solve the ____ 3x + 2y = 13 and x - y = 1 using either substitution or elimination.",
+      "sentence_cn": "用代入法或消元法解联立方程组 3x + 2y = 13 和 x - y = 1。",
       "answer": "simultaneous equations",
       "accepted_forms": [
         "simultaneous equations"
@@ -180,6 +182,7 @@
     "cn_gloss": "因式分解",
     "olevel_cloze": {
       "sentence": "____ 6x^2 - 7x - 3 completely before simplifying the algebraic fraction.",
+      "sentence_cn": "在化简该代数分式之前，先将 6x^2 - 7x - 3 彻底因式分解。",
       "answer": "Factorise",
       "accepted_forms": [
         "Factorise",
@@ -260,6 +263,7 @@
     "cn_gloss": "展开（括号或代数式）",
     "olevel_cloze": {
       "sentence": "____ and simplify (3x - 2)(2x + 5) - (x - 4)^2.",
+      "sentence_cn": "展开并化简 (3x - 2)(2x + 5) - (x - 4)^2。",
       "answer": "Expand",
       "accepted_forms": [
         "Expand",
@@ -339,6 +343,7 @@
     "cn_gloss": "系数",
     "olevel_cloze": {
       "sentence": "Find the ____ of x^3 in the binomial expansion of (1 - 2x)^6.",
+      "sentence_cn": "求 (1 - 2x)^6 的二项式展开式中 x^3 项的系数。",
       "answer": "coefficient",
       "accepted_forms": [
         "coefficient"
@@ -417,6 +422,7 @@
     "cn_gloss": "常数；常量",
     "olevel_cloze": {
       "sentence": "Find the values of the ____s a, b, and c such that 2x^2 + 3x - 1 = a(x - 1)^2 + b(x - 1) + c.",
+      "sentence_cn": "求常数 a、b 和 c 的值，使 2x^2 + 3x - 1 = a(x - 1)^2 + b(x - 1) + c 成立。",
       "answer": "constant",
       "accepted_forms": [
         "constant",
@@ -498,6 +504,7 @@
     "cn_gloss": "变量；未知数",
     "olevel_cloze": {
       "sentence": "Make r the subject of the formula V = (1/3) pi r^2 h so that r is isolated as the target ____.",
+      "sentence_cn": "将公式 V = (1/3) pi r^2 h 变形，以 r 为公式主项，从而将 r 分离为目标变量。",
       "answer": "variable",
       "accepted_forms": [
         "variable"
@@ -576,6 +583,7 @@
     "cn_gloss": "不等式",
     "olevel_cloze": {
       "sentence": "Solve the quadratic ____ (x - 2)(x + 5) < 0 and state the largest integer value of x.",
+      "sentence_cn": "解二次不等式 (x - 2)(x + 5) < 0，并写出 x 的最大整数值。",
       "answer": "inequality",
       "accepted_forms": [
         "inequality"
@@ -655,6 +663,7 @@
     "cn_gloss": "指数；幂次（复数）",
     "olevel_cloze": {
       "sentence": "Apply the laws of ____ to simplify (2a^3)^2 / (4a^-1), leaving your answer in positive index form.",
+      "sentence_cn": "应用指数运算法则化简 (2a^3)^2 / (4a^-1)，结果以正指数形式表示。",
       "answer": "indices",
       "accepted_forms": [
         "indices"
@@ -733,6 +742,7 @@
     "cn_gloss": "无理根式；根号表达式",
     "olevel_cloze": {
       "sentence": "Express 6 / (sqrt(5) - sqrt(2)) in simplest ____ form by multiplying numerator and denominator by its conjugate.",
+      "sentence_cn": "将分子分母同乘以分母的共轭根式，把 6 / (sqrt(5) - sqrt(2)) 化为最简无理根式形式。",
       "answer": "surd",
       "accepted_forms": [
         "surd"
@@ -810,6 +820,7 @@
     "cn_gloss": "对数",
     "olevel_cloze": {
       "sentence": "Take ____s on both sides of 5^x = 12 to solve for x correct to 3 significant figures.",
+      "sentence_cn": "对 5^x = 12 两边取对数，求解 x，结果保留 3 位有效数字。",
       "answer": "logarithm",
       "accepted_forms": [
         "logarithm",
@@ -889,6 +900,7 @@
     "cn_gloss": "多项式",
     "olevel_cloze": {
       "sentence": "A cubic ____ P(x) leaves a remainder of 7 when divided by (x - 2) and is exactly divisible by (x + 1).",
+      "sentence_cn": "三次多项式 P(x) 除以 (x - 2) 余 7，且能被 (x + 1) 整除。",
       "answer": "polynomial",
       "accepted_forms": [
         "polynomial"
@@ -964,6 +976,7 @@
     "cn_gloss": "余数定理",
     "olevel_cloze": {
       "sentence": "By the ____, the remainder when f(x) = 2x^3 - 3x + k is divided by (2x - 1) is equal to f(1/2).",
+      "sentence_cn": "根据余数定理，f(x) = 2x^3 - 3x + k 除以 (2x - 1) 的余数等于 f(1/2)。",
       "answer": "remainder theorem",
       "accepted_forms": [
         "remainder theorem",
@@ -1040,6 +1053,7 @@
     "cn_gloss": "部分分式",
     "olevel_cloze": {
       "sentence": "Express (5x + 1) / ((x - 1)(x + 2)) in ____ before integrating the function with respect to x.",
+      "sentence_cn": "在对该函数关于 x 积分之前，先将 (5x + 1) / ((x - 1)(x + 2)) 拆分为部分分式。",
       "answer": "partial fractions",
       "accepted_forms": [
         "partial fractions"
@@ -1115,6 +1129,7 @@
     "cn_gloss": "因式定理",
     "olevel_cloze": {
       "sentence": "Use the ____ to find one linear factor of x^3 - 4x^2 + x + 6 by testing small integer roots.",
+      "sentence_cn": "通过试算较小的整数根，利用因式定理找出 x^3 - 4x^2 + x + 6 的一个一次因式。",
       "answer": "factor theorem",
       "accepted_forms": [
         "factor theorem",
@@ -1190,6 +1205,7 @@
     "cn_gloss": "判别式（b²−4ac）",
     "olevel_cloze": {
       "sentence": "Since the line is tangent to the curve, set the ____ b^2 - 4ac equal to zero to find the value of k.",
+      "sentence_cn": "由于该直线与曲线相切，令判别式 b^2 - 4ac 等于零，从而求得 k 的值。",
       "answer": "discriminant",
       "accepted_forms": [
         "discriminant"
@@ -1264,6 +1280,7 @@
     "cn_gloss": "配方法",
     "olevel_cloze": {
       "sentence": "By ____, express x^2 - 8x + 19 in the form (x - p)^2 + q and hence state its minimum value.",
+      "sentence_cn": "用配方法将 x^2 - 8x + 19 表示为 (x - p)^2 + q 的形式，并由此写出它的最小值。",
       "answer": "completing the square",
       "accepted_forms": [
         "completing the square"
@@ -1341,6 +1358,7 @@
     "cn_gloss": "二项式展开",
     "olevel_cloze": {
       "sentence": "Write down the first three terms in the ____ of (2 - x/4)^8 in ascending powers of x.",
+      "sentence_cn": "按 x 的升幂写出 (2 - x/4)^8 的二项式展开式的前三项。",
       "answer": "binomial expansion",
       "accepted_forms": [
         "binomial expansion"
@@ -1416,6 +1434,7 @@
     "cn_gloss": "有理化（分母）",
     "olevel_cloze": {
       "sentence": "____ the denominator of (4 + sqrt(3)) / (2 - sqrt(3)) and express your answer in the form a + b sqrt(3).",
+      "sentence_cn": "将 (4 + sqrt(3)) / (2 - sqrt(3)) 的分母有理化，并把结果表示成 a + b sqrt(3) 的形式。",
       "answer": "Rationalise",
       "accepted_forms": [
         "Rationalise",
@@ -1493,6 +1512,7 @@
     "cn_gloss": "代入；代换",
     "olevel_cloze": {
       "sentence": "____ y = 2x - 3 into the circle equation x^2 + y^2 = 25 to form a quadratic equation in x.",
+      "sentence_cn": "将 y = 2x - 3 代入圆的方程 x^2 + y^2 = 25，得到关于 x 的二次方程。",
       "answer": "Substitute",
       "accepted_forms": [
         "Substitute",
@@ -1572,6 +1592,7 @@
     "cn_gloss": "消元（解方程组）",
     "olevel_cloze": {
       "sentence": "Multiply the first equation by 3 and add it to the second equation to ____ the variable y.",
+      "sentence_cn": "将第一个方程乘以 3 后与第二个方程相加，以消去变量 y。",
       "answer": "eliminate",
       "accepted_forms": [
         "eliminate",
@@ -1651,6 +1672,7 @@
     "cn_gloss": "移项变形；重排公式",
     "olevel_cloze": {
       "sentence": "____ the formula T = 2 pi sqrt(L / g) to express the pendulum length L in terms of T and g.",
+      "sentence_cn": "将公式 T = 2 pi sqrt(L / g) 移项变形，用 T 和 g 表示摆长 L。",
       "answer": "Rearrange",
       "accepted_forms": [
         "Rearrange",
@@ -1728,6 +1750,7 @@
     "cn_gloss": "令……相等；联立等式",
     "olevel_cloze": {
       "sentence": "Expand the right-hand side and ____ the coefficients of x^2, x, and the constant term to solve for A, B, and C.",
+      "sentence_cn": "展开等式右边，并令 x^2 项系数、x 项系数及常数项分别相等，从而解出 A、B 和 C。",
       "answer": "equate",
       "accepted_forms": [
         "equate",
@@ -1808,6 +1831,7 @@
     "cn_gloss": "整数",
     "olevel_cloze": {
       "sentence": "Find the smallest prime ____ k such that 72k is a perfect cube.",
+      "sentence_cn": "求使 72k 成为完全立方数的最小质整数 k。",
       "answer": "integer",
       "accepted_forms": [
         "integer"
@@ -1886,6 +1910,7 @@
     "cn_gloss": "有理数",
     "olevel_cloze": {
       "sentence": "Classify each value in the list {-4, 0.333..., sqrt(7), pi} as a ____ or an irrational number.",
+      "sentence_cn": "将列表 {-4, 0.333..., sqrt(7), pi} 中的每个数分类为有理数或无理数。",
       "answer": "rational number",
       "accepted_forms": [
         "rational number"
@@ -1963,6 +1988,7 @@
     "cn_gloss": "无理数的；开不尽方的",
     "olevel_cloze": {
       "sentence": "Because sqrt(5) has a non-terminating, non-recurring decimal expansion, it is an ____ number.",
+      "sentence_cn": "因为 sqrt(5) 的小数展开是无限不循环的，所以它是一个无理数。",
       "answer": "irrational",
       "accepted_forms": [
         "irrational"
@@ -2041,6 +2067,7 @@
     "cn_gloss": "质因数分解",
     "olevel_cloze": {
       "sentence": "Express 540 using ____ in index notation, and hence find the smallest positive integer n such that 540n is a perfect square.",
+      "sentence_cn": "用质因数分解将 540 表示为指数形式，并由此求出使 540n 成为完全平方数的最小正整数 n。",
       "answer": "prime factorisation",
       "accepted_forms": [
         "prime factorisation",
@@ -2117,6 +2144,7 @@
     "cn_gloss": "最大公因数（HCF）",
     "olevel_cloze": {
       "sentence": "Using their prime factorisations, find the ____ of 168 and 252 to determine the largest identical square tile size.",
+      "sentence_cn": "利用质因数分解求 168 和 252 的最大公因数，以确定可使用的最大相同正方形地砖尺寸。",
       "answer": "highest common factor",
       "accepted_forms": [
         "highest common factor",
@@ -2196,6 +2224,7 @@
     "cn_gloss": "最小公倍数（LCM）",
     "olevel_cloze": {
       "sentence": "Two buses leave Jurong East Interchange every 12 and 18 minutes; find their ____ to know when they next depart together.",
+      "sentence_cn": "两辆巴士分别每隔 12 分钟和 18 分钟从裕廊东转换站发车；求它们的最小公倍数，以确定下一次同时发车的时间。",
       "answer": "lowest common multiple",
       "accepted_forms": [
         "lowest common multiple",
@@ -2275,6 +2304,7 @@
     "cn_gloss": "科学计数法（A×10ⁿ）",
     "olevel_cloze": {
       "sentence": "A microchip contains 4.8 billion transistors; express this figure in ____.",
+      "sentence_cn": "一块微芯片包含 48 亿个晶体管；请用科学计数法表示这个数值。",
       "answer": "standard form",
       "accepted_forms": [
         "standard form"
@@ -2351,6 +2381,7 @@
     "cn_gloss": "分子",
     "olevel_cloze": {
       "sentence": "When combining 3/(x - 2) - 5/(x + 1) into a single fraction, expand and simplify the ____ carefully.",
+      "sentence_cn": "将 3/(x - 2) - 5/(x + 1) 合并为单个分式时，请仔细展开并化简分子。",
       "answer": "numerator",
       "accepted_forms": [
         "numerator"
@@ -2428,6 +2459,7 @@
     "cn_gloss": "分母",
     "olevel_cloze": {
       "sentence": "Find the lowest common ____ before adding the algebraic fractions 2/(x^2 - 4) and 1/(x - 2).",
+      "sentence_cn": "在将代数分式 2/(x^2 - 4) 与 1/(x - 2) 相加之前，先求它们的最小公分母。",
       "answer": "denominator",
       "accepted_forms": [
         "denominator"
@@ -2505,6 +2537,7 @@
     "cn_gloss": "倒数",
     "olevel_cloze": {
       "sentence": "The gradient of a perpendicular line is the negative ____ of the original line's gradient.",
+      "sentence_cn": "垂线的斜率等于原直线斜率的负倒数。",
       "answer": "reciprocal",
       "accepted_forms": [
         "reciprocal"
@@ -2579,6 +2612,7 @@
     "cn_gloss": "商；商式",
     "olevel_cloze": {
       "sentence": "Divide 2x^3 - 5x^2 + 4x - 7 by (x - 2) using long division to find the ____ and the remainder.",
+      "sentence_cn": "用长除法将 2x^3 - 5x^2 + 4x - 7 除以 (x - 2)，求商式和余数。",
       "answer": "quotient",
       "accepted_forms": [
         "quotient"
@@ -2656,6 +2690,7 @@
     "cn_gloss": "余数；余式",
     "olevel_cloze": {
       "sentence": "When P(x) is divided by (x - 1)(x + 2), the ____ is a linear expression of the form ax + b.",
+      "sentence_cn": "当 P(x) 除以 (x - 1)(x + 2) 时，余式是一个形如 ax + b 的一次式。",
       "answer": "remainder",
       "accepted_forms": [
         "remainder"
@@ -2733,6 +2768,7 @@
     "cn_gloss": "指数；幂指数",
     "olevel_cloze": {
       "sentence": "In the decay model N = 800 e^(-0.05t), the negative ____ indicates that the population decreases over time.",
+      "sentence_cn": "在衰减模型 N = 800 e^(-0.05t) 中，负指数表示种群数量随时间推移而减少。",
       "answer": "exponent",
       "accepted_forms": [
         "exponent"
@@ -2811,6 +2847,7 @@
     "cn_gloss": "自然对数（ln）",
     "olevel_cloze": {
       "sentence": "Take the ____ on both sides of e^(2x - 1) = 7 to obtain 2x - 1 = ln 7.",
+      "sentence_cn": "对 e^(2x - 1) = 7 两边取自然对数，得到 2x - 1 = ln 7。",
       "answer": "natural logarithm",
       "accepted_forms": [
         "natural logarithm",
@@ -2891,6 +2928,7 @@
     "cn_gloss": "一次的；线性的",
     "olevel_cloze": {
       "sentence": "Rewrite the non-linear equation y = ax^b in ____ form lg y = b lg x + lg a before plotting.",
+      "sentence_cn": "在作图之前，将非线性方程 y = ax^b 改写为线性形式 lg y = b lg x + lg a。",
       "answer": "linear",
       "accepted_forms": [
         "linear"
@@ -2970,6 +3008,7 @@
     "cn_gloss": "三次的；立方的",
     "olevel_cloze": {
       "sentence": "Factorise the ____ polynomial 2x^3 - 3x^2 - 11x + 6 completely using the Factor Theorem.",
+      "sentence_cn": "利用因式定理将三次多项式 2x^3 - 3x^2 - 11x + 6 彻底因式分解。",
       "answer": "cubic",
       "accepted_forms": [
         "cubic"
@@ -3048,6 +3087,7 @@
     "cn_gloss": "连续的（整数或项）",
     "olevel_cloze": {
       "sentence": "The product of two ____ positive even integers is 168; let the smaller integer be n and form an equation.",
+      "sentence_cn": "两个连续正偶数的乘积为 168；设较小的偶数为 n 并列出方程。",
       "answer": "consecutive",
       "accepted_forms": [
         "consecutive"
@@ -3127,6 +3167,7 @@
     "cn_gloss": "增根；无效解",
     "olevel_cloze": {
       "sentence": "When solving log_2(x - 1) + log_2(x - 3) = 3, reject x = -1 as an ____ since logarithms require positive arguments.",
+      "sentence_cn": "解方程 log_2(x - 1) + log_2(x - 3) = 3 时，由于对数的真数必须为正，应舍去增根 x = -1。",
       "answer": "extraneous root",
       "accepted_forms": [
         "extraneous root",
@@ -3206,6 +3247,7 @@
     "cn_gloss": "公式主项（待求变量）",
     "olevel_cloze": {
       "sentence": "Make x the ____ in y = (3x + 1) / (x - 2) by cross-multiplying and grouping all x-terms together.",
+      "sentence_cn": "通过交叉相乘并将含 x 的项合并在一起，把 y = (3x + 1) / (x - 2) 中的 x 变成公式主项。",
       "answer": "subject of the formula",
       "accepted_forms": [
         "subject of the formula",
@@ -3283,6 +3325,7 @@
     "cn_gloss": "复利",
     "olevel_cloze": {
       "sentence": "Mei invests $8,000 at 3.6% per annum ____ compounded half-yearly; calculate the total amount after 4 years.",
+      "sentence_cn": "小美以 3.6% 的年利率投资 $8,000，按每半年计息一次的复利计算；求 4 年后的本利总额。",
       "answer": "compound interest",
       "accepted_forms": [
         "compound interest"
@@ -3360,6 +3403,7 @@
     "cn_gloss": "相似比；缩放因子",
     "olevel_cloze": {
       "sentence": "Two similar cones have heights in the ratio 2 : 5, so the ____ for their volumes is (2/5)^3 = 8/125.",
+      "sentence_cn": "两个相似圆锥体的高之比为 2 : 5，因此它们体积的缩放因子为 (2/5)^3 = 8/125。",
       "answer": "scale factor",
       "accepted_forms": [
         "scale factor"
@@ -3435,6 +3479,7 @@
     "cn_gloss": "斜率；梯度",
     "olevel_cloze": {
       "sentence": "Draw a tangent to the curve at x = 2 to estimate its ____ at that point.",
+      "sentence_cn": "在 x = 2 处作曲线的切线，以估算该点处的斜率。",
       "answer": "gradient",
       "accepted_forms": [
         "gradient"
@@ -3511,6 +3556,7 @@
     "cn_gloss": "y轴截距",
     "olevel_cloze": {
       "sentence": "Write 3x + 2y = 10 in the form y = mx + c to read off the gradient m and the ____ c directly.",
+      "sentence_cn": "将 3x + 2y = 10 改写为 y = mx + c 的形式，从而直接读出斜率 m 和 y 轴截距 c。",
       "answer": "y-intercept",
       "accepted_forms": [
         "y-intercept"
@@ -3588,6 +3634,7 @@
     "cn_gloss": "x轴截距",
     "olevel_cloze": {
       "sentence": "Find the ____s of the parabola y = x^2 - 5x + 6 by setting y = 0 and factorising.",
+      "sentence_cn": "令 y = 0 并进行因式分解，求抛物线 y = x^2 - 5x + 6 的 x 轴截距。",
       "answer": "x-intercept",
       "accepted_forms": [
         "x-intercept",
@@ -3667,6 +3714,7 @@
     "cn_gloss": "渐近线",
     "olevel_cloze": {
       "sentence": "Sketch the exponential curve y = 2^x + 3 and draw its horizontal ____ y = 3 as a dashed line.",
+      "sentence_cn": "画出指数曲线 y = 2^x + 3 的草图，并用虚线画出它的水平渐近线 y = 3。",
       "answer": "asymptote",
       "accepted_forms": [
         "asymptote"
@@ -3741,6 +3789,7 @@
     "cn_gloss": "抛物线",
     "olevel_cloze": {
       "sentence": "Because the coefficient of x^2 is negative, the ____ y = -x^2 + 4x + 5 opens downwards with a maximum turning point.",
+      "sentence_cn": "因为 x^2 的系数为负，抛物线 y = -x^2 + 4x + 5 开口向下，并具有一个极大值顶点。",
       "answer": "parabola",
       "accepted_forms": [
         "parabola"
@@ -3815,6 +3864,7 @@
     "cn_gloss": "顶点；转折点（极值点）",
     "olevel_cloze": {
       "sentence": "From y = 2(x - 3)^2 - 7, state the coordinates of the ____ of the curve as (3, -7).",
+      "sentence_cn": "由 y = 2(x - 3)^2 - 7 可知，该曲线顶点（极值点）的坐标为 (3, -7)。",
       "answer": "turning point",
       "accepted_forms": [
         "turning point"
@@ -3892,6 +3942,7 @@
     "cn_gloss": "驻点（导数为零的点）",
     "olevel_cloze": {
       "sentence": "Differentiate y = x^3 - 3x^2 - 9x + 2 and set dy/dx = 0 to find the two ____s of the curve.",
+      "sentence_cn": "对 y = x^3 - 3x^2 - 9x + 2 求导，并令 dy/dx = 0，求出该曲线的两个驻点。",
       "answer": "stationary point",
       "accepted_forms": [
         "stationary point",
@@ -3967,6 +4018,7 @@
     "cn_gloss": "定义域",
     "olevel_cloze": {
       "sentence": "For f(x) = ln(2x - 6) to be defined for real numbers, state its ____ as x > 3.",
+      "sentence_cn": "要使 f(x) = ln(2x - 6) 在实数范围内有意义，其定义域为 x > 3。",
       "answer": "domain",
       "accepted_forms": [
         "domain"
@@ -4044,6 +4096,7 @@
     "cn_gloss": "值域；极差",
     "olevel_cloze": {
       "sentence": "Find the ____ of values of k for which the quadratic equation x^2 + kx + 9 = 0 has no real roots.",
+      "sentence_cn": "求使二次方程 x^2 + kx + 9 = 0 无实数根的 k 的取值范围。",
       "answer": "range",
       "accepted_forms": [
         "range"
@@ -4123,6 +4176,7 @@
     "cn_gloss": "反函数",
     "olevel_cloze": {
       "sentence": "Given f(x) = (2x + 1)/(x - 3) for x != 3, find the ____ f^-1(x) by expressing x in terms of y.",
+      "sentence_cn": "已知 f(x) = (2x + 1)/(x - 3)（x != 3），通过用 y 表示 x 来求其反函数 f^-1(x)。",
       "answer": "inverse function",
       "accepted_forms": [
         "inverse function"
@@ -4198,6 +4252,7 @@
     "cn_gloss": "绝对值；模",
     "olevel_cloze": {
       "sentence": "Sketch the ____ graph y = |2x - 6| for 0 <= x <= 5, marking its sharp V-shaped vertex at (3, 0).",
+      "sentence_cn": "在 0 <= x <= 5 范围内画出绝对值函数图像 y = |2x - 6| 的草图，并标出其尖锐的 V 形顶点 (3, 0)。",
       "answer": "modulus",
       "accepted_forms": [
         "modulus"
@@ -4272,6 +4327,7 @@
     "cn_gloss": "顶点",
     "olevel_cloze": {
       "sentence": "State the coordinates of the ____ of the quadratic curve y = -(x + 2)^2 + 9.",
+      "sentence_cn": "写出二次曲线 y = -(x + 2)^2 + 9 的顶点坐标。",
       "answer": "vertex",
       "accepted_forms": [
         "vertex"
@@ -4349,6 +4405,7 @@
     "cn_gloss": "坐标原点（0, 0）",
     "olevel_cloze": {
       "sentence": "A particle starts at the ____ O and moves along a straight line such that its displacement is s = t^3 - 6t^2.",
+      "sentence_cn": "一个质点从坐标原点 O 出发沿直线运动，其位移公式为 s = t^3 - 6t^2。",
       "answer": "origin",
       "accepted_forms": [
         "origin"
@@ -4426,6 +4483,7 @@
     "cn_gloss": "坐标",
     "olevel_cloze": {
       "sentence": "Find the ____ of the point of intersection of the line y = 2x + 1 and the curve y = x^2 - 2.",
+      "sentence_cn": "求直线 y = 2x + 1 与曲线 y = x^2 - 2 交点的坐标。",
       "answer": "coordinates",
       "accepted_forms": [
         "coordinates"
@@ -4501,6 +4559,7 @@
     "cn_gloss": "象限",
     "olevel_cloze": {
       "sentence": "Given that sin A = -3/5 and A is obtuse or reflex in the third ____, find the exact value of tan A.",
+      "sentence_cn": "已知 sin A = -3/5，且角 A 为钝角或第三象限的优角，求 tan A 的精确值。",
       "answer": "quadrant",
       "accepted_forms": [
         "quadrant"
@@ -4575,6 +4634,7 @@
     "cn_gloss": "中点",
     "olevel_cloze": {
       "sentence": "Show that the diagonals AC and BD share the same ____, proving that ABCD is a parallelogram.",
+      "sentence_cn": "证明对角线 AC 与 BD 具有相同的中点，从而证明 ABCD 是平行四边形。",
       "answer": "midpoint",
       "accepted_forms": [
         "midpoint"
@@ -4652,6 +4712,7 @@
     "cn_gloss": "共线的（三点一线）",
     "olevel_cloze": {
       "sentence": "Show that vector AB = 2/3 vector AC and state that A is a common point to prove A, B, and C are ____.",
+      "sentence_cn": "证明向量 AB = 2/3 向量 AC 并指出 A 为公共点，从而证明 A、B、C 三点共线。",
       "answer": "collinear",
       "accepted_forms": [
         "collinear"
@@ -4729,6 +4790,7 @@
     "cn_gloss": "相交；交于一点",
     "olevel_cloze": {
       "sentence": "Find the values of m for which the line y = mx + 2 does not ____ the curve y = x^2 + 6.",
+      "sentence_cn": "求使直线 y = mx + 2 与曲线 y = x^2 + 6 不相交的 m 的取值。",
       "answer": "intersect",
       "accepted_forms": [
         "intersect"
@@ -4808,6 +4870,7 @@
     "cn_gloss": "拐点（导数不变号）",
     "olevel_cloze": {
       "sentence": "Since dy/dx = 3x^2 is zero at x = 0 and positive on both sides of x = 0, (0, 0) is a stationary ____.",
+      "sentence_cn": "由于 dy/dx = 3x^2 在 x = 0 处为零，且在 x = 0 两侧均为正，因此 (0, 0) 是一个驻拐点。",
       "answer": "point of inflexion",
       "accepted_forms": [
         "point of inflexion",
@@ -4888,6 +4951,7 @@
     "cn_gloss": "指数型的；指数增长的",
     "olevel_cloze": {
       "sentence": "The bacterial population follows the ____ model N = 500 e^(0.2t), where t is time in hours.",
+      "sentence_cn": "细菌数量遵循指数模型 N = 500 e^(0.2t)，其中 t 为时间（单位：小时）。",
       "answer": "exponential",
       "accepted_forms": [
         "exponential"
@@ -4967,6 +5031,7 @@
     "cn_gloss": "对数的",
     "olevel_cloze": {
       "sentence": "Combine the terms using the quotient rule to solve the ____ equation lg(x + 4) - lg(x - 1) = 1.",
+      "sentence_cn": "利用对数的商法则合并各项，以解对数方程 lg(x + 4) - lg(x - 1) = 1。",
       "answer": "logarithmic",
       "accepted_forms": [
         "logarithmic"
@@ -5044,6 +5109,7 @@
     "cn_gloss": "对称轴",
     "olevel_cloze": {
       "sentence": "Since the quadratic curve cuts the x-axis at (-1, 0) and (5, 0), state the equation of its ____ as x = 2.",
+      "sentence_cn": "由于该二次曲线与 x 轴交于 (-1, 0) 和 (5, 0)，可知其对称轴方程为 x = 2。",
       "answer": "line of symmetry",
       "accepted_forms": [
         "line of symmetry",
@@ -5120,6 +5186,7 @@
     "cn_gloss": "双曲线",
     "olevel_cloze": {
       "sentence": "The reciprocal equation y = 6/x produces a rectangular ____ lying in the first and third quadrants.",
+      "sentence_cn": "反比例方程 y = 6/x 的图像是一条位于第一和第三象限的直角双曲线。",
       "answer": "hyperbola",
       "accepted_forms": [
         "hyperbola"
@@ -5195,6 +5262,7 @@
     "cn_gloss": "线性化法则（化曲为直）",
     "olevel_cloze": {
       "sentence": "Using ____, transform y = p q^x into lg y = (lg q)x + lg p so the gradient of the straight line equals lg q.",
+      "sentence_cn": "利用线性化法则，将 y = p q^x 转化为 lg y = (lg q)x + lg p，从而使所得直线的斜率等于 lg q。",
       "answer": "linear law",
       "accepted_forms": [
         "linear law",
@@ -5270,6 +5338,7 @@
     "cn_gloss": "复合函数",
     "olevel_cloze": {
       "sentence": "Given f(x) = 3x - 1 and g(x) = x^2 + 2, evaluate the ____ fg(2) by finding g(2) = 6 first, then f(6) = 17.",
+      "sentence_cn": "已知 f(x) = 3x - 1 且 g(x) = x^2 + 2，先求出 g(2) = 6，再求出 f(6) = 17，从而求得复合函数 fg(2) 的值。",
       "answer": "composite function",
       "accepted_forms": [
         "composite function"
@@ -5344,6 +5413,7 @@
     "cn_gloss": "笛卡尔直角坐标系",
     "olevel_cloze": {
       "sentence": "Plot the vertices A(1, 2), B(5, 2), and C(5, 6) on the ____ to verify that triangle ABC is right-angled.",
+      "sentence_cn": "在笛卡尔直角坐标系中标出顶点 A(1, 2)、B(5, 2) 和 C(5, 6)，以验证三角形 ABC 为直角三角形。",
       "answer": "Cartesian plane",
       "accepted_forms": [
         "Cartesian plane",
@@ -5422,6 +5492,7 @@
     "cn_gloss": "实数根",
     "olevel_cloze": {
       "sentence": "Show that (k + 1)x^2 + 2kx + (k - 2) = 0 has two distinct ____ for all positive values of k.",
+      "sentence_cn": "证明对于所有正数 k，方程 (k + 1)x^2 + 2kx + (k - 2) = 0 都有两个不相等的实数根。",
       "answer": "real roots",
       "accepted_forms": [
         "real roots"
@@ -5500,6 +5571,7 @@
     "cn_gloss": "正弦型曲线",
     "olevel_cloze": {
       "sentence": "The tidal depth in Keppel Harbour is modelled by a ____ y = 1.8 cos(30t) + 2.5 over a 12-hour cycle.",
+      "sentence_cn": "吉宝港在 12 小时周期内的潮汐水深可用正弦型曲线 y = 1.8 cos(30t) + 2.5 来模拟。",
       "answer": "sinusoidal curve",
       "accepted_forms": [
         "sinusoidal curve",
@@ -5575,6 +5647,7 @@
     "cn_gloss": "顺时针方向地",
     "olevel_cloze": {
       "sentence": "Bearings in Singapore O-Level Mathematics are always measured ____ from North as three-figure angles.",
+      "sentence_cn": "在新加坡 O 水准数学中，方位角始终从正北方向顺时针量起，并以三位数角度表示。",
       "answer": "clockwise",
       "accepted_forms": [
         "clockwise"
@@ -5651,6 +5724,7 @@
     "cn_gloss": "逆时针方向地",
     "olevel_cloze": {
       "sentence": "Positive angles in the Cartesian plane are measured ____ starting from the positive x-axis.",
+      "sentence_cn": "在笛卡尔直角坐标系中，正角是从 x 轴正半轴起按逆时针方向度量的。",
       "answer": "anticlockwise",
       "accepted_forms": [
         "anticlockwise",
@@ -5728,6 +5802,7 @@
     "cn_gloss": "分别地；依次地",
     "olevel_cloze": {
       "sentence": "Points A and B lie on the x- and y-axes ____, with coordinates (6, 0) and (0, 8).",
+      "sentence_cn": "点 A 和点 B 分别位于 x 轴和 y 轴上，坐标依次为 (6, 0) 和 (0, 8)。",
       "answer": "respectively",
       "accepted_forms": [
         "respectively"
@@ -5804,6 +5879,7 @@
     "cn_gloss": "反之亦然；逆命题地",
     "olevel_cloze": {
       "sentence": "If triangle ABC is right-angled at C, then a^2 + b^2 = c^2; ____, if a^2 + b^2 = c^2, angle C is 90 degrees.",
+      "sentence_cn": "如果三角形 ABC 在 C 处为直角，则 a^2 + b^2 = c^2；反之，如果 a^2 + b^2 = c^2，则角 C 为 90 度。",
       "answer": "conversely",
       "accepted_forms": [
         "conversely",
@@ -5884,6 +5960,7 @@
     "cn_gloss": "用代数方法地",
     "olevel_cloze": {
       "sentence": "Find the coordinates of the intersection of the two curves ____, showing all steps clearly.",
+      "sentence_cn": "用代数方法求两条曲线交点的坐标，并清晰写出所有解题步骤。",
       "answer": "algebraically",
       "accepted_forms": [
         "algebraically"
@@ -5962,6 +6039,7 @@
     "cn_gloss": "同时地；联立地",
     "olevel_cloze": {
       "sentence": "Solve the equations y = x^2 - 3x and 2x + y = 6 ____ to locate both points where the line cuts the curve.",
+      "sentence_cn": "联立求解方程 y = x^2 - 3x 和 2x + y = 6，以确定直线与曲线相交的两个交点位置。",
       "answer": "simultaneously",
       "accepted_forms": [
         "simultaneously"
@@ -6041,6 +6119,7 @@
     "cn_gloss": "对角线方向地；斜向地",
     "olevel_cloze": {
       "sentence": "A thin metal rod rests ____ from the bottom front corner A to the top back corner G of the rectangular box.",
+      "sentence_cn": "一根细金属棒沿对角线方向斜放于长方体盒内，从前下角 A 延伸至后上角 G。",
       "answer": "diagonally",
       "accepted_forms": [
         "diagonally"
@@ -6119,6 +6198,7 @@
     "cn_gloss": "约去；相互抵消",
     "olevel_cloze": {
       "sentence": "Factorise both numerator and denominator first so that the common factor (x - 3) can ____ cleanly.",
+      "sentence_cn": "先对分子和分母分别进行因式分解，这样公因式 (x - 3) 就能干脆地约去。",
       "answer": "cancel out",
       "accepted_forms": [
         "cancel out",
@@ -6199,6 +6279,7 @@
     "cn_gloss": "提取公因式",
     "olevel_cloze": {
       "sentence": "To solve 3x^2 - 12x = 0 without losing the root x = 0, ____ 3x to obtain 3x(x - 4) = 0.",
+      "sentence_cn": "为避免漏掉根 x = 0，解方程 3x^2 - 12x = 0 时应提取公因式 3x，得到 3x(x - 4) = 0。",
       "answer": "factor out",
       "accepted_forms": [
         "factor out",
@@ -6279,6 +6360,7 @@
     "cn_gloss": "乘开括号；展开乘积",
     "olevel_cloze": {
       "sentence": "____ the brackets in (2x - 1)(x^2 + 3x - 4) carefully before collecting like powers of x.",
+      "sentence_cn": "在合并 x 的同类幂次项之前，先仔细乘开 (2x - 1)(x^2 + 3x - 4) 的括号。",
       "answer": "Multiply out",
       "accepted_forms": [
         "Multiply out",
@@ -6359,6 +6441,7 @@
     "cn_gloss": "按比例放大",
     "olevel_cloze": {
       "sentence": "When the architect decides to ____ the model's linear dimensions by a factor of 3, its surface area increases 9 times.",
+      "sentence_cn": "当建筑师决定将模型的线性尺寸按比例放大至原来的 3 倍时，其表面积会增大为原来的 9 倍。",
       "answer": "scale up",
       "accepted_forms": [
         "scale up"
@@ -6438,6 +6521,7 @@
     "cn_gloss": "排除（无效解或可能）",
     "olevel_cloze": {
       "sentence": "Since the side length of the triangle must be positive, we ____ x = -4 and accept only x = 7.",
+      "sentence_cn": "由于三角形的边长必须为正数，我们排除 x = -4，只保留 x = 7。",
       "answer": "rule out",
       "accepted_forms": [
         "rule out"
@@ -6518,6 +6602,7 @@
     "cn_gloss": "化为最简形式",
     "olevel_cloze": {
       "sentence": "Write the ratio 450 g : 1.2 kg ____ as 3 : 8 after converting both quantities to grams.",
+      "sentence_cn": "将两个量都换算成克之后，把比值 450 g : 1.2 kg 化为最简形式 3 : 8。",
       "answer": "in simplest form",
       "accepted_forms": [
         "in simplest form",
@@ -6597,6 +6682,7 @@
     "cn_gloss": "按降序排列；从大到小",
     "olevel_cloze": {
       "sentence": "Arrange the polynomial 5 - 2x^3 + 7x - x^2 ____ of powers of x before performing long division.",
+      "sentence_cn": "在进行长除法之前，将多项式 5 - 2x^3 + 7x - x^2 按 x 的降幂排列。",
       "answer": "in descending order",
       "accepted_forms": [
         "in descending order",
@@ -6676,6 +6762,7 @@
     "cn_gloss": "关于（对某变量求导/积分）",
     "olevel_cloze": {
       "sentence": "Differentiate V = (4/3) pi r^3 ____ r to obtain dV/dr = 4 pi r^2.",
+      "sentence_cn": "将 V = (4/3) pi r^3 关于 r 求导，得到 dV/dr = 4 pi r^2。",
       "answer": "with respect to",
       "accepted_forms": [
         "with respect to",
@@ -6753,6 +6840,7 @@
     "cn_gloss": "成直角地；互相垂直地",
     "olevel_cloze": {
       "sentence": "A radius drawn to the point of contact always meets the tangent to a circle ____.",
+      "sentence_cn": "连接到切点的半径总是与圆的切线成直角（互相垂直）。",
       "answer": "at right angles",
       "accepted_forms": [
         "at right angles"
@@ -6832,6 +6920,7 @@
     "cn_gloss": "精确到最接近的……",
     "olevel_cloze": {
       "sentence": "Calculate the monthly instalment in Singapore dollars, giving your answer ____ cent.",
+      "sentence_cn": "以新元计算每月分期付款额，答案精确到最接近的分。",
       "answer": "to the nearest",
       "accepted_forms": [
         "to the nearest"
@@ -6909,6 +6998,7 @@
     "cn_gloss": "通过直接观察（目测求得）",
     "olevel_cloze": {
       "sentence": "Given the completed square y = (x - 4)^2 + 5, state ____ the coordinates of its minimum point as (4, 5).",
+      "sentence_cn": "已知配方后的形式 y = (x - 4)^2 + 5，通过直接观察写出其最小值点的坐标为 (4, 5)。",
       "answer": "by inspection",
       "accepted_forms": [
         "by inspection"
@@ -6987,6 +7077,7 @@
     "cn_gloss": "全等的（形状大小一致）",
     "olevel_cloze": {
       "sentence": "Prove that triangle ABD is ____ to triangle CBD by citing the SAS congruence test.",
+      "sentence_cn": "引用边角边（SAS）全等判定定理，证明三角形 ABD 全等于三角形 CBD。",
       "answer": "congruent",
       "accepted_forms": [
         "congruent"
@@ -7065,6 +7156,7 @@
     "cn_gloss": "相似的（角等边成比例）",
     "olevel_cloze": {
       "sentence": "Since angle A = angle D and angle B = angle E, triangles ABC and DEF are ____ by the AA similarity test.",
+      "sentence_cn": "因为角 A = 角 D 且角 B = 角 E，根据角角（AA）相似判定定理，三角形 ABC 与三角形 DEF 相似。",
       "answer": "similar",
       "accepted_forms": [
         "similar"
@@ -7142,6 +7234,7 @@
     "cn_gloss": "垂直的；成90°角的",
     "olevel_cloze": {
       "sentence": "Find the equation of the line ____ to 2y = x + 4 passing through the point (3, -1).",
+      "sentence_cn": "求经过点 (3, -1) 且与直线 2y = x + 4 垂直的直线方程。",
       "answer": "perpendicular",
       "accepted_forms": [
         "perpendicular"
@@ -7219,6 +7312,7 @@
     "cn_gloss": "平行的",
     "olevel_cloze": {
       "sentence": "Because lines AB and CD are ____, alternate angles angle ABC and angle BCD are strictly equal.",
+      "sentence_cn": "因为直线 AB 与 CD 平行，所以内错角 ABC 与角 BCD 严格相等。",
       "answer": "parallel",
       "accepted_forms": [
         "parallel"
@@ -7298,6 +7392,7 @@
     "cn_gloss": "平分线（角或垂直平分线）",
     "olevel_cloze": {
       "sentence": "Every point on the perpendicular ____ of AB is equidistant from endpoints A and B.",
+      "sentence_cn": "线段 AB 的垂直平分线上的每一点到两端点 A 和 B 的距离都相等。",
       "answer": "bisector",
       "accepted_forms": [
         "bisector"
@@ -7373,6 +7468,7 @@
     "cn_gloss": "平分；二等分",
     "olevel_cloze": {
       "sentence": "A perpendicular line drawn from the centre O of a circle to chord PQ will always ____ PQ at its midpoint.",
+      "sentence_cn": "从圆心 O 向弦 PQ 所作的垂线总会在 PQ 的中点处将弦 PQ 平分。",
       "answer": "bisect",
       "accepted_forms": [
         "bisect"
@@ -7452,6 +7548,7 @@
     "cn_gloss": "切线；正切",
     "olevel_cloze": {
       "sentence": "Two ____s drawn from an external point T to a circle are equal in length (TA = TB).",
+      "sentence_cn": "从圆外一点 T 向圆所作的两条切线长度相等（TA = TB）。",
       "answer": "tangent",
       "accepted_forms": [
         "tangent",
@@ -7531,6 +7628,7 @@
     "cn_gloss": "弦（连接圆上两点）",
     "olevel_cloze": {
       "sentence": "Calculate the perpendicular distance from the centre of a circle of radius 13 cm to a ____ of length 24 cm.",
+      "sentence_cn": "计算半径为 13 cm 的圆的圆心到一条长为 24 cm 的弦的垂直距离。",
       "answer": "chord",
       "accepted_forms": [
         "chord"
@@ -7605,6 +7703,7 @@
     "cn_gloss": "正割（sec）；割线",
     "olevel_cloze": {
       "sentence": "Use the identity 1 + tan^2 x = sec^2 x to rewrite the equation in terms of ____ and solve for x.",
+      "sentence_cn": "利用恒等式 1 + tan^2 x = sec^2 x 将方程改写为关于正割（sec）的形式，并求解 x。",
       "answer": "secant",
       "accepted_forms": [
         "secant",
@@ -7684,6 +7783,7 @@
     "cn_gloss": "扇形",
     "olevel_cloze": {
       "sentence": "Find the area of the minor ____ AOB of radius 8 cm and central angle 1.2 radians using (1/2) r^2 theta.",
+      "sentence_cn": "用公式 (1/2) r^2 theta 求半径为 8 cm、圆心角为 1.2 弧度的劣扇形 AOB 的面积。",
       "answer": "sector",
       "accepted_forms": [
         "sector"
@@ -7761,6 +7861,7 @@
     "cn_gloss": "弓形；线段",
     "olevel_cloze": {
       "sentence": "Subtract the area of triangle OAB from the area of sector OAB to find the shaded area of the minor ____.",
+      "sentence_cn": "用扇形 OAB 的面积减去三角形 OAB 的面积，求阴影部分劣弓形的面积。",
       "answer": "segment",
       "accepted_forms": [
         "segment"
@@ -7836,6 +7937,7 @@
     "cn_gloss": "圆周长",
     "olevel_cloze": {
       "sentence": "A circular running track has a ____ of 400 m; calculate its radius to 3 significant figures.",
+      "sentence_cn": "一条圆形跑道的圆周长为 400 m；计算其半径，结果保留 3 位有效数字。",
       "answer": "circumference",
       "accepted_forms": [
         "circumference"
@@ -7912,6 +8014,7 @@
     "cn_gloss": "半径",
     "olevel_cloze": {
       "sentence": "All ____ of the same circle are equal, making triangle OAB isosceles with base angles equal.",
+      "sentence_cn": "同一个圆的所有半径都相等，这使得三角形 OAB 为等腰三角形且两底角相等。",
       "answer": "radii",
       "accepted_forms": [
         "radii",
@@ -7989,6 +8092,7 @@
     "cn_gloss": "直径",
     "olevel_cloze": {
       "sentence": "Since AB is a ____ of the circle, angle ACB at the circumference is 90 degrees (angle in a semicircle).",
+      "sentence_cn": "由于 AB 是圆的直径，圆周角 ACB 为 90 度（半圆上的圆周角为直角）。",
       "answer": "diameter",
       "accepted_forms": [
         "diameter"
@@ -8067,6 +8171,7 @@
     "cn_gloss": "多边形",
     "olevel_cloze": {
       "sentence": "Each interior angle of a regular n-sided ____ is 156 degrees; find the value of n.",
+      "sentence_cn": "正 n 边形的每个内角为 156 度；求 n 的值。",
       "answer": "polygon",
       "accepted_forms": [
         "polygon"
@@ -8141,6 +8246,7 @@
     "cn_gloss": "内角",
     "olevel_cloze": {
       "sentence": "Calculate the size of one ____ of a regular nonagon (9-sided polygon) using ((n - 2) x 180) / n.",
+      "sentence_cn": "使用公式 ((n - 2) x 180) / n 计算正九边形（9 边形）的一个内角的大小。",
       "answer": "interior angle",
       "accepted_forms": [
         "interior angle"
@@ -8217,6 +8323,7 @@
     "cn_gloss": "外角",
     "olevel_cloze": {
       "sentence": "The sum of all ____s of any convex polygon is always 360 degrees, regardless of the number of sides.",
+      "sentence_cn": "无论边数多少，任意凸多边形的所有外角之和恒为 360 度。",
       "answer": "exterior angle",
       "accepted_forms": [
         "exterior angle",
@@ -8295,6 +8402,7 @@
     "cn_gloss": "棱柱；柱体",
     "olevel_cloze": {
       "sentence": "Calculate the volume of the trapezoidal ____ by multiplying the area of its uniform cross-section by its length.",
+      "sentence_cn": "将梯形棱柱的均匀横截面面积乘以其长度，计算该棱柱的体积。",
       "answer": "prism",
       "accepted_forms": [
         "prism"
@@ -8372,6 +8480,7 @@
     "cn_gloss": "棱锥；金字塔形体",
     "olevel_cloze": {
       "sentence": "A right square-based ____ has base edge 10 cm and perpendicular height 12 cm; calculate its volume and total surface area.",
+      "sentence_cn": "一个正四棱锥的底边长为 10 cm，高为 12 cm；计算其体积和总表面积。",
       "answer": "pyramid",
       "accepted_forms": [
         "pyramid"
@@ -8448,6 +8557,7 @@
     "cn_gloss": "截头锥体；圆台/棱台",
     "olevel_cloze": {
       "sentence": "A lampshade is shaped like a ____ formed by removing a smaller cone of height 10 cm from a larger cone of height 25 cm.",
+      "sentence_cn": "一个灯罩的形状为圆台，它是从高为 25 cm 的大圆锥中截去高为 10 cm 的小圆锥后形成的。",
       "answer": "frustum",
       "accepted_forms": [
         "frustum"
@@ -8524,6 +8634,7 @@
     "cn_gloss": "半球体",
     "olevel_cloze": {
       "sentence": "A solid ____ of radius 6 cm has a total surface area of 3 pi r^2 = 108 pi cm^2, including its flat circular base.",
+      "sentence_cn": "一个半径为 6 cm 的实心半球体，包含其平面圆形底面在内，总表面积为 3 pi r^2 = 108 pi cm^2。",
       "answer": "hemisphere",
       "accepted_forms": [
         "hemisphere"
@@ -8600,6 +8711,7 @@
     "cn_gloss": "横截面",
     "olevel_cloze": {
       "sentence": "Water flows through a pipe of circular ____ with radius 3 cm at a speed of 0.5 m/s.",
+      "sentence_cn": "水流以 0.5 m/s 的速度流过一根半径为 3 cm 的圆形横截面管道。",
       "answer": "cross-section",
       "accepted_forms": [
         "cross-section",
@@ -8676,6 +8788,7 @@
     "cn_gloss": "方位角（三位数顺时针）",
     "olevel_cloze": {
       "sentence": "If the ____ of town B from town A is 065 degrees, calculate the return bearing of A from B as 245 degrees.",
+      "sentence_cn": "如果 B 镇相对于 A 镇的方位角为 065 度，则可算出 A 镇相对于 B 镇的返程方位角为 245 度。",
       "answer": "bearing",
       "accepted_forms": [
         "bearing"
@@ -8752,6 +8865,7 @@
     "cn_gloss": "仰角",
     "olevel_cloze": {
       "sentence": "From a boat 80 m away from the foot of a lighthouse, the ____ of the top of the lighthouse is 28 degrees.",
+      "sentence_cn": "从距离灯塔底部 80 m 的一艘船上看，灯塔顶端的仰角为 28 度。",
       "answer": "angle of elevation",
       "accepted_forms": [
         "angle of elevation"
@@ -8828,6 +8942,7 @@
     "cn_gloss": "俯角",
     "olevel_cloze": {
       "sentence": "From the top of a 45 m cliff, the ____ of a ship at sea is 19 degrees; find the horizontal distance to the ship.",
+      "sentence_cn": "从 45 m 高的悬崖顶部看，海面上的一艘船的俯角为 19 度；求到该船的水平距离。",
       "answer": "angle of depression",
       "accepted_forms": [
         "angle of depression"
@@ -8905,6 +9020,7 @@
     "cn_gloss": "弧长",
     "olevel_cloze": {
       "sentence": "Calculate the minor ____ AB of a circle with radius 10 cm subtending an angle of 0.8 radians at the centre.",
+      "sentence_cn": "已知圆的半径为 10 cm，求圆心角为 0.8 弧度所对的劣弧 AB 的弧长。",
       "answer": "arc length",
       "accepted_forms": [
         "arc length"
@@ -8981,6 +9097,7 @@
     "cn_gloss": "半圆",
     "olevel_cloze": {
       "sentence": "By the circle theorem \"angle in a ____ is a right angle\", angle APB equals 90 degrees whenever AB is a diameter.",
+      "sentence_cn": "根据圆的定理“半圆上的圆周角是直角”，只要 AB 是直径，角 APB 就等于 90 度。",
       "answer": "semicircle",
       "accepted_forms": [
         "semicircle"
@@ -9057,6 +9174,7 @@
     "cn_gloss": "对（某圆心角或圆周角）",
     "olevel_cloze": {
       "sentence": "Minor arc PQ ____s an angle of 110 degrees at the centre O, so angle PRQ at the circumference is 55 degrees.",
+      "sentence_cn": "劣弧 PQ 所对的圆心角（在圆心 O 处）为 110 度，因此它所对的圆周角 PRQ 为 55 度。",
       "answer": "subtends",
       "accepted_forms": [
         "subtends",
@@ -9133,6 +9251,7 @@
     "cn_gloss": "圆内接四边形",
     "olevel_cloze": {
       "sentence": "Since A, B, C, and D all lie on the circle, ABCD is a ____ and its opposite angles angle A + angle C = 180 degrees.",
+      "sentence_cn": "由于 A、B、C 和 D 四点都在圆上，ABCD 是圆内接四边形，其对角之和满足角 A + 角 C = 180 度。",
       "answer": "cyclic quadrilateral",
       "accepted_forms": [
         "cyclic quadrilateral"
@@ -9207,6 +9326,7 @@
     "cn_gloss": "弦切角对应弓形",
     "olevel_cloze": {
       "sentence": "By the ____ theorem, the angle between tangent PT and chord PQ equals the inscribed angle PRQ on the opposite side.",
+      "sentence_cn": "根据弦切角定理，切线 PT 与弦 PQ 之间的夹角等于该弦所对另一侧的圆周角 PRQ。",
       "answer": "alternate segment",
       "accepted_forms": [
         "alternate segment"
@@ -9282,6 +9402,7 @@
     "cn_gloss": "等腰的",
     "olevel_cloze": {
       "sentence": "Because OA and OB are equal radii, triangle OAB is ____ and angle OAB equals angle OBA.",
+      "sentence_cn": "因为 OA 和 OB 是相等的半径，所以三角形 OAB 是等腰三角形，且角 OAB 等于角 OBA。",
       "answer": "isosceles",
       "accepted_forms": [
         "isosceles"
@@ -9358,6 +9479,7 @@
     "cn_gloss": "等边的",
     "olevel_cloze": {
       "sentence": "Since chord AB equals the circle's radius r, triangle OAB is ____ and angle AOB is 60 degrees (pi/3 radians).",
+      "sentence_cn": "由于弦 AB 的长度等于圆的半径 r，三角形 OAB 为等边三角形，且角 AOB 为 60 度（pi/3 弧度）。",
       "answer": "equilateral",
       "accepted_forms": [
         "equilateral"
@@ -9435,6 +9557,7 @@
     "cn_gloss": "不等边的",
     "olevel_cloze": {
       "sentence": "Triangle PQR has sides 7 cm, 9 cm, and 12 cm, making it a ____ triangle solved via the Cosine Rule.",
+      "sentence_cn": "三角形 PQR 的三边分别为 7 cm、9 cm 和 12 cm，因此它是一个可用余弦定理求解的不等边三角形。",
       "answer": "scalene",
       "accepted_forms": [
         "scalene"
@@ -9513,6 +9636,7 @@
     "cn_gloss": "梯形",
     "olevel_cloze": {
       "sentence": "Find the distance travelled by computing the area of the ____ under the speed-time graph: (1/2)(4 + 10) x 12.",
+      "sentence_cn": "通过计算速度-时间图像下方的梯形面积 (1/2)(4 + 10) x 12，求物体行驶的路程。",
       "answer": "trapezium",
       "accepted_forms": [
         "trapezium"
@@ -9587,6 +9711,7 @@
     "cn_gloss": "平行四边形",
     "olevel_cloze": {
       "sentence": "Given vectors OA and OB, point C forms a ____ OACB when vector OC = OA + OB.",
+      "sentence_cn": "已知向量 OA 和 OB，当向量 OC = OA + OB 时，点 C 与 O、A、B 构成平行四边形 OACB。",
       "answer": "parallelogram",
       "accepted_forms": [
         "parallelogram"
@@ -9661,6 +9786,7 @@
     "cn_gloss": "菱形",
     "olevel_cloze": {
       "sentence": "Show that all four sides of ABCD have length sqrt(29) to prove that the parallelogram is a ____.",
+      "sentence_cn": "证明 ABCD 的四条边长度均为 sqrt(29)，从而证明该平行四边形是菱形。",
       "answer": "rhombus",
       "accepted_forms": [
         "rhombus"
@@ -9735,6 +9861,7 @@
     "cn_gloss": "斜边（直角三角形最长边）",
     "olevel_cloze": {
       "sentence": "In right-angled triangle ABC, use Pythagoras' theorem c = sqrt(a^2 + b^2) to calculate the length of the ____ AC.",
+      "sentence_cn": "在直角三角形 ABC 中，利用勾股定理 c = sqrt(a^2 + b^2) 计算斜边 AC 的长度。",
       "answer": "hypotenuse",
       "accepted_forms": [
         "hypotenuse"
@@ -9813,6 +9940,7 @@
     "cn_gloss": "锐角的（小于90°）",
     "olevel_cloze": {
       "sentence": "First find the basic ____ angle alpha = sin^-1(0.6) = 36.9 degrees before determining the solutions in each quadrant.",
+      "sentence_cn": "在确定各象限的解之前，先求出基础锐角 alpha = sin^-1(0.6) = 36.9 度。",
       "answer": "acute",
       "accepted_forms": [
         "acute"
@@ -9890,6 +10018,7 @@
     "cn_gloss": "钝角的（90°至180°）",
     "olevel_cloze": {
       "sentence": "Because angle ABC is ____, cos(angle ABC) is negative while sin(angle ABC) equals sin(180 - angle ABC).",
+      "sentence_cn": "因为角 ABC 是钝角，所以 cos(角 ABC) 为负，而 sin(角 ABC) 等于 sin(180 - 角 ABC)。",
       "answer": "obtuse",
       "accepted_forms": [
         "obtuse"
@@ -9966,6 +10095,7 @@
     "cn_gloss": "优角（180°至360°）",
     "olevel_cloze": {
       "sentence": "Since the minor central angle AOB is 130 degrees, the ____ AOB subtended by the major arc is 230 degrees.",
+      "sentence_cn": "由于劣弧所对的圆心角 AOB 为 130 度，优弧所对的优角 AOB 为 230 度。",
       "answer": "reflex angle",
       "accepted_forms": [
         "reflex angle"
@@ -10043,6 +10173,7 @@
     "cn_gloss": "互补的（两角和为180°）",
     "olevel_cloze": {
       "sentence": "Adjacent angles on a straight line and opposite angles in a cyclic quadrilateral are always ____.",
+      "sentence_cn": "一条直线上的邻角以及圆内接四边形的对角总是互补的。",
       "answer": "supplementary",
       "accepted_forms": [
         "supplementary"
@@ -10120,6 +10251,7 @@
     "cn_gloss": "互余的；互补事件的",
     "olevel_cloze": {
       "sentence": "In any right-angled triangle, the two acute angles are ____, so sin(90 - x) = cos x.",
+      "sentence_cn": "在任意直角三角形中，两个锐角互余，因此 sin(90 - x) = cos x。",
       "answer": "complementary",
       "accepted_forms": [
         "complementary"
@@ -10197,6 +10329,7 @@
     "cn_gloss": "侧面积；曲面面积",
     "olevel_cloze": {
       "sentence": "Calculate the ____ of a right circular cone of base radius 5 cm and slant height 13 cm using pi r l.",
+      "sentence_cn": "用公式 pi r l 计算底面半径为 5 cm、斜高为 13 cm 的直圆锥的侧面积。",
       "answer": "curved surface area",
       "accepted_forms": [
         "curved surface area",
@@ -10274,6 +10407,7 @@
     "cn_gloss": "斜高",
     "olevel_cloze": {
       "sentence": "Using Pythagoras' theorem l = sqrt(r^2 + h^2), first find the ____ of the cone before computing its curved surface area pi r l.",
+      "sentence_cn": "在计算圆锥侧面积 pi r l 之前，先用勾股定理 l = sqrt(r^2 + h^2) 求出圆锥的斜高。",
       "answer": "slant height",
       "accepted_forms": [
         "slant height"
@@ -10352,6 +10486,7 @@
     "cn_gloss": "正弦（sin）",
     "olevel_cloze": {
       "sentence": "Use the area formula Area = (1/2) ab sin C, where the ____ of the included angle links sides a and b.",
+      "sentence_cn": "使用面积公式 Area = (1/2) ab sin C，其中夹角的正弦值将边 a 与边 b 联系起来。",
       "answer": "sine",
       "accepted_forms": [
         "sine",
@@ -10427,6 +10562,7 @@
     "cn_gloss": "余弦（cos）",
     "olevel_cloze": {
       "sentence": "Given all three sides of a triangle, apply the ____ rule to determine the largest angle opposite the longest side.",
+      "sentence_cn": "已知三角形的三条边长，应用余弦定理求最长边所对的最大角。",
       "answer": "cosine",
       "accepted_forms": [
         "cosine",
@@ -10503,6 +10639,7 @@
     "cn_gloss": "弧度（rad）",
     "olevel_cloze": {
       "sentence": "Switch your scientific calculator to ____ mode before evaluating sin(1.2) or differentiating trigonometric functions.",
+      "sentence_cn": "在计算 sin(1.2) 或对三角函数求导之前，请将科学计算器切换至弧度模式。",
       "answer": "radian",
       "accepted_forms": [
         "radian",
@@ -10581,6 +10718,7 @@
     "cn_gloss": "周期（三角函数）",
     "olevel_cloze": {
       "sentence": "State the ____ of the function y = 3 sin(2x) + 1 as 180 degrees (or pi radians).",
+      "sentence_cn": "指出函数 y = 3 sin(2x) + 1 的周期为 180 度（或 pi 弧度）。",
       "answer": "period",
       "accepted_forms": [
         "period"
@@ -10657,6 +10795,7 @@
     "cn_gloss": "微分；求导",
     "olevel_cloze": {
       "sentence": "Using ____, find the gradient of the curve y = (2x - 1)^4 at the point where x = 1.",
+      "sentence_cn": "利用求导方法，求曲线 y = (2x - 1)^4 在 x = 1 处的斜率。",
       "answer": "differentiation",
       "accepted_forms": [
         "differentiation"
@@ -10734,6 +10873,7 @@
     "cn_gloss": "求导；对……微分",
     "olevel_cloze": {
       "sentence": "____ y = x^2 e^(3x) with respect to x using the product rule and factorise your answer.",
+      "sentence_cn": "用乘积求导法则将 y = x^2 e^(3x) 对 x 求导，并将结果因式分解。",
       "answer": "Differentiate",
       "accepted_forms": [
         "Differentiate",
@@ -10813,6 +10953,7 @@
     "cn_gloss": "导数；导函数",
     "olevel_cloze": {
       "sentence": "Since the first ____ f'(x) is strictly positive for all x, the curve y = f(x) is an increasing function everywhere.",
+      "sentence_cn": "由于一阶导数 f'(x) 对所有 x 均严格大于零，曲线 y = f(x) 在各处都是增函数。",
       "answer": "derivative",
       "accepted_forms": [
         "derivative"
@@ -10893,6 +11034,7 @@
     "cn_gloss": "积分；求积分",
     "olevel_cloze": {
       "sentence": "Use ____ to find the exact area enclosed between the curve y = 4x - x^2 and the x-axis.",
+      "sentence_cn": "利用积分求曲线 y = 4x - x^2 与 x 轴所围成区域的精确面积。",
       "answer": "integration",
       "accepted_forms": [
         "integration"
@@ -10970,6 +11112,7 @@
     "cn_gloss": "积分；对……求积",
     "olevel_cloze": {
       "sentence": "____ (3x + 2)^4 with respect to x, remembering to divide by both the new power 5 and the inner coefficient 3.",
+      "sentence_cn": "将 (3x + 2)^4 对 x 积分，注意同时除以新的幂次 5 以及内层系数 3。",
       "answer": "Integrate",
       "accepted_forms": [
         "Integrate",
@@ -11049,6 +11192,7 @@
     "cn_gloss": "不定积分",
     "olevel_cloze": {
       "sentence": "Evaluate the ____ of (e^(2x) - 3/x) dx and remember to include the arbitrary constant c.",
+      "sentence_cn": "求不定积分 (e^(2x) - 3/x) dx 的结果，并记得加上任意常数 c。",
       "answer": "indefinite integral",
       "accepted_forms": [
         "indefinite integral"
@@ -11126,6 +11270,7 @@
     "cn_gloss": "定积分",
     "olevel_cloze": {
       "sentence": "Use a ____ from x = 0 to x = pi/2 to find the exact area enclosed under the curve y = sin(2x).",
+      "sentence_cn": "利用从 x = 0 到 x = pi/2 的定积分，求曲线 y = sin(2x) 下方围成的精确面积。",
       "answer": "definite integral",
       "accepted_forms": [
         "definite integral"
@@ -11202,6 +11347,7 @@
     "cn_gloss": "变化率",
     "olevel_cloze": {
       "sentence": "Given dr/dt = 0.2 cm/s, apply the chain rule dA/dt = (dA/dr)(dr/dt) to find the ____ of the circle's area.",
+      "sentence_cn": "已知 dr/dt = 0.2 cm/s，应用链式法则 dA/dt = (dA/dr)(dr/dt) 求圆面积的变化率。",
       "answer": "rate of change",
       "accepted_forms": [
         "rate of change"
@@ -11278,6 +11424,7 @@
     "cn_gloss": "极大值；最大值",
     "olevel_cloze": {
       "sentence": "Show that d^2V/dx^2 is negative at x = 4, confirming that the open box achieves its ____ volume when x = 4.",
+      "sentence_cn": "证明 d^2V/dx^2 在 x = 4 处为负值，从而确认该无盖盒在 x = 4 时取得最大体积。",
       "answer": "maximum",
       "accepted_forms": [
         "maximum"
@@ -11356,6 +11503,7 @@
     "cn_gloss": "极小值；最小值",
     "olevel_cloze": {
       "sentence": "Differentiate the total surface area A with respect to r and verify that d^2A/dr^2 > 0 for a ____.",
+      "sentence_cn": "将总表面积 A 对 r 求导，并验证 d^2A/dr^2 > 0，以确认其取得极小值。",
       "answer": "minimum",
       "accepted_forms": [
         "minimum"
@@ -11433,6 +11581,7 @@
     "cn_gloss": "余割（cosec = 1/sin）",
     "olevel_cloze": {
       "sentence": "Rewrite 2 cosec x = 3 as sin x = 2/3 by applying the reciprocal definition of ____.",
+      "sentence_cn": "利用余割（cosec）的倒数定义，将 2 cosec x = 3 改写为 sin x = 2/3。",
       "answer": "cosecant",
       "accepted_forms": [
         "cosecant",
@@ -11510,6 +11659,7 @@
     "cn_gloss": "余切（cot = 1/tan）",
     "olevel_cloze": {
       "sentence": "Convert tan x + cot x into sines and cosines by replacing ____ with cos x / sin x.",
+      "sentence_cn": "将余切（cot x）替换为 cos x / sin x，从而把 tan x + cot x 化为正弦和余弦的形式。",
       "answer": "cotangent",
       "accepted_forms": [
         "cotangent",
@@ -11588,6 +11738,7 @@
     "cn_gloss": "正弦定理",
     "olevel_cloze": {
       "sentence": "Because you know side AB and two angles of the triangle, apply the ____ to calculate side BC.",
+      "sentence_cn": "由于已知边 AB 和三角形的两个角，可应用正弦定理计算边 BC 的长度。",
       "answer": "sine rule",
       "accepted_forms": [
         "sine rule",
@@ -11663,6 +11814,7 @@
     "cn_gloss": "余弦定理",
     "olevel_cloze": {
       "sentence": "Knowing sides AB = 8 cm, AC = 11 cm, and the included angle BAC = 54 degrees, apply the ____ to find BC.",
+      "sentence_cn": "已知边 AB = 8 cm、AC = 11 cm 及夹角 BAC = 54 度，应用余弦定理求边 BC 的长度。",
       "answer": "cosine rule",
       "accepted_forms": [
         "cosine rule",
@@ -11739,6 +11891,7 @@
     "cn_gloss": "三角恒等式",
     "olevel_cloze": {
       "sentence": "Prove the ____ (1 - cos 2x) / sin 2x = tan x by substituting the double-angle formulas on the left-hand side.",
+      "sentence_cn": "将二倍角公式代入等式左边，证明三角恒等式 (1 - cos 2x) / sin 2x = tan x。",
       "answer": "trigonometric identity",
       "accepted_forms": [
         "trigonometric identity"
@@ -11815,6 +11968,7 @@
     "cn_gloss": "主值（反三角函数）",
     "olevel_cloze": {
       "sentence": "State the ____ of cos^-1(-1/2) as 120 degrees (2pi/3 radians), lying strictly within [0, pi].",
+      "sentence_cn": "指出反余弦函数 cos^-1(-1/2) 的主值为 120 度（2pi/3 弧度），严格位于区间 [0, pi] 内。",
       "answer": "principal value",
       "accepted_forms": [
         "principal value"
@@ -11889,6 +12043,7 @@
     "cn_gloss": "链式法则（复合函数求导）",
     "olevel_cloze": {
       "sentence": "Apply the ____ to differentiate y = (4x^2 - 3)^5, multiplying 5(4x^2 - 3)^4 by the inner derivative 8x.",
+      "sentence_cn": "应用链式法则对 y = (4x^2 - 3)^5 求导，将 5(4x^2 - 3)^4 乘以内层函数的导数 8x。",
       "answer": "chain rule",
       "accepted_forms": [
         "chain rule",
@@ -11964,6 +12119,7 @@
     "cn_gloss": "乘积求导法则",
     "olevel_cloze": {
       "sentence": "Differentiate y = x^3 ln(2x) using the ____, keeping x^3 times (1/x) plus ln(2x) times 3x^2.",
+      "sentence_cn": "使用乘积求导法则对 y = x^3 ln(2x) 求导，即 x^3 乘以 (1/x) 加上 ln(2x) 乘以 3x^2。",
       "answer": "product rule",
       "accepted_forms": [
         "product rule",
@@ -12039,6 +12195,7 @@
     "cn_gloss": "商的求导法则",
     "olevel_cloze": {
       "sentence": "Apply the ____ to differentiate y = (2x + 1) / (x - 3), keeping the denominator as (x - 3)^2.",
+      "sentence_cn": "应用商的求导法则对 y = (2x + 1) / (x - 3) 求导，保持分母为 (x - 3)^2。",
       "answer": "quotient rule",
       "accepted_forms": [
         "quotient rule",
@@ -12114,6 +12271,7 @@
     "cn_gloss": "二阶导数",
     "olevel_cloze": {
       "sentence": "Evaluate the ____ d^2y/dx^2 at x = 2 to determine whether the stationary point is a maximum or a minimum.",
+      "sentence_cn": "计算二阶导数 d^2y/dx^2 在 x = 2 处的值，以判断该驻点是极大值点还是极小值点。",
       "answer": "second derivative",
       "accepted_forms": [
         "second derivative"
@@ -12189,6 +12347,7 @@
     "cn_gloss": "模长；大小（向量）",
     "olevel_cloze": {
       "sentence": "Given column vector AB = (3, -4), calculate its ____ |AB| as sqrt(3^2 + (-4)^2) = 5 units.",
+      "sentence_cn": "已知列向量 AB = (3, -4)，计算其模长 |AB| = sqrt(3^2 + (-4)^2) = 5 个单位。",
       "answer": "magnitude",
       "accepted_forms": [
         "magnitude"
@@ -12267,6 +12426,7 @@
     "cn_gloss": "合向量",
     "olevel_cloze": {
       "sentence": "Using the triangle law of vector addition, express the ____ AC as the sum of vectors AB and BC.",
+      "sentence_cn": "利用向量加法的三角形法则，将合向量 AC 表示为向量 AB 与向量 BC 之和。",
       "answer": "resultant vector",
       "accepted_forms": [
         "resultant vector"
@@ -12344,6 +12504,7 @@
     "cn_gloss": "列向量",
     "olevel_cloze": {
       "sentence": "Write the translation from A(2, -1) to B(7, 3) as a ____ (5 over 4) by subtracting OA from OB.",
+      "sentence_cn": "用 OB 减去 OA，将从 A(2, -1) 到 B(7, 3) 的平移写成列向量形式（上 5 下 4）。",
       "answer": "column vector",
       "accepted_forms": [
         "column vector"
@@ -12419,6 +12580,7 @@
     "cn_gloss": "标量倍数（向量数乘）",
     "olevel_cloze": {
       "sentence": "Since vector PQ = 3 * vector RS, PQ is a ____ of RS, proving that PQ is parallel to RS and three times as long.",
+      "sentence_cn": "由于向量 PQ = 3 * 向量 RS，PQ 是 RS 的标量倍数，从而证明 PQ 平行于 RS 且长度为其 3 倍。",
       "answer": "scalar multiple",
       "accepted_forms": [
         "scalar multiple"
@@ -12493,6 +12655,7 @@
     "cn_gloss": "位置向量",
     "olevel_cloze": {
       "sentence": "Given the ____s of A and B relative to O as a and b, find vector AB using OB - OA = b - a.",
+      "sentence_cn": "已知 A 和 B 相对于 O 的位置向量分别为 a 和 b，利用 OB - OA = b - a 求向量 AB。",
       "answer": "position vector",
       "accepted_forms": [
         "position vector"
@@ -12569,6 +12732,7 @@
     "cn_gloss": "矩阵",
     "olevel_cloze": {
       "sentence": "State the order of the 2 x 3 ____ and explain why it can only be multiplied on the right by a 3 x n matrix.",
+      "sentence_cn": "指出该 2 x 3 矩阵的阶数，并解释为什么它只能右乘一个 3 x n 矩阵。",
       "answer": "matrix",
       "accepted_forms": [
         "matrix"
@@ -12644,6 +12808,7 @@
     "cn_gloss": "行列式",
     "olevel_cloze": {
       "sentence": "If the ____ ad - bc of a 2 x 2 matrix equals zero, the matrix is singular and has no inverse.",
+      "sentence_cn": "如果一个 2 x 2 矩阵的行列式 ad - bc 等于零，则该矩阵是奇异矩阵，不存在逆矩阵。",
       "answer": "determinant",
       "accepted_forms": [
         "determinant"
@@ -12720,6 +12885,7 @@
     "cn_gloss": "转置（矩阵行列互换）",
     "olevel_cloze": {
       "sentence": "To match dimensions for multiplying the price list by quantities sold, ____ the 1 x 3 row matrix into a 3 x 1 column.",
+      "sentence_cn": "为了匹配维度以便将价格表与销量相乘，需将该 1 x 3 行矩阵转置为 3 x 1 列矩阵。",
       "answer": "transpose",
       "accepted_forms": [
         "transpose"
@@ -12797,6 +12963,7 @@
     "cn_gloss": "概率；可能性",
     "olevel_cloze": {
       "sentence": "Two marbles are drawn at random without replacement; find the ____ that both marbles have different colours.",
+      "sentence_cn": "从袋中无放回地随机抽取两颗弹珠，求两颗弹珠颜色不同的概率。",
       "answer": "probability",
       "accepted_forms": [
         "probability"
@@ -12875,6 +13042,7 @@
     "cn_gloss": "互斥的（不同时发生）",
     "olevel_cloze": {
       "sentence": "Rolling an even number and rolling a 5 on a single die throw are ____ events, so their probabilities simply add.",
+      "sentence_cn": "掷一次骰子时，掷出偶数与掷出 5 是互斥事件，因此它们的概率可以直接相加。",
       "answer": "mutually exclusive",
       "accepted_forms": [
         "mutually exclusive"
@@ -12954,6 +13122,7 @@
     "cn_gloss": "累积频数",
     "olevel_cloze": {
       "sentence": "Use the ____ curve of 200 students' heights to estimate the median (100th) and upper quartile (150th).",
+      "sentence_cn": "利用 200 名学生身高的累积频数曲线，估算中位数（第 100 位）和上四分位数（第 150 位）。",
       "answer": "cumulative frequency",
       "accepted_forms": [
         "cumulative frequency"
@@ -13031,6 +13200,7 @@
     "cn_gloss": "四分位距（IQR）",
     "olevel_cloze": {
       "sentence": "Class 4A has a smaller ____ than Class 4B, showing that Class 4A's test scores are more consistent.",
+      "sentence_cn": "4A 班的四分位距小于 4B 班，表明 4A 班的测验成绩更加稳定集中。",
       "answer": "interquartile range",
       "accepted_forms": [
         "interquartile range",
@@ -13108,6 +13278,7 @@
     "cn_gloss": "标准差",
     "olevel_cloze": {
       "sentence": "Adding a constant bonus of 5 marks to every student increases the mean by 5, but leaves the ____ unchanged.",
+      "sentence_cn": "给每位学生统一加 5 分奖励会使平均分增加 5 分，但标准差保持不变。",
       "answer": "standard deviation",
       "accepted_forms": [
         "standard deviation",
@@ -13185,6 +13356,7 @@
     "cn_gloss": "中位数",
     "olevel_cloze": {
       "sentence": "Because one billionaire salary skews the mean sharply upward, the ____ gives a fairer measure of typical income.",
+      "sentence_cn": "由于一位亿万富翁的收入会大幅拉高平均值，中位数能更客观地反映典型收入水平。",
       "answer": "median",
       "accepted_forms": [
         "median"
@@ -13261,6 +13433,7 @@
     "cn_gloss": "众数",
     "olevel_cloze": {
       "sentence": "From the frequency table of shoe sizes sold, identify the ____ as size 8 because it had the highest count of 34 pairs.",
+      "sentence_cn": "根据所售鞋码的频数表，确定众数为 8 码，因为该尺码销量最高，共售出 34 双。",
       "answer": "mode",
       "accepted_forms": [
         "mode"
@@ -13336,6 +13509,7 @@
     "cn_gloss": "四分位数",
     "olevel_cloze": {
       "sentence": "Read off the lower ____ Q1 at 25% of total frequency and the upper quartile Q3 at 75% from the cumulative frequency curve.",
+      "sentence_cn": "从累积频数曲线上分别读取总频数 25% 处的下四分位数 Q1 和 75% 处的上四分位数 Q3。",
       "answer": "quartile",
       "accepted_forms": [
         "quartile"
@@ -13410,6 +13584,7 @@
     "cn_gloss": "频数直方图",
     "olevel_cloze": {
       "sentence": "Because the class intervals have unequal widths, plot frequency density on the vertical axis of the ____.",
+      "sentence_cn": "由于组距不相等，应在频数直方图的纵轴上绘制频数密度。",
       "answer": "histogram",
       "accepted_forms": [
         "histogram"
@@ -13485,6 +13660,7 @@
     "cn_gloss": "箱线图；盒须图",
     "olevel_cloze": {
       "sentence": "Construct a ____ plot on the grid using the minimum, lower quartile, median, upper quartile, and maximum marks.",
+      "sentence_cn": "在网格图上利用最低分、下四分位数、中位数、上四分位数和最高分绘制箱线图。",
       "answer": "box-and-whisker",
       "accepted_forms": [
         "box-and-whisker",
@@ -13561,6 +13737,7 @@
     "cn_gloss": "百分位数",
     "olevel_cloze": {
       "sentence": "Estimate the 90th ____ height from the cumulative frequency graph of 160 athletes by reading off at count 144.",
+      "sentence_cn": "在 160 名运动员的累积频数图中读取频数为 144 处的值，以此估算第 90 百分位数身高。",
       "answer": "percentile",
       "accepted_forms": [
         "percentile"
@@ -13636,6 +13813,7 @@
     "cn_gloss": "树状图（概率）",
     "olevel_cloze": {
       "sentence": "Complete the probability ____ for drawing two counters without replacement, ensuring every branch fork sums to 1.",
+      "sentence_cn": "补全无放回抽取两枚筹码的概率树状图，确保每个分支节点处的概率之和为 1。",
       "answer": "tree diagram",
       "accepted_forms": [
         "tree diagram"
@@ -13711,6 +13889,7 @@
     "cn_gloss": "样本空间",
     "olevel_cloze": {
       "sentence": "Draw a 6 x 6 possibility grid to display all 36 outcomes in the ____ when two fair dice are tossed.",
+      "sentence_cn": "绘制一个 6 x 6 的可能性网格图，展示同时抛掷两枚均匀骰子时样本空间中的全部 36 种结果。",
       "answer": "sample space",
       "accepted_forms": [
         "sample space"
@@ -13788,6 +13967,7 @@
     "cn_gloss": "子集",
     "olevel_cloze": {
       "sentence": "Since every prime number greater than 2 is odd, set P is a proper ____ of the set of odd numbers O.",
+      "sentence_cn": "由于每个大于 2 的质数都是奇数，因此集合 P 是奇数集 O 的真子集。",
       "answer": "subset",
       "accepted_forms": [
         "subset"

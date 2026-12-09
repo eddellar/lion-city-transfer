@@ -85,6 +85,7 @@ export type RegisterType =
 
 export interface OlevelCloze {
   sentence: string;
+  sentence_cn?: string;
   answer: string;
   accepted_forms: string[];
   hint_rationale: string;
@@ -863,6 +864,16 @@ export interface ManualSpellingGrade {
   entered: string;
   expected: string;
   matchedForm?: string;
+  diffSegments: SpellingDiffSegment[];
+}
+
+export interface RemediationSpellingGrade {
+  passed: boolean;
+  isUsSpellingRejection: boolean;
+  entered: string;
+  expected: string;
+  matchedForm?: string;
+  message: string;
   diffSegments: SpellingDiffSegment[];
 }
 

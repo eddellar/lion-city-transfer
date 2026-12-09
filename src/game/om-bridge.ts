@@ -9,7 +9,11 @@ import {
   reviewLearnerCard,
 } from '../engine/fsrs';
 import { SuspicionQueue } from '../engine/quarantine';
-import { buildProgressiveSpellingMask, gradeManualSpelling } from '../engine/spelling-diff';
+import {
+  buildProgressiveSpellingMask,
+  gradeManualSpelling,
+  gradeRemediationSpelling,
+} from '../engine/spelling-diff';
 import {
   createDefaultProfile,
   createEmptyPersistedState,
@@ -662,15 +666,15 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       return `phases=${phasesSeen.size}, bond+${step.summary.bondXpGained}, coins+${step.summary.coinsEarned}, badge=changi_freshman`;
     });
 
-    // 12. v2.3 Untimed Manual-Advance + Kopi Focus + STEM Scope/Filter + Day-1 Case 09/10 + v1.0 Migration
+    // 12. v2.4 Untimed Manual-Advance + Kopi Focus + STEM Scope/Filter + Day-1 Case 09/10 + v1.0 Migration
     test('stem_scope_filter_and_v1_migration', () => {
       if (
-        GAME_CONFIG.version !== '2.3.0' ||
+        GAME_CONFIG.version !== '2.4.0' ||
         GAME_CONFIG.timing.manualAdvance !== true ||
         GAME_CONFIG.timing.timersEnabled !== false
       ) {
         throw new Error(
-          `Expected v2.3.0 untimed manual-advance config, got version=${GAME_CONFIG.version}, manualAdvance=${GAME_CONFIG.timing.manualAdvance}, timersEnabled=${GAME_CONFIG.timing.timersEnabled}`,
+          `Expected v2.4.0 untimed manual-advance config, got version=${GAME_CONFIG.version}, manualAdvance=${GAME_CONFIG.timing.manualAdvance}, timersEnabled=${GAME_CONFIG.timing.timersEnabled}`,
         );
       }
 
@@ -877,7 +881,7 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       if (!unlockedStemPioneer || stemPromptsServed < 20 || !step.summary.isStemCase) {
         throw new Error('Case 09 completion failed STEM checks or stem_pioneer badge unlock');
       }
-      return `v2.3.0 untimed+KopiFocus ok, Day-1 Case09/10 unlocked, scopes 24/32/8/56 ok, Case09 ${stemPromptsServed} STEM prompts + stem_pioneer badge`;
+      return `v2.4.0 untimed+KopiFocus ok, Day-1 Case09/10 unlocked, scopes 24/32/8/56 ok, Case09 ${stemPromptsServed} STEM prompts + stem_pioneer badge`;
     });
 
     // 13. v2.2 Library Review Center (Flashcards, Full Manual Spelling + LCS Diff, Focused Quiz, Audio Playlist & FSRS Sync)
@@ -1199,6 +1203,100 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       }
 
       return `6 new BGM tracks + legacy migration ok, daily stats dedup/goal/2d-streak/merge ok`;
+    });
+
+    // 15. v2.4 Wrong-Answer Strict BrE Remediation Grading & Whole-Sentence CN Translation Coverage
+    test('wrong_answer_remediation_strict_bre_and_cn_translation', () => {
+      const sample = controller.bank[0];
+      if (!sample) throw new Error('Word bank empty');
+
+      const synAnalyse: VocabItem = {
+        ...sample,
+        id: 'sg4_rem_analyse',
+        headword: 'analyse',
+        olevel_cloze: {
+          ...sample.olevel_cloze,
+          answer: 'analyse',
+          accepted_forms: ['analyse', 'analysed', 'analyze'],
+        },
+      };
+
+      const rUs = gradeRemediationSpelling(
+        'analyze',
+        synAnalyse,
+        'analyse',
+        synAnalyse.olevel_cloze.accepted_forms,
+        ukUsVariants,
+      );
+      if (rUs.passed || !rUs.isUsSpellingRejection || !rUs.message.includes('analyse')) {
+        throw new Error(`Expected AmE "analyze" rejection for "analyse", got ${JSON.stringify(rUs)}`);
+      }
+
+      const synColour: VocabItem = {
+        ...sample,
+        id: 'sg4_rem_colour',
+        headword: 'colour',
+        olevel_cloze: {
+          ...sample.olevel_cloze,
+          answer: 'colour',
+          accepted_forms: ['colour', 'color'],
+        },
+      };
+      const rColor = gradeRemediationSpelling(
+        'color',
+        synColour,
+        'colour',
+        synColour.olevel_cloze.accepted_forms,
+        ukUsVariants,
+      );
+      if (rColor.passed || !rColor.isUsSpellingRejection || !rColor.message.includes('colour')) {
+        throw new Error(`Expected AmE "color" rejection for "colour", got ${JSON.stringify(rColor)}`);
+      }
+
+      const rTypo = gradeRemediationSpelling(
+        'analise',
+        synAnalyse,
+        'analyse',
+        synAnalyse.olevel_cloze.accepted_forms,
+        ukUsVariants,
+      );
+      const hasDiffMarker = rTypo.diffSegments.some((seg) => seg.status !== 'match');
+      if (rTypo.passed || rTypo.isUsSpellingRejection || !hasDiffMarker) {
+        throw new Error(`Expected typo "analise" LCS diff failure, got ${JSON.stringify(rTypo)}`);
+      }
+
+      const rExact = gradeRemediationSpelling(
+        'Analyse',
+        synAnalyse,
+        'analyse',
+        synAnalyse.olevel_cloze.accepted_forms,
+        ukUsVariants,
+      );
+      const rInflect = gradeRemediationSpelling(
+        'analysed',
+        synAnalyse,
+        'analyse',
+        synAnalyse.olevel_cloze.accepted_forms,
+        ukUsVariants,
+      );
+      if (!rExact.passed || rExact.isUsSpellingRejection || !rInflect.passed || rInflect.isUsSpellingRejection) {
+        throw new Error(`Expected exact BrE & inflected BrE pass, got exact=${JSON.stringify(rExact)} inflect=${JSON.stringify(rInflect)}`);
+      }
+
+      let missingCnCount = 0;
+      let firstMissingId = '';
+      for (const it of controller.bank) {
+        const cn = it.olevel_cloze?.sentence_cn;
+        if (typeof cn !== 'string' || !cn.trim() || !/[\u4e00-\u9fff]/.test(cn) || cn.includes('____')) {
+          missingCnCount += 1;
+          if (!firstMissingId) firstMissingId = it.id;
+        }
+      }
+      if (missingCnCount > 0) {
+        throw new Error(`${missingCnCount} bank item(s) missing valid olevel_cloze.sentence_cn (first: ${firstMissingId})`);
+      }
+
+      return `Strict BrE remediation (AmE rejected, typo LCS diff, BrE+inflected pass) & ${controller.bank.length} sentence_cn items verified`;
     });
 
     const passed = results.every((r) => r.passed);
