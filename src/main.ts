@@ -218,6 +218,11 @@ class LionCityTransferApp {
         void this.toggleMute();
         return;
       }
+      if (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        this.toggleStageCollapse();
+        return;
+      }
       this.deckView?.handleKey(e);
       return;
     }
@@ -399,6 +404,15 @@ class LionCityTransferApp {
       if (prompt) this.deckView?.refreshCnCue(prompt);
     }
     this.showToast(enabled ? '阶段二中文提示已开启 (CN Hints ON)' : '已切换纯英 O-Level 模式 (CN Hints OFF)');
+  }
+
+  private toggleStageCollapse(): void {
+    const next = !this.controller.getStageCollapsed();
+    void this.controller.setStageCollapsed(next);
+    if (this.controller.getMode() === 'episode' && this.stageView) {
+      this.stageView.updateHud(this.controller.getHudSnapshot());
+    }
+    this.showToast(next ? '已折叠剧情画面 · 文字区已最大化 (V)' : '已展开剧情画面与人物立绘 (V)');
   }
 
   private toggleMute(): void {
@@ -605,11 +619,13 @@ class LionCityTransferApp {
   private mountTheaterShell(): void {
     const theater = document.createElement('div');
     theater.className = 'vn-theater';
+    theater.classList.toggle('is-stage-collapsed', this.controller.getStageCollapsed());
 
     this.stageView = new VnStageView({
       onToggleCnHints: () => {
         void this.setCnHints(!this.controller.getShowCnGlossInStage2());
       },
+      onToggleStageCollapse: () => this.toggleStageCollapse(),
       onToggleBgm: () => {
         void this.toggleBgm();
       },

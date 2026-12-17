@@ -5129,6 +5129,107 @@ textarea:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Collapsible Visual Stage (Maximize Text & Remediation Viewport)
+   ========================================================================== */
+
+.stage-collapse-btn .stage-collapse-icon {
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+.stage-divider-tab {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 14px 2px;
+  border-radius: 10px 10px 0 0;
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  border-bottom: none;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  color: #FEF3C7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 -2px 10px rgba(2, 6, 23, 0.35);
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.stage-divider-tab:hover {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: var(--gold-bright);
+  color: #FFFFFF;
+}
+
+.stage-divider-tab-icon {
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.vn-theater.is-stage-collapsed .stage-divider-tab {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  align-self: center;
+  margin: 4px auto -8px;
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.75);
+  color: #A7F3D0;
+}
+
+.vn-theater.is-stage-collapsed .stage-divider-tab:hover {
+  background: rgba(16, 185, 129, 0.34);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+
+.vn-theater.is-stage-collapsed .vn-stage {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  padding-bottom: 8px;
+  background: linear-gradient(180deg, #0F172A 0%, #162038 100%);
+}
+
+.vn-theater.is-stage-collapsed .vn-scene-layer,
+.vn-theater.is-stage-collapsed .vn-scene-vignette,
+.vn-theater.is-stage-collapsed .vn-actors-layer {
+  display: none;
+}
+
+.vn-theater.is-stage-collapsed .vn-deck-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  padding: 14px 20px 18px;
+}
+
+@media (max-width: 520px) {
+  .stage-collapse-ext {
+    display: none;
+  }
+  .vn-theater.is-stage-collapsed .vn-stage {
+    padding-bottom: 6px;
+  }
+  .vn-theater.is-stage-collapsed .vn-deck-shell {
+    padding: 10px 10px 14px;
+  }
+  .vn-theater.is-stage-collapsed .stage-divider-tab {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

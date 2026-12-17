@@ -47,6 +47,7 @@ export function createSandboxPill(onOpenBackup: () => void): HTMLElement {
 
 export interface VnStageCallbacks {
   onToggleCnHints: () => void;
+  onToggleStageCollapse: () => void;
   onToggleBgm: () => void;
   onToggleMute: () => void;
   onPause: () => void;
@@ -77,6 +78,8 @@ export class VnStageView {
   private skillPillEl!: HTMLElement;
   private comboBadgeEl!: HTMLElement;
   private cnBtnEl!: HTMLButtonElement;
+  private stageToggleBtnEl!: HTMLButtonElement;
+  private stageDividerTabEl!: HTMLButtonElement;
   private bgmBtnEl!: HTMLButtonElement;
   private muteBtnEl!: HTMLButtonElement;
   private pauseBtnEl!: HTMLButtonElement;
@@ -87,6 +90,7 @@ export class VnStageView {
   private leftSlotEl!: HTMLElement;
   private rightSlotEl!: HTMLElement;
 
+  private isCollapsed = false;
   private currentBackdrop: BackdropId | null = null;
   private currentPartner: CharacterId | null = null;
   private currentRival: CharacterId | null = null;
@@ -129,6 +133,9 @@ export class VnStageView {
             <button type="button" class="hud-pill-btn" data-hud="cn-hints" aria-pressed="true" title="切换阶段二中文提示">
               CN: ON
             </button>
+            <button type="button" class="hud-pill-btn stage-collapse-btn" data-hud="toggle-stage" aria-pressed="false" aria-expanded="true" title="折叠场景背景与人物立绘，一屏显示更多文字 (V)">
+              <span class="stage-collapse-icon" aria-hidden="true">▲</span><span class="stage-collapse-text">折叠<span class="stage-collapse-ext">画面</span></span>
+            </button>
             <button type="button" class="hud-pill-btn" data-hud="bgm" aria-pressed="true" title="开关背景音乐">
               ♪
             </button>
@@ -153,6 +160,11 @@ export class VnStageView {
         <div class="vn-actor-slot" data-stage="left-actor"></div>
         <div class="vn-actor-slot" data-stage="right-actor"></div>
       </div>
+
+      <button type="button" class="stage-divider-tab" data-hud="toggle-stage-tab" aria-pressed="false" aria-expanded="true" title="折叠场景背景与人物立绘，一屏显示更多文字 (V)">
+        <span class="stage-divider-tab-icon" aria-hidden="true">▲</span>
+        <span class="stage-divider-tab-text">折叠人物画面</span>
+      </button>
     `;
 
     this.sceneLayerEl = this.element.querySelector('[data-stage="scene"]')!;
@@ -163,6 +175,8 @@ export class VnStageView {
     this.skillPillEl = this.element.querySelector('[data-stage="skill"]')!;
     this.comboBadgeEl = this.element.querySelector('[data-stage="combo"]')!;
     this.cnBtnEl = this.element.querySelector('[data-hud="cn-hints"]')!;
+    this.stageToggleBtnEl = this.element.querySelector('[data-hud="toggle-stage"]')!;
+    this.stageDividerTabEl = this.element.querySelector('[data-hud="toggle-stage-tab"]')!;
     this.bgmBtnEl = this.element.querySelector('[data-hud="bgm"]')!;
     this.muteBtnEl = this.element.querySelector('[data-hud="mute"]')!;
     this.pauseBtnEl = this.element.querySelector('[data-hud="pause"]')!;
@@ -174,6 +188,8 @@ export class VnStageView {
     this.rightSlotEl = this.element.querySelector('[data-stage="right-actor"]')!;
 
     this.cnBtnEl.addEventListener('click', () => this.callbacks.onToggleCnHints());
+    this.stageToggleBtnEl.addEventListener('click', () => this.callbacks.onToggleStageCollapse());
+    this.stageDividerTabEl.addEventListener('click', () => this.callbacks.onToggleStageCollapse());
     this.bgmBtnEl.addEventListener('click', () => this.callbacks.onToggleBgm());
     this.muteBtnEl.addEventListener('click', () => this.callbacks.onToggleMute());
     this.pauseBtnEl.addEventListener('click', () => this.callbacks.onPause());
@@ -256,6 +272,40 @@ export class VnStageView {
         ? `离线 UK MP3 (${snapshot.mappedClipCount})`
         : 'Web Speech (en-GB)'
     }`;
+
+    // 3b. Collapsible Stage State
+    const collapsed = Boolean(snapshot.stageCollapsed);
+    if (collapsed && !this.isCollapsed) {
+      this.clearQuips();
+    }
+    this.isCollapsed = collapsed;
+    this.element.classList.toggle('is-collapsed', collapsed);
+    this.element.parentElement?.classList.toggle('is-stage-collapsed', collapsed);
+    const iconEl = this.stageToggleBtnEl.querySelector('.stage-collapse-icon');
+    if (iconEl) iconEl.textContent = collapsed ? '▼' : '▲';
+    const textEl = this.stageToggleBtnEl.querySelector('.stage-collapse-text');
+    if (textEl) {
+      textEl.innerHTML = collapsed
+        ? '展开<span class="stage-collapse-ext">画面</span>'
+        : '折叠<span class="stage-collapse-ext">画面</span>';
+    }
+    this.stageToggleBtnEl.classList.toggle('is-on', collapsed);
+    this.stageToggleBtnEl.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
+    this.stageToggleBtnEl.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    this.stageToggleBtnEl.title = collapsed
+      ? '展开场景背景与人物立绘 (V)'
+      : '折叠场景背景与人物立绘，一屏显示更多文字 (V)';
+
+    const tabIconEl = this.stageDividerTabEl.querySelector('.stage-divider-tab-icon');
+    if (tabIconEl) tabIconEl.textContent = collapsed ? '▼' : '▲';
+    const tabTextEl = this.stageDividerTabEl.querySelector('.stage-divider-tab-text');
+    if (tabTextEl) tabTextEl.textContent = collapsed ? '展开人物画面' : '折叠人物画面';
+    this.stageDividerTabEl.classList.toggle('is-collapsed', collapsed);
+    this.stageDividerTabEl.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
+    this.stageDividerTabEl.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    this.stageDividerTabEl.title = collapsed
+      ? '展开场景背景与人物立绘 (V)'
+      : '折叠场景背景与人物立绘，一屏显示更多文字 (V)';
 
     // 4. Suspicion Clues Tray
     const list = snapshot.suspicions;
@@ -344,6 +394,7 @@ export class VnStageView {
   }
 
   triggerStageShake(): void {
+    if (this.isCollapsed) return;
     this.element.classList.remove('is-shake');
     void this.element.offsetWidth;
     this.element.classList.add('is-shake');
@@ -372,6 +423,7 @@ export class VnStageView {
   }
 
   showQuip(side: 'left' | 'right', quip: DuelQuip): void {
+    if (this.isCollapsed) return;
     this.clearQuips();
     const slot =
       side === 'right' && this.rightSlotEl.style.display !== 'none'

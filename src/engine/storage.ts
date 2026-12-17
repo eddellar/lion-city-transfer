@@ -104,6 +104,7 @@ export function createDefaultProfile(now: Date = new Date()): LearnerProfile {
     bgmMuted: false,
     bgmPreset: DEFAULT_BGM_PRESET,
     showCnGlossInStage2: true,
+    stageCollapsed: false,
     totalRunsCompleted: 0,
     totalRetrievals: 0,
     currentStreakDays: 0,
@@ -178,6 +179,8 @@ export function normalizePersistedState(rawInput: Record<string, unknown>): {
     typeof prof.includeBridge === 'boolean' ? prof.includeBridge : track === 'A';
   const showCnGlossInStage2 =
     typeof prof.showCnGlossInStage2 === 'boolean' ? prof.showCnGlossInStage2 : track === 'A';
+  const stageCollapsed =
+    typeof prof.stageCollapsed === 'boolean' ? prof.stageCollapsed : false;
   const studyScope: StudyScope =
     prof.studyScope === 'english' || prof.studyScope === 'stem' || prof.studyScope === 'all'
       ? prof.studyScope
@@ -246,6 +249,7 @@ export function normalizePersistedState(rawInput: Record<string, unknown>): {
       studyScope,
       stemFilter,
       showCnGlossInStage2,
+      stageCollapsed,
       dailyWordGoal,
       bgmPreset,
       bgmMuted,

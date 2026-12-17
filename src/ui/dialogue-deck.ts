@@ -369,6 +369,7 @@ export class DialogueDeckView {
             : `<span class="hotkey-item"><span class="kbd">1</span>–<span class="kbd">4</span> 作答</span><span class="hotkey-item"><span class="kbd">R</span> 英式发音</span><span class="hotkey-item"><span class="kbd">H</span> 提示</span>${canSkip ? `<span class="hotkey-item"><span class="kbd">K</span> 已认识</span>` : ''}`
         }
         <span class="hotkey-item"><span class="kbd">Enter</span>/<span class="kbd">Space</span> 下一题</span>
+        <span class="hotkey-item"><span class="kbd">V</span> 折叠画面</span>
         <span class="hotkey-item"><span class="kbd">Esc</span> 暂停</span>
       </div>
     `;

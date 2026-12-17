@@ -15,8 +15,8 @@
 ## 🚀 立即开始 / Quick Play
 
 - **🌐 在线试玩（手机 & 电脑浏览器即开即玩，本地自动存档）**：
-  👉 **https://lion-city-transfer.eddellarus.workers.dev**
-  *(手机端可在 Safari / Chrome 选择「添加到主屏幕」，全屏当作 App 使用。)*
+  👉 **https://lion.edde.top**
+  *(过渡期并行保留旧入口 `https://lion-city-transfer.eddellarus.workers.dev` 供导出本地存档；手机端可在 Safari / Chrome 选择「添加到主屏幕」，全屏当作 App 使用。)*
 - **📦 Windows 免安装绿色便携版（免装 Node.js，解压即玩，U 盘带走 `userdata/save.json` 进度）**：
   👉 **[前往 Releases 下载最新便携版 ZIP](https://github.com/eddellar/lion-city-transfer/releases/latest)**
 - **🔗 姊妹项目 · 极速纯刷词版**：

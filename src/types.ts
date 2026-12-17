@@ -424,6 +424,7 @@ export interface LearnerProfile {
   bgmMuted: boolean;
   bgmPreset: BgmPresetId;
   showCnGlossInStage2: boolean;
+  stageCollapsed: boolean;
   diagnostic?: DiagnosticResult;
   totalRunsCompleted: number;
   totalRetrievals: number;
@@ -719,6 +720,7 @@ export interface EpisodeHudSnapshot {
   bgmMuted: boolean;
   bgmPreset: BgmPresetId;
   showCnGlossInStage2: boolean;
+  stageCollapsed: boolean;
   audioMode: AudioModeKind;
   mappedClipCount: number;
   isSandboxed: boolean;

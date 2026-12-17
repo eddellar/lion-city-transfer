@@ -105,6 +105,7 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       bgmMuted: hud.bgmMuted,
       bgmPreset: hud.bgmPreset,
       showCnGlossInStage2: hud.showCnGlossInStage2,
+      stageCollapsed: hud.stageCollapsed,
       audioMode: hud.audioMode,
       mappedClipCount: hud.mappedClipCount,
       isSandboxed: hud.isSandboxed,
@@ -300,6 +301,19 @@ export function registerOmGameBridge(hooks: OmBridgeHooks): OmGameBridge {
       void controller.setShowCnGlossInStage2(Boolean(action.payload));
       hooks.onActionRefreshUi?.();
       return { ok: true, showCnGlossInStage2: controller.getShowCnGlossInStage2(), state: getState() };
+    }
+
+    if (type === 'set_stage_collapsed') {
+      void controller.setStageCollapsed(Boolean(action.payload));
+      hooks.onActionRefreshUi?.();
+      return { ok: true, stageCollapsed: controller.getStageCollapsed(), state: getState() };
+    }
+
+    if (type === 'toggle_stage_collapsed') {
+      const next = !controller.getStageCollapsed();
+      void controller.setStageCollapsed(next);
+      hooks.onActionRefreshUi?.();
+      return { ok: true, stageCollapsed: next, state: getState() };
     }
 
     if (type === 'choose_skill' || type === 'choose_relic') {

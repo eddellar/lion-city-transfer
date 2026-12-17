@@ -315,6 +315,10 @@ export class EpisodeController {
     return Boolean(this.state.profile.showCnGlossInStage2);
   }
 
+  getStageCollapsed(): boolean {
+    return Boolean(this.state.profile.stageCollapsed);
+  }
+
   getStudyScope(): StudyScope {
     return this.state.profile.studyScope;
   }
@@ -414,6 +418,11 @@ export class EpisodeController {
     if (this.currentPrompt && this.currentPrompt.stage === 2) {
       this.currentPrompt = refreshPromptCnHint(this.currentPrompt, enabled);
     }
+    await this.storage.saveState(this.state);
+  }
+
+  async setStageCollapsed(collapsed: boolean): Promise<void> {
+    this.state.profile.stageCollapsed = Boolean(collapsed);
     await this.storage.saveState(this.state);
   }
 
@@ -2096,6 +2105,7 @@ export class EpisodeController {
       bgmMuted: this.audio.isBgmMuted(),
       bgmPreset: this.getBgmPreset(),
       showCnGlossInStage2: Boolean(this.state.profile.showCnGlossInStage2),
+      stageCollapsed: Boolean(this.state.profile.stageCollapsed),
       audioMode: this.audio.getAudioMode(),
       mappedClipCount: this.audio.getMappedClipCount(),
       isSandboxed: this.storage.getIsSandboxed(),
