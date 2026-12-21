@@ -1,6 +1,22 @@
 import { AudioEngine } from './engine/audio';
 import { DiagnosticSession } from './engine/diagnostic';
-import { StorageService } from './engine/storage';
+import {
+  fetchEddeAuthMe,
+  getAuthAccountUrl,
+  getAuthLoginUrl,
+  logoutEddeAuth,
+  promptSyncConflictChoice,
+  pullEddeCloudSave,
+  type EddeAuthUser,
+} from './engine/edde-auth-sdk';
+import {
+  getLionCloudVersion,
+  normalizePersistedState,
+  pushLionCloudSave,
+  setLionCloudSync,
+  setLionCloudVersion,
+  StorageService,
+} from './engine/storage';
 import { EpisodeController, type EpisodeStepResult } from './game/episode-controller';
 import { registerOmGameBridge } from './game/om-bridge';
 import { ReviewController } from './game/review-controller';
@@ -15,6 +31,7 @@ import {
   type EpisodePhase,
   type PartnerSkillDef,
   type PartnerSkillId,
+  type PersistedState,
   type SprintTrack,
   type StemSubjectFilter,
   type StudyScope,
@@ -170,6 +187,7 @@ class LionCityTransferApp {
 
       this.wireGlobalEvents();
       this.showHub();
+      void this.initCloudAuth(storageInit.state);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       this.appRoot.innerHTML = `
@@ -183,6 +201,102 @@ class LionCityTransferApp {
         </div>
       `;
     }
+  }
+
+  private async initCloudAuth(initialState: PersistedState): Promise<void> {
+    if (this.storage.getBackendKind() === 'portable-file') return;
+    const me = await fetchEddeAuthMe();
+    if (me.offline) return;
+
+    let authUser: EddeAuthUser | null = me.authenticated ? me.user : null;
+    let syncText = '☁️ 已同步';
+    const authBar = document.createElement('div');
+    authBar.className = 'edde-auth-bar';
+    this.appRoot.insertBefore(authBar, this.appRoot.firstChild);
+
+    const renderBar = () => {
+      if (authUser) {
+        authBar.innerHTML = `
+          <div class="edde-auth-pill is-authed">
+            <span>${escapeHtml(authUser.avatar || '🎋')} <strong>${escapeHtml(authUser.displayName)}</strong></span>
+            <span class="edde-auth-chip" id="edde-sync-status">${escapeHtml(syncText)}</span>
+            <a class="edde-auth-link" href="${escapeHtml(getAuthAccountUrl())}">账号中心</a>
+            <button type="button" class="edde-auth-btn" id="edde-btn-logout">退出</button>
+          </div>
+        `;
+        authBar.querySelector('#edde-btn-logout')?.addEventListener('click', async () => {
+          await logoutEddeAuth();
+          authUser = null;
+          setLionCloudSync(null);
+          renderBar();
+        });
+      } else {
+        authBar.innerHTML = `
+          <div class="edde-auth-pill">
+            <span class="edde-auth-guest">本地离线进度</span>
+            <a class="edde-auth-login-btn" href="${escapeHtml(getAuthLoginUrl())}">🔐 登录云端保存进度</a>
+          </div>
+        `;
+      }
+    };
+
+    renderBar();
+    if (!authUser) {
+      setLionCloudSync(null);
+      return;
+    }
+
+    const uid = authUser.id;
+    const statusCb = (st: string) => {
+      syncText = st;
+      const el = authBar.querySelector('#edde-sync-status');
+      if (el) el.textContent = st;
+    };
+
+    const cloud = await pullEddeCloudSave<PersistedState>('lion-city-transfer');
+    if (!cloud.ok) {
+      setLionCloudSync(uid, statusCb);
+      return;
+    }
+
+    const cloudState =
+      cloud.exists && cloud.data
+        ? normalizePersistedState(cloud.data as unknown as Record<string, unknown>).state
+        : null;
+    const localCards = Object.keys(initialState.cards || {}).length;
+    const cloudCards = cloudState ? Object.keys(cloudState.cards || {}).length : 0;
+    const storedVer = getLionCloudVersion(uid);
+
+    if (cloudState && cloudCards > 0 && localCards === 0) {
+      setLionCloudVersion(cloud.version, uid);
+      await this.storage.saveState(cloudState, { skipCloudPush: true });
+      window.location.reload();
+      return;
+    }
+    if (localCards > 0 && (!cloudState || cloudCards === 0)) {
+      setLionCloudSync(uid, statusCb);
+      await pushLionCloudSave(initialState, true);
+      return;
+    }
+    if (cloudState && cloudCards > 0 && localCards > 0 && storedVer !== cloud.version) {
+      const choice = await promptSyncConflictChoice({
+        appName: '狮城转学生',
+        localSummary: `已学 ${localCards} 词 · 历史场次 ${initialState.sessions.length} 场`,
+        cloudSummary: `已学 ${cloudCards} 词 · 历史场次 ${cloudState.sessions.length} 场`,
+      });
+      if (choice === 'cloud') {
+        setLionCloudVersion(cloud.version, uid);
+        await this.storage.saveState(cloudState, { skipCloudPush: true });
+        window.location.reload();
+        return;
+      }
+      setLionCloudVersion(cloud.version, uid);
+      setLionCloudSync(uid, statusCb);
+      await pushLionCloudSave(initialState, true);
+      return;
+    }
+    if (cloud.exists) setLionCloudVersion(cloud.version, uid);
+    setLionCloudSync(uid, statusCb);
   }
 
   private wireGlobalEvents(): void {

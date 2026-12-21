@@ -27,6 +27,70 @@ const IDB_STORE_STATE = 'kv';
 const IDB_KEY_MAIN = 'state_v1';
 const PORTABLE_PROBE_TIMEOUT_MS = 900;
 
+import { pushEddeCloudSave } from './edde-auth-sdk';
+
+const CLOUD_VER_PREFIX = 'lion_city_transfer_cloud_ver_v1:';
+let lionCloudUserId: string | null = null;
+let lionCloudTimer: number | null = null;
+let onLionCloudStatus: ((s: string) => void) | null = null;
+
+export function setLionCloudSync(userId: string | null, onStatus?: (s: string) => void): void {
+  lionCloudUserId = userId;
+  if (onStatus) onLionCloudStatus = onStatus;
+  if (!userId && lionCloudTimer !== null) {
+    window.clearTimeout(lionCloudTimer);
+    lionCloudTimer = null;
+  }
+}
+
+export function getLionCloudVersion(userId: string | null = lionCloudUserId): number {
+  if (!userId) return 0;
+  try {
+    return Number(localStorage.getItem(`${CLOUD_VER_PREFIX}${userId}`) || '0') || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function setLionCloudVersion(ver: number, userId: string | null = lionCloudUserId): void {
+  if (!userId) return;
+  try {
+    localStorage.setItem(`${CLOUD_VER_PREFIX}${userId}`, String(ver));
+  } catch {
+    // ignore
+  }
+}
+
+export async function pushLionCloudSave(
+  state: PersistedState,
+  force = false,
+): Promise<'ok' | 'conflict' | 'error'> {
+  if (!lionCloudUserId) return 'error';
+  onLionCloudStatus?.('☁️ 同步中…');
+  const expectedVersion = force ? undefined : getLionCloudVersion(lionCloudUserId);
+  const res = await pushEddeCloudSave('lion-city-transfer', state, expectedVersion, force);
+  if (res.ok) {
+    setLionCloudVersion(res.version, lionCloudUserId);
+    onLionCloudStatus?.('☁️ 已同步');
+    return 'ok';
+  }
+  if (res.conflict) {
+    onLionCloudStatus?.('⚠️ 云端有更新（刷新合并）');
+    return 'conflict';
+  }
+  onLionCloudStatus?.('☁️ 待重试');
+  return 'error';
+}
+
+function scheduleLionCloudPush(state: PersistedState, backend: StorageBackendKind): void {
+  if (!lionCloudUserId || backend === 'portable-file') return;
+  if (lionCloudTimer !== null) window.clearTimeout(lionCloudTimer);
+  lionCloudTimer = window.setTimeout(() => {
+    lionCloudTimer = null;
+    void pushLionCloudSave(state);
+  }, 1500);
+}
+
 interface PortableHealthResponse {
   ok?: boolean;
   app?: string;
@@ -605,13 +669,16 @@ export class StorageService {
     }
   }
 
-  async saveState(state: PersistedState): Promise<void> {
+  async saveState(state: PersistedState, options?: { skipCloudPush?: boolean }): Promise<void> {
     const nowIso = new Date().toISOString();
     const stamped: PersistedState = {
       ...state,
       app: 'lion-city-transfer',
-      exportedAt: nowIso,
-      profile: { ...state.profile, updatedAt: nowIso },
+      exportedAt: options?.skipCloudPush && state.exportedAt ? state.exportedAt : nowIso,
+      profile: {
+        ...state.profile,
+        updatedAt: options?.skipCloudPush && state.profile.updatedAt ? state.profile.updatedAt : nowIso,
+      },
       sessions: state.sessions.slice(-GAME_CONFIG.storage.maxSessionLogs),
     };
     this.latestState = stamped;
@@ -641,6 +708,9 @@ export class StorageService {
     };
 
     this.saveInFlight = this.saveInFlight.then(persistTask, persistTask);
+    if (!options?.skipCloudPush) {
+      scheduleLionCloudPush(stamped, this.backend);
+    }
     return this.saveInFlight;
   }
 
