@@ -246,7 +246,7 @@ export type BgmPresetId =
   | 'botanic_strings'
   | 'off';
 export const DEFAULT_BGM_PRESET: Exclude<BgmPresetId, 'off'> = 'morning_piano';
-export type AppMode = 'hub' | 'diagnostic' | 'episode' | 'review';
+export type AppMode = 'hub' | 'diagnostic' | 'episode' | 'review' | 'blossom';
 
 export interface BgmPresetMeta {
   id: BgmPresetId;

@@ -69,6 +69,7 @@ export interface CampusHubCallbacks {
   onStartEpisode: (episodeOrCaseId?: string) => void;
   onStartDiagnostic: () => void;
   onOpenReview: (initialTab?: ReviewTabId) => void;
+  onOpenBlossom: () => void;
   onChangeTrack: (track: SprintTrack) => void;
   onChangeStudyScope: (scope: StudyScope) => void;
   onToggleStemSubject: (subject: keyof StemSubjectFilter) => void;
@@ -238,6 +239,9 @@ export function renderCampusHub(
             </div>
           </div>
           <div class="hub-nav-actions">
+            <button type="button" class="hud-pill-btn is-blossom-cta" data-hub="open-blossom" title="进入辩论社·词林飞花令（首尾接龙/词根/英语+STEM主题，支持4位校园擂主与亲子同屏）">
+              🌸 词林飞花令
+            </button>
             <button type="button" class="hud-pill-btn is-review-cta" data-hub="open-review" title="进入鱼尾狮图书馆复习中心（翻牌/全拼听写/专项测验/磨耳朵）">
               📚 复习中心 (${reviewBadgeText})
             </button>
@@ -316,6 +320,9 @@ export function renderCampusHub(
               </button>
               <button type="button" class="btn btn-review-hero btn-lg" data-hub="hero-review" title="进入图书馆复习中心：翻牌、全手动拼写听写、无剧情测验与磨耳朵">
                 📚 图书馆复习 &middot; 全拼听写
+              </button>
+              <button type="button" class="btn btn-blossom-hero btn-lg" data-hub="hero-blossom" title="进入辩论社·词林飞花令：首尾接龙、词根字母块与英语/STEM主题对擂，联动每日统计与FSRS">
+                🌸 辩论社 &middot; 词林飞花令
               </button>
               <button type="button" class="btn ${hasDiagnostic ? '' : 'btn-gold'} btn-lg" data-hub="diagnostic">
                 📋 ${hasDiagnostic ? '重测 42 题摸底' : '42 题入学摸底测试'}
@@ -452,6 +459,12 @@ export function renderCampusHub(
   });
   container.querySelector('[data-hub="stem-lab"]')?.addEventListener('click', () => {
     callbacks.onToggleStemSubject('lab');
+  });
+  container.querySelector('[data-hub="open-blossom"]')?.addEventListener('click', () => {
+    callbacks.onOpenBlossom();
+  });
+  container.querySelector('[data-hub="hero-blossom"]')?.addEventListener('click', () => {
+    callbacks.onOpenBlossom();
   });
   container.querySelector('[data-hub="open-review"]')?.addEventListener('click', () => {
     callbacks.onOpenReview();

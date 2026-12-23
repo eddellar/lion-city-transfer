@@ -39,6 +39,7 @@ import {
   type VocabItem,
 } from './types';
 import { renderCampusHub } from './ui/campus-hub';
+import { LionBlossomView } from './ui/blossom-view';
 import { DailyStatsModal } from './ui/daily-stats-modal';
 import { DialogueDeckView, type DuelSubmission } from './ui/dialogue-deck';
 import {
@@ -85,12 +86,14 @@ class LionCityTransferApp {
   private manifest!: DataManifest;
   private diagnosticDataset!: DiagnosticDataset;
   private ukUsVariants!: UkUsVariantsData;
+  private bank: VocabItem[] = [];
 
   private stageView: VnStageView | null = null;
   private deckView: DialogueDeckView | null = null;
   private diagnosticView: DiagnosticScreenView | null = null;
   private diagnosticSession: DiagnosticSession | null = null;
   private reviewView: ReviewCenterView | null = null;
+  private blossomView: LionBlossomView | null = null;
 
   private activeModalCleanup: (() => void) | null = null;
   private pauseModalOpen = false;
@@ -142,6 +145,7 @@ class LionCityTransferApp {
 
       this.diagnosticDataset = diagnosticDataset;
       this.ukUsVariants = ukUsVariants;
+      this.bank = bank;
       this.audio.init(
         audioManifest,
         storageInit.state.profile.muted,
@@ -356,6 +360,11 @@ class LionCityTransferApp {
       return;
     }
 
+    if (mode === 'blossom') {
+      this.blossomView?.handleKey(e);
+      return;
+    }
+
     if (!isTyping && (e.key === 'm' || e.key === 'M')) {
       e.preventDefault();
       void this.toggleMute();
@@ -366,6 +375,8 @@ class LionCityTransferApp {
     this.closeActiveModal();
     this.reviewView?.destroy();
     this.reviewView = null;
+    this.blossomView?.destroy();
+    this.blossomView = null;
     this.reviewController?.cancelActiveSession();
     this.audio.stopSpeech();
     this.stageView?.destroy();
@@ -428,6 +439,7 @@ class LionCityTransferApp {
         onStartEpisode: (targetId) => this.startEpisode(targetId),
         onStartDiagnostic: () => this.startDiagnostic(),
         onOpenReview: (tab) => this.openReviewCenter(tab),
+        onOpenBlossom: () => this.openBlossom(),
         onChangeTrack: (track: SprintTrack) => {
           void this.controller.setTrack(track);
           this.renderHubIntoView();
@@ -508,6 +520,36 @@ class LionCityTransferApp {
     this.viewRoot.appendChild(this.reviewView.element);
   }
 
+  // =========================================================================
+  // Debate Club Word-Blossom (辩论社 · 词林飞花令)
+  // =========================================================================
+
+  openBlossom(): void {
+    this.clearActiveView();
+    this.controller.setMode('blossom');
+    if (!this.audio.isBgmMuted() && !this.audio.isMuted()) {
+      this.audio.startBgm('campus');
+    }
+    this.blossomView = new LionBlossomView({
+      getState: () => this.controller.getPersistedState(),
+      bank: this.bank,
+      ukUsVariants: this.ukUsVariants,
+      audio: this.audio,
+      persistState: async () => {
+        await this.storage.saveState(this.controller.getPersistedState());
+      },
+      getBgmPreset: () => this.controller.getBgmPreset(),
+      callbacks: {
+        onReturnHub: () => this.showHub(),
+        onToggleMute: () => this.toggleMute(),
+        onToggleBgm: () => this.toggleBgm(),
+        onOpenDailyStats: () => this.openDailyStatsModal(),
+        onNotify: (msg) => this.showToast(msg),
+      },
+    });
+    this.viewRoot.appendChild(this.blossomView.element);
+  }
+
   private setCnHints(enabled: boolean): void {
     void this.controller.setShowCnGlossInStage2(enabled);
     if (this.controller.getMode() === 'hub') {
@@ -537,6 +579,8 @@ class LionCityTransferApp {
       this.renderHubIntoView();
     } else if (this.controller.getMode() === 'review') {
       this.reviewView?.syncAudioPills();
+    } else if (this.controller.getMode() === 'blossom') {
+      this.blossomView?.syncAudioPills();
     } else if (this.stageView) {
       this.stageView.updateHud(this.controller.getHudSnapshot());
     }
@@ -569,6 +613,8 @@ class LionCityTransferApp {
       this.renderHubIntoView();
     } else if (this.controller.getMode() === 'review') {
       this.reviewView?.syncAudioPills();
+    } else if (this.controller.getMode() === 'blossom') {
+      this.blossomView?.syncAudioPills();
     } else if (this.stageView) {
       this.stageView.updateHud(this.controller.getHudSnapshot());
     }

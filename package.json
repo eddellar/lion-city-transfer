@@ -9,6 +9,7 @@
     "dev": "vite --host 127.0.0.1 --port 4176",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "test:blossom": "node scripts/run-blossom-tests.mjs",
     "validate:data": "node scripts/validate-schema.mjs",
     "serve": "node serve.mjs",
     "build:portable": "node scripts/build-portable.mjs",
