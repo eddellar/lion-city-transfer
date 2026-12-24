@@ -1,6 +1,13 @@
 import { renderCharacterSvg } from '../art/characters-svg';
 import { renderSceneSvg } from '../art/scenes-svg';
 import { CHARACTER_LIST, CHARACTERS } from '../story/characters';
+import {
+  bindPixelCampusMapEvents,
+  cancelPendingDetectiveWalk,
+  renderPixelCampusMapHtml,
+  resolveHubUiMode,
+  setHubUiMode,
+} from './campus-pixel-map';
 import type {
   AudioModeKind,
   CaseProgressView,
@@ -128,6 +135,8 @@ export function renderCampusHub(
 
   const englishCases = metrics.cases.filter((c) => !c.isStemCase);
   const stemCases = metrics.cases.filter((c) => c.isStemCase);
+  cancelPendingDetectiveWalk();
+  const hubUiMode = resolveHubUiMode();
 
   const renderCaseTile = (c: CaseProgressView): string => {
     const isCurrent = !nextEpisode.isEndless && c.caseId === nextEpisode.caseId;
@@ -382,32 +391,41 @@ export function renderCampusHub(
 
         <section class="hub-lower-grid" aria-label="新加坡校园案件地图与伙伴羁绊">
           <div class="hub-section-panel">
-            <div class="hub-section-head">
-              <h2 class="hub-section-title">🗺️ 鱼尾狮中学 · 8 大英语校园推理案</h2>
-              <span class="pill pill-ink">P0:${metrics.tierBreakdown.P0?.total ?? 500} &middot; P1:${metrics.tierBreakdown.P1?.total ?? 600} &middot; P2:${metrics.tierBreakdown.P2?.total ?? 400}</span>
-            </div>
-            <div class="case-map-grid">
-              ${englishCaseTilesHtml}
-            </div>
             ${
-              stemCases.length > 0
-                ? `
-                  <div class="stem-cases-block">
-                    <div class="hub-section-head">
-                      <h3 class="hub-section-title" style="color:#075985">🔬 理科实验室特别案件（首日解锁 · 数理化英音听课特训）</h3>
-                      <span class="pill pill-sky">STEM ${metrics.stemPoolTotal} 词</span>
-                    </div>
-                    <div class="stem-cases-grid">
-                      ${stemCaseTilesHtml}
+              hubUiMode === 'pixel'
+                ? renderPixelCampusMapHtml(metrics, nextEpisode)
+                : `
+                  <div class="hub-section-head">
+                    <h2 class="hub-section-title">🗺️ 鱼尾狮中学 · 8 大英语校园推理案</h2>
+                    <div class="pixel-campus-head-actions">
+                      <span class="pill pill-ink">P0:${metrics.tierBreakdown.P0?.total ?? 500} &middot; P1:${metrics.tierBreakdown.P1?.total ?? 600} &middot; P2:${metrics.tierBreakdown.P2?.total ?? 400}</span>
+                      <button type="button" class="pixel-mode-switch-btn" data-hub="toggle-ui-pixel" title="切换到南洋像素校园侦探沙盘地图">🗺️ 像素地图</button>
                     </div>
                   </div>
+                  <div class="case-map-grid">
+                    ${englishCaseTilesHtml}
+                  </div>
+                  ${
+                    stemCases.length > 0
+                      ? `
+                        <div class="stem-cases-block">
+                          <div class="hub-section-head">
+                            <h3 class="hub-section-title" style="color:#075985">🔬 理科实验室特别案件（首日解锁 · 数理化英音听课特训）</h3>
+                            <span class="pill pill-sky">STEM ${metrics.stemPoolTotal} 词</span>
+                          </div>
+                          <div class="stem-cases-grid">
+                            ${stemCaseTilesHtml}
+                          </div>
+                        </div>
+                      `
+                      : ''
+                  }
+                  ${
+                    metrics.endlessUnlocked
+                      ? `<button type="button" class="btn btn-gold btn-sm" data-hub="start-endless">🌟 进入无尽校园委托（已通关 ${metrics.endlessCompletedCount} 次）</button>`
+                      : ''
+                  }
                 `
-                : ''
-            }
-            ${
-              metrics.endlessUnlocked
-                ? `<button type="button" class="btn btn-gold btn-sm" data-hub="start-endless">🌟 进入无尽校园委托（已通关 ${metrics.endlessCompletedCount} 次）</button>`
-                : ''
             }
           </div>
 
@@ -431,12 +449,15 @@ export function renderCampusHub(
   `;
 
   container.querySelector('[data-hub="start-episode"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onStartEpisode();
   });
   container.querySelector('[data-hub="start-endless"]')?.addEventListener('click', () => {
-    callbacks.onStartEpisode();
+    cancelPendingDetectiveWalk();
+    callbacks.onStartEpisode('endless');
   });
   container.querySelector('[data-hub="start-stem-endless"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onStartEpisode('endless-stem');
   });
   container.querySelector('[data-hub="scope-english"]')?.addEventListener('click', () => {
@@ -461,18 +482,23 @@ export function renderCampusHub(
     callbacks.onToggleStemSubject('lab');
   });
   container.querySelector('[data-hub="open-blossom"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onOpenBlossom();
   });
   container.querySelector('[data-hub="hero-blossom"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onOpenBlossom();
   });
   container.querySelector('[data-hub="open-review"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onOpenReview();
   });
   container.querySelector('[data-hub="hero-review"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onOpenReview();
   });
   container.querySelector('[data-hub="diagnostic"]')?.addEventListener('click', () => {
+    cancelPendingDetectiveWalk();
     callbacks.onStartDiagnostic();
   });
   container.querySelector('[data-hub="bgm"]')?.addEventListener('click', () => {
@@ -515,12 +541,32 @@ export function renderCampusHub(
     callbacks.onToggleCnHints(!metrics.showCnGlossInStage2);
   });
 
-  container.querySelectorAll<HTMLButtonElement>('[data-hub-case]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const caseId = btn.dataset.hubCase;
-      if (caseId && !btn.disabled) {
-        callbacks.onStartEpisode(caseId);
-      }
+  if (hubUiMode === 'pixel') {
+    bindPixelCampusMapEvents(container, {
+      metrics,
+      nextEpisode,
+      onSelectCase: (caseId) => callbacks.onStartEpisode(caseId),
+      onStartEndless: (targetId) => callbacks.onStartEpisode(targetId),
+      onOpenReview: () => callbacks.onOpenReview(),
+      onOpenBlossom: () => callbacks.onOpenBlossom(),
+      onSwitchToClassic: () => {
+        renderCampusHub(container, data, callbacks);
+        container.querySelector<HTMLButtonElement>('[data-hub="toggle-ui-pixel"]')?.focus({ preventScroll: true });
+      },
     });
-  });
+  } else {
+    container.querySelectorAll<HTMLButtonElement>('[data-hub-case]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const caseId = btn.dataset.hubCase;
+        if (caseId && !btn.disabled) {
+          callbacks.onStartEpisode(caseId);
+        }
+      });
+    });
+    container.querySelector('[data-hub="toggle-ui-pixel"]')?.addEventListener('click', () => {
+      setHubUiMode('pixel');
+      renderCampusHub(container, data, callbacks);
+      container.querySelector<HTMLButtonElement>('[data-hub="toggle-ui-classic"]')?.focus({ preventScroll: true });
+    });
+  }
 }

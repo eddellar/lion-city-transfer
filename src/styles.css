@@ -921,7 +921,12 @@ textarea:focus-visible {
   align-items: start;
 }
 
+.hub-lower-grid > * {
+  min-width: 0;
+}
+
 .hub-section-panel {
+  min-width: 0;
   background: var(--cream-panel);
   backdrop-filter: blur(10px);
   border: 2.5px solid var(--ink);
@@ -6152,5 +6157,450 @@ textarea:focus-visible {
     width: 28px;
     height: 34px;
     font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Singapore Nanyang 640x360 Pixel Campus Detective Hub Map (Phase 2)
+   Strictly scoped to Campus Hub; AVG stage & core engines untouched.
+   ========================================================================== */
+
+.pixel-campus-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pixel-campus-hint {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: var(--text-dark-sub);
+  font-weight: 700;
+}
+
+.pixel-campus-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pixel-mode-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  min-height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.pixel-mode-switch-btn:hover {
+  background: #FEF3C7;
+  transform: translateY(-1px);
+}
+
+.pixel-campus-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: #779753;
+  box-shadow: 3px 3px 0 rgba(24, 32, 56, 0.22);
+  -webkit-overflow-scrolling: touch;
+}
+
+.pixel-campus-stage {
+  position: relative;
+  width: 640px;
+  height: 360px;
+  margin: 0 auto;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.pixel-campus-img,
+.pixel-detective-sprite-img {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.pixel-campus-img {
+  width: 640px;
+  height: 360px;
+  pointer-events: none;
+}
+
+/* Multi-frame Q-version Detective Sprite + Hard-Edge ESE Pixel Shadow */
+.pixel-detective-actor {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-16px, -28px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pixel-detective-shadow {
+  position: absolute;
+  left: 8px;
+  top: 23px;
+  width: 20px;
+  height: 10px;
+  pointer-events: none;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.pixel-detective-sprite-clip {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+}
+
+.pixel-detective-sprite-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 256px;
+  height: 64px;
+  max-width: none;
+}
+
+.pixel-detective-actor.is-facing-se .pixel-detective-sprite-img {
+  top: 0;
+}
+
+.pixel-detective-actor.is-facing-sw .pixel-detective-sprite-img {
+  top: -32px;
+}
+
+@keyframes pixel-detective-stride {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-256px);
+  }
+}
+
+.pixel-detective-actor.is-walking .pixel-detective-sprite-img {
+  animation: pixel-detective-stride 240ms steps(8) infinite;
+}
+
+/* Interactive Campus Building Pins */
+.pixel-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #241d22;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.94);
+  color: #241d22;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 rgba(36, 29, 34, 0.48);
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.pixel-map-pin:hover:not(:disabled),
+.pixel-map-pin:focus-visible:not(:disabled) {
+  transform: translate(-50%, -58%) scale(1.12);
+  z-index: 12;
+  outline: 2px solid #F59E0B;
+  outline-offset: 1px;
+}
+
+.pixel-map-pin.is-current {
+  background: linear-gradient(135deg, #FEF08A, #F59E0B);
+  border-color: #991B1B;
+  z-index: 8;
+  animation: pixel-pin-pulse 1.6s ease-in-out infinite;
+}
+
+.pixel-map-pin.is-solved {
+  background: #D1FAE5;
+  border-color: #065F46;
+  color: #065F46;
+  z-index: 5;
+}
+
+.pixel-map-pin.is-stem:not(.is-solved):not(.is-current) {
+  background: #E0F2FE;
+  border-color: #0369A1;
+  color: #075985;
+  z-index: 6;
+}
+
+.pixel-map-pin.is-kiosk-open {
+  background: #FEF3C7;
+  border-color: #B45309;
+  z-index: 5;
+}
+
+.pixel-map-pin.is-locked {
+  background: rgba(226, 232, 240, 0.76);
+  border-color: #64748B;
+  color: #475569;
+  opacity: 0.74;
+  cursor: not-allowed;
+  z-index: 3;
+}
+
+.pixel-map-pin-badge {
+  line-height: 1;
+}
+
+.pixel-map-pin-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(24, 32, 56, 0.94);
+  color: #FFFBEB;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  font-size: 0.68rem;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.pixel-map-pin:hover .pixel-map-pin-tip,
+.pixel-map-pin:focus-visible .pixel-map-pin-tip,
+.pixel-map-pin.is-current .pixel-map-pin-tip {
+  opacity: 1;
+}
+
+@keyframes pixel-pin-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 2px 2px 0 rgba(36, 29, 34, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0), 2px 2px 0 rgba(36, 29, 34, 0.5);
+  }
+}
+
+.pixel-facility-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #241d22;
+  background: rgba(255, 251, 235, 0.92);
+  color: #1E293B;
+  font-size: 0.66rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(36, 29, 34, 0.35);
+  z-index: 5;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.pixel-facility-tag:hover {
+  background: #FEF3C7;
+  transform: translate(-50%, -56%);
+}
+
+.pixel-facility-tag.is-blossom {
+  background: rgba(255, 241, 242, 0.94);
+  color: #9F1239;
+}
+
+.pixel-campus-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-dark-sub);
+}
+
+.pixel-campus-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #241d22;
+}
+
+.legend-dot.is-current { background: #F59E0B; }
+.legend-dot.is-solved { background: #10B981; }
+.legend-dot.is-stem { background: #38BDF8; }
+.legend-dot.is-locked { background: #CBD5E1; }
+
+.pixel-campus-legend .pixel-mobile-pan-hint {
+  margin-left: auto;
+  display: none;
+  color: #0369A1;
+}
+
+/* Canonical 10-Case Quick Capsule Strip */
+.pixel-capsules-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pixel-capsules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pixel-stem-capsules-block {
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(2, 132, 199, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pixel-stem-capsules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pixel-case-capsule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  padding: 7px 9px;
+  min-height: 54px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ink);
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(24, 32, 56, 0.16);
+  cursor: pointer;
+  transition: transform var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+}
+
+.pixel-case-capsule:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #FFFBEB;
+  border-color: var(--crimson);
+}
+
+.pixel-case-capsule.is-current {
+  background: linear-gradient(155deg, #FFF1F2, #FEF3C7);
+  border-color: var(--crimson);
+  box-shadow: 2px 2px 0 var(--crimson);
+}
+
+.pixel-case-capsule.is-solved {
+  background: #ECFDF5;
+  border-color: #059669;
+}
+
+.pixel-case-capsule.is-stem {
+  background: linear-gradient(155deg, #F0F9FF, #ECFEFF);
+  border-color: #0284C7;
+}
+
+.pixel-case-capsule.is-locked {
+  opacity: 0.56;
+  background: #F1F5F9;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.pixel-capsule-num {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--crimson);
+}
+
+.pixel-case-capsule.is-stem .pixel-capsule-num {
+  color: #0369A1;
+}
+
+.pixel-case-capsule.is-solved .pixel-capsule-num {
+  color: #059669;
+}
+
+.pixel-capsule-name {
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.pixel-capsule-sub {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-dark-sub);
+}
+
+.pixel-capsule-progress {
+  white-space: nowrap;
+}
+
+@media (max-width: 1163px) {
+  .pixel-campus-legend .pixel-mobile-pan-hint {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 920px) {
+  .pixel-capsules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .pixel-campus-viewport {
+    height: 262px;
+  }
+  .pixel-campus-stage {
+    margin-top: -36px;
+  }
+  .pixel-capsules-grid,
+  .pixel-stem-capsules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pixel-case-capsule {
+    min-height: 52px;
+    padding: 7px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-detective-actor.is-walking .pixel-detective-sprite-img,
+  .pixel-map-pin.is-current {
+    animation: none !important;
   }
 }
